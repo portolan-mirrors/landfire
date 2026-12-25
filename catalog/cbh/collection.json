@@ -268,7 +268,7 @@
       "title": "Item index (stac-geoparquet)",
       "description": "Every item of this collection, one row per item.",
       "file:size": 63837,
-      "file:checksum": "d50110079144a79f8ccde3566797a6ad6b5c92"
+      "file:checksum": "d50110ed0302d740d128b5c4c22a44be0ff6d9"
     },
     "thumbnail": {
       "href": "./thumbnail.png",
@@ -345,7 +345,7 @@
         "visual"
       ],
       "title": "Overview: Canopy base height in four bands",
-      "description": "Canopy base height in four bands, from the stored value (metres x 10): 0 is non-forested, 1 to 10 is up to 1 m, 11 to 20 up to 2 m, 21 to 40 up to 4 m, 41 to 100 above 4 m (100 is LANDFIRE's \"10 m and above\"). The bands are this mirror's, chosen to split the value range; LANDFIRE publishes no bands. CONUS, Alaska and Hawaii on one Web Mercator grid at about 611 m (zoom 8), nearest-neighbour from the 30 m COGs, as an 8-bit RGBA COG (transparent where there is no data). It is a picture of the data: read codes from the items. The westernmost Aleutians, west of the 180th meridian (about 172 E to 180), are not on it. Built by `tools/make_overview.py`.",
+      "description": "Canopy base height in four bands, from the stored value (metres x 10): 0 is non-forested, 1 to 10 is up to 1 m, 11 to 20 up to 2 m, 21 to 40 up to 4 m, 41 to 100 above 4 m (100 is LANDFIRE's \"CBH >= 10 meters\"). The bands are this mirror's, chosen to split the value range; LANDFIRE publishes no bands. CONUS, Alaska and Hawaii on one Web Mercator grid at about 611 m (zoom 8), nearest-neighbour from the 30 m COGs, as an 8-bit RGBA COG (transparent where there is no data). It is a picture of the data: read codes from the items. The westernmost Aleutians, west of the 180th meridian (about 172 E to 180), are not on it. Built by `tools/make_overview.py`.",
       "file:size": 19645405,
       "file:checksum": "d50110465aeef1ab4eea53c5f988db5fbb1b93",
       "proj:code": "EPSG:3857",

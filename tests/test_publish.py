@@ -423,7 +423,7 @@ with tempfile.TemporaryDirectory() as tmp:
 
 
 # --- the gateway (--via-proxy) -------------------------------------------
-from publish import PROXY_ENDPOINT, s3_client, via_proxy  # noqa: E402
+from publish import PROXY_ENDPOINT, PROXY_PROFILE, s3_client, via_proxy  # noqa: E402
 
 
 class RecordingSession:
@@ -440,7 +440,7 @@ direct = {"write_prefix": "s3://us-west-2.opendata.source.coop/acct/product",
 proxied = via_proxy(direct)
 check(proxied["write_prefix"] == "s3://acct/product", "the gateway names the account as the bucket")
 check(proxied["endpoint_url"] == PROXY_ENDPOINT, "the gateway endpoint is set")
-check(not proxied["profile"], "the gateway ignores the configured profile")
+check(proxied["profile"] == PROXY_PROFILE, "the gateway uses the refreshing source-coop profile")
 check(direct["write_prefix"].endswith("/acct/product"), "via_proxy leaves the config unchanged")
 rs = RecordingSession()
 s3_client(rs, proxied)

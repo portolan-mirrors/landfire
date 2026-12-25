@@ -8,7 +8,8 @@ first). Fails when a collection that has items has no items.parquet, when the
 parquet lacks a stac-geoparquet column, or when the state, the item files, the
 item links and the parquet rows disagree. A collection whose data sits at
 collection level, with no items (PORTO-CORE-017, rashid PTL-COL-001), needs no
-index; this catalog has none, but the test allows it.
+index; this catalog has none, but the test allows it. Also checks that
+state_problems() refuses an item from another version or without a DOI.
 """
 import json
 import sys
@@ -18,7 +19,9 @@ import pyarrow.parquet as pq
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
-from build_catalog import CATALOG, PUBLIC, STATE_FILE  # noqa: E402
+import copy  # noqa: E402
+
+from build_catalog import CATALOG, PUBLIC, STATE_FILE, state_problems  # noqa: E402
 
 REQUIRED = {"id", "stac_version", "assets", "bbox", "geometry", "collection", "links"}
 failures = []
@@ -82,6 +85,18 @@ for href in children:
             failures.append(f"{cid}: items.parquet holds a relative link")
             break
     print(f"ok  {cid}: {len(ids)} items, {len(expected)} files")
+
+# The state gate: the current state passes, and a stale or DOI-less item fails.
+if state_problems(state):
+    failures.append(f"the state has problems: {state_problems(state)[:3]}")
+stale = copy.deepcopy(state)
+stale["items"]["cc/conus"]["version"] = "LF2024"
+if not any("cc/conus: converted from LF2024" in p for p in state_problems(stale)):
+    failures.append("state_problems accepts an item from another version")
+no_doi = copy.deepcopy(state)
+no_doi["items"]["cc/hi"]["xml"]["fgdc"]["doi"] = None
+if not any("cc/hi: the FGDC metadata gives no DOI" in p for p in state_problems(no_doi)):
+    failures.append("state_problems accepts an item without a DOI")
 
 if failures:
     print("\n".join(f"FAIL {f}" for f in failures))

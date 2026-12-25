@@ -235,6 +235,12 @@ class Layer:
         pub = self.fgdc["pubdate"]
         month = ["January", "February", "March", "April", "May", "June", "July", "August",
                  "September", "October", "November", "December"][int(pub[4:6]) - 1]
+        # The FGDC calendar date (caldate) is the year the data represent.
+        self.year = self.fgdc["caldate"]
+        if not re.fullmatch(r"\d{4}", self.year):
+            raise SystemExit(f"{self.id}: the FGDC calendar date {self.year!r} is not a year")
+        self.start = f"{self.year}-01-01T00:00:00Z"
+        self.end = f"{self.year}-12-31T23:59:59Z"
         self.doi_url = self.fgdc["doi"]
         self.doi = self.doi_url.removeprefix("https://doi.org/")
         self.doi_title = f"LANDFIRE {self.version_number} ({self.version_label}) data release DOI"
@@ -390,8 +396,8 @@ def item_for(lay: Layer, rec: dict) -> dict:
                         f"table and the FGDC metadata from the {rec['zip']['url'].rsplit('/', 1)[1]} "
                         "download."),
         "datetime": None,
-        "start_datetime": "2025-01-01T00:00:00Z",
-        "end_datetime": "2025-12-31T23:59:59Z",
+        "start_datetime": lay.start,
+        "end_datetime": lay.end,
         "created": iso_date(fg["pubdate"]),
         "updated": rec["converted"],
         "landfire:product": lay.code,
@@ -685,7 +691,7 @@ def collection_for(lay: Layer, layers: list[Layer], thumb: Path) -> dict:
         "contacts": [{"name": "Portolan Mirrors", "organization": "Portolan Mirrors",
                       "roles": ["maintainer"], "emails": [{"value": CONTACT}]}],
         "extent": {"spatial": {"bbox": [union_bbox([rec["cog"]["header"]["bbox"] for rec in lay.items])]},
-                   "temporal": {"interval": [["2025-01-01T00:00:00Z", "2025-12-31T23:59:59Z"]]}},
+                   "temporal": {"interval": [[lay.start, lay.end]]}},
         "updated": lay.updated,
         "landfire:source_updated": lay.source_updated,
         "landfire:version": f"{lay.version_label} ({lay.version_number})",
@@ -1074,7 +1080,7 @@ LANDFIRE's metadata: "Products are created at a 30meter raster; however, the app
 products varies by location and specific use." It names national and regional strategic
 planning and planning for large sub-regional landscapes as the intended uses, and asks managers
 to evaluate the products against the scale of their own needs. The fuel layers reflect
-disturbances to the end of fiscal year 2025 (September 30, 2025).
+disturbances to the end of fiscal year {lay.year} (September 30, {lay.year}).
 
 ## License
 

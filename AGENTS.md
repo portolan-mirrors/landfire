@@ -68,11 +68,16 @@ it is the tip) with the org's OIDC role; it uploads the catalog only. Data
 (COGs, tables, XML, overviews) and the state are uploaded from the VM:
 
 ```bash
-eval "$(~/.cargo/bin/source-coop creds --format env)"
-env -u AWS_PROFILE .venv/bin/python tools/upload_data.py --via-proxy --confirm \
-  && env -u AWS_PROFILE .venv/bin/python tools/publish.py --via-proxy --confirm \
-  && env -u AWS_PROFILE .venv/bin/python tools/publish_state.py --via-proxy --confirm
+.venv/bin/python tools/upload_data.py --via-proxy --confirm \
+  && .venv/bin/python tools/publish.py --via-proxy --confirm \
+  && .venv/bin/python tools/publish_state.py --via-proxy --confirm
 ```
+
+`--via-proxy` writes through the data.source.coop gateway with the AWS
+profile `source-coop-proxy` (`credential_process = source-coop creds`,
+`endpoint_url = https://data.source.coop`), so credentials refresh during a
+long upload. Do not export `source-coop creds` into the shell: exported keys
+override the profile.
 
 Order matters: data, then catalog, then state. `tools/publish.py` runs
 `tools/preflight.py` first and never deletes. This repository does not use
@@ -86,8 +91,10 @@ alone: pass `--force` after replacing a COG with one of the same size.
 CONUS GeoTIFF, so rebuild on a machine with GDAL and about 100 GB of scratch:
 
 1. For a new version, set `version`, `version_label` and `version_number` in
-   `tools/layers.json` (and the time interval and DOI in
-   `tools/build_catalog.py` if the FGDC metadata changed them).
+   `tools/layers.json`. The time interval (the FGDC calendar date), the DOI,
+   the citation and the cite-as titles come from the converted FGDC metadata
+   and `tools/layers.json`; `build_catalog.state_problems` refuses an item
+   from another version or without a DOI.
 2. `python tools/convert.py --jobs 6` (download, MD5 check, COG, band checksum
    check; about an hour for CONUS on 64 cores).
 3. `python tools/make_overview.py` (overviews, thumbnails, point samples).

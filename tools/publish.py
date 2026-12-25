@@ -439,6 +439,9 @@ def upload_all(session, bucket: str, uploads: list[Upload], config: dict[str, st
 
 
 PROXY_ENDPOINT = "https://data.source.coop"
+# The AWS profile whose credential_process is `source-coop creds`, so the
+# gateway credentials refresh during a long upload.
+PROXY_PROFILE = "source-coop-proxy"
 
 
 def via_proxy(config: dict[str, str]) -> dict[str, str]:
@@ -446,13 +449,15 @@ def via_proxy(config: dict[str, str]) -> dict[str, str]:
 
     The gateway names the account as the bucket, so
     s3://<bucket>/<account>/<product> becomes s3://<account>/<product>.
+    Credentials come from the ``source-coop-proxy`` profile, whose
+    credential_process (`source-coop creds`) refreshes them as they expire.
     """
     _, prefix = split_s3_uri(config["write_prefix"])
     account, _, product = prefix.partition("/")
     if not product:
         sys.exit(f"cannot address {config['write_prefix']} through the gateway")
     return dict(config, write_prefix=f"s3://{account}/{product}",
-                endpoint_url=PROXY_ENDPOINT, profile="")
+                endpoint_url=PROXY_ENDPOINT, profile=PROXY_PROFILE)
 
 
 def main() -> int:
