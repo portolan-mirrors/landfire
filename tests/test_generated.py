@@ -22,6 +22,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 import copy  # noqa: E402
 
 from build_catalog import CATALOG, PUBLIC, STATE_FILE, state_problems  # noqa: E402
+import styles  # noqa: E402
 
 REQUIRED = {"id", "stac_version", "assets", "bbox", "geometry", "collection", "links"}
 failures = []
@@ -83,6 +84,20 @@ for href in children:
         rec = state["items"][f"{cid}/{item['properties']['landfire:region'].lower()}"]
         if sorted(c["value"] for c in classes) != sorted(r["VALUE"] for r in rec["classes"]):
             failures.append(f"{cid}: {item['id']} classes differ from the raster's")
+        # The renders: one per rendering, in the styles' order, each with the
+        # data asset's nodata. The landfire render colours every class the
+        # raster holds; a grouped one leaves ungrouped codes transparent, as
+        # its overview does.
+        renders = item["properties"].get("renders") or {}
+        want = [r["name"] for r in styles.renderings(cid)]
+        if list(renders) != want:
+            failures.append(f"{cid}: {item['id']} renders {list(renders)}, expected {want}")
+        for name, r in renders.items():
+            if r.get("nodata") != item["assets"]["data"]["nodata"]:
+                failures.append(f"{cid}: {item['id']} render {name} nodata differs from the data's")
+            missing = [c["value"] for c in classes if str(c["value"]) not in r.get("colormap", {})]
+            if missing and name == "landfire":
+                failures.append(f"{cid}: {item['id']} render {name} lacks codes {missing[:5]}")
     if found != expected:
         failures.append(f"{cid}: assets differ from the state: "
                         f"{sorted(set(found) ^ set(expected))[:3]}")

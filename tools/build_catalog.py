@@ -77,9 +77,13 @@ def class_renders(lay, nodata: int) -> dict:
             colour = styles.colour_of(lay.id, r["name"], value, row)
             if colour:
                 cmap[str(value)] = [int(colour[i:i + 2], 16) for i in (1, 3, 5)] + [255]
-        if cmap and len(cmap) <= MAX_RENDER_CLASSES:
-            out[r["name"]] = {"title": f"{r['title']} ({len(cmap)} classes)",
-                              "assets": ["data"], "colormap": cmap, "nodata": nodata}
+        if len(cmap) > MAX_RENDER_CLASSES:
+            print(f"notice: {lay.id} {r['name']}: {len(cmap)} classes, over the "
+                  f"{MAX_RENDER_CLASSES} a render may hold; the items get no {r['name']} render")
+            continue
+        if cmap:
+            out[r["name"]] = {"title": r["title"], "assets": ["data"], "colormap": cmap,
+                              "nodata": nodata}
     return out
 
 
