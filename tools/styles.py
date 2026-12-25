@@ -112,10 +112,10 @@ GROUPINGS = {
                   "split the value range; LANDFIRE publishes no bands."),
         "ranges": [
             (0, 0, "Non-forested", "#BDBDBD"),
-            (1, 10, "0.1 to 1 m", "#3F007D"),
-            (11, 20, "1.1 to 2 m", "#6A51A3"),
-            (21, 40, "2.1 to 4 m", "#9E9AC8"),
-            (41, 100, "4.1 m and above", "#DADAEB"),
+            (1, 10, "0.1 to 1 m", "#253494"),
+            (11, 20, "1.1 to 2 m", "#2C7FB8"),
+            (21, 40, "2.1 to 4 m", "#41B6C4"),
+            (41, 100, "4.1 m and above", "#C7E9B4"),
         ],
     },
     "cbd": {
