@@ -15,6 +15,7 @@
       "page": "https://landfire.gov/fuel/fbfm40",
       "label_field": "FBFM40",
       "kind": "class",
+      "fgdc_definitions": true,
       "reference": {"title": "Scott and Burgan (2005), Standard fire behavior fuel models, RMRS-GTR-153", "href": "https://doi.org/10.2737/RMRS-GTR-153"}
     },
     {
@@ -24,6 +25,7 @@
       "page": "https://landfire.gov/fuel/fbfm13",
       "label_field": "FBFM13",
       "kind": "class",
+      "fgdc_definitions": true,
       "reference": {"title": "Anderson (1982), Aids to determining fuel models for estimating fire behavior, INT-GTR-122", "href": "https://doi.org/10.2737/INT-GTR-122"}
     },
     {

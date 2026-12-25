@@ -2,7 +2,7 @@
   "version": 8,
   "name": "CBD: Canopy bulk density in four bands",
   "metadata": {
-    "portolan:description": "Forest Canopy Bulk Density (CBD), canopy bulk density in four bands, from the collection's RGBA overview COG (5 legend entries: Non-forested, 0.01 to 0.05 kg/m^3, 0.06 to 0.10 kg/m^3, 0.11 to 0.20 kg/m^3, 0.21 to 0.45 kg/m^3). No data is transparent. Needs maplibre-cog-protocol for cog:// sources.",
+    "portolan:description": "Forest Canopy Bulk Density (CBD), canopy bulk density in four bands, from the collection's RGBA overview COG (5 legend entries: Non-forested, 0.01 to 0.05 kg/m^3, 0.06 to 0.10 kg/m^3, 0.11 to 0.20 kg/m^3, 0.21 kg/m^3 and above). No data is transparent. Needs maplibre-cog-protocol for cog:// sources.",
     "portolan:legend": [
       {
         "label": "Non-forested",
@@ -21,7 +21,7 @@
         "color": "#FC4E2A"
       },
       {
-        "label": "0.21 to 0.45 kg/m^3",
+        "label": "0.21 kg/m^3 and above",
         "color": "#800026"
       }
     ]

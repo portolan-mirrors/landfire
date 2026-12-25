@@ -105,14 +105,14 @@ GROUPINGS = {
         "title": "Canopy base height in four bands",
         "about": ("Canopy base height in four bands, from the stored value (metres x 10): "
                   "0 is non-forested, 1 to 10 is up to 1 m, 11 to 20 up to 2 m, 21 to 40 up "
-                  "to 4 m, 41 to 100 up to 10 m. The bands are this mirror's, chosen to "
+                  "to 4 m, 41 to 100 above 4 m (100 is LANDFIRE's \"10 m and above\"). The bands are this mirror's, chosen to "
                   "split the value range; LANDFIRE publishes no bands."),
         "ranges": [
             (0, 0, "Non-forested", "#BDBDBD"),
             (1, 10, "0.1 to 1 m", "#B10026"),
             (11, 20, "1.1 to 2 m", "#FC4E2A"),
             (21, 40, "2.1 to 4 m", "#FEB24C"),
-            (41, 100, "4.1 to 10 m", "#FFF3B0"),
+            (41, 100, "4.1 m and above", "#FFF3B0"),
         ],
     },
     "cbd": {
@@ -120,14 +120,15 @@ GROUPINGS = {
         "title": "Canopy bulk density in four bands",
         "about": ("Canopy bulk density in four bands, from the stored value (kg/m^3 x 100): "
                   "0 is non-forested, 1 to 5 is up to 0.05 kg/m^3, 6 to 10 up to 0.10, 11 to "
-                  "20 up to 0.20, 21 to 45 up to 0.45. The bands are this mirror's, chosen to "
+                  "20 up to 0.20, 21 to 45 above 0.20 (45 is LANDFIRE's \"0.45 kg/m^3 and "
+                  "above\"). The bands are this mirror's, chosen to "
                   "split the value range; LANDFIRE publishes no bands."),
         "ranges": [
             (0, 0, "Non-forested", "#BDBDBD"),
             (1, 5, "0.01 to 0.05 kg/m^3", "#FFF3B0"),
             (6, 10, "0.06 to 0.10 kg/m^3", "#FEB24C"),
             (11, 20, "0.11 to 0.20 kg/m^3", "#FC4E2A"),
-            (21, 45, "0.21 to 0.45 kg/m^3", "#800026"),
+            (21, 45, "0.21 kg/m^3 and above", "#800026"),
         ],
     },
     "cc": {

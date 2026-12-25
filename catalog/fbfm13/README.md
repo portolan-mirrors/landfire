@@ -96,10 +96,10 @@ pictures; read codes from the 30 m items.
 
 ## Known limitations
 
-- LANDFIRE's CONUS and Hawaii GeoTIFFs declare nodata 32767, but the cells outside the mapped area hold -9999 ("Fill-NoData" in the attribute table). Their COGs declare -9999; no cell value changed. The Alaska GeoTIFFs declare -32768, which their outside cells hold, and their COGs keep it. So nodata differs by region: read it from the item.
+- LANDFIRE's CONUS and Hawaii GeoTIFFs declare nodata 32767, but the cells outside the mapped area hold -9999 ("Fill-NoData" in the attribute table). Their COGs declare -9999. No cell value changed. The Alaska GeoTIFFs declare -32768, which their outside cells hold, and their COGs keep it. So nodata differs by region: read it from the item.
 - The rasters are Int16, which a GeoTIFF colour table cannot cover, so the COGs carry no palette. The colours are in `classification:classes` (`color_hint`), the CSV and the styles.
 - Each region has its own Albers equal-area projection (NAD83); Hawaii's has no EPSG code, so its items give `proj:projjson`.
-- The overviews leave out Alaska's Aleutians east of 180 degrees. The items keep them.
+- The overviews leave out the westernmost Aleutians, west of the 180th meridian (about 172 E to 180). The items keep them.
 - LANDFIRE: "Disturbances that occurred after the end of the 2025 fiscal year are not accounted for within LF 2025 fuel products." (FGDC abstract.)
 
 ## License
@@ -112,5 +112,5 @@ LANDFIRE's [FAQ page](https://landfire.gov/faqs), cite this layer as: LANDFIRE: 
 Each item's `source` asset is LANDFIRE's zip, checked against the MD5 the download page
 lists. `tools/convert.py` copies the GeoTIFF to a COG with `gdal_translate -of COG`
 (DEFLATE, predictor 2, 512 px tiles, nearest-neighbour overviews) and checks that GDAL's
-band checksum of the COG equals that of the source. The attribute CSV and FGDC XML are copied
-byte for byte. Tracking issue: [portolan-data#125](https://github.com/portolan-sdi/portolan-data/issues/125).
+band checksum of the COG equals that of the source. The attribute CSV and FGDC
+XML are copied byte for byte. Tracking issue: [portolan-data#125](https://github.com/portolan-sdi/portolan-data/issues/125).

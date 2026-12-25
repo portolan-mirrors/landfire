@@ -289,7 +289,7 @@
         "visual"
       ],
       "title": "Overview: LANDFIRE classes and colours",
-      "description": "Every class in LANDFIRE's own colour, from the R, G, B columns of the attribute CSV. CONUS, Alaska and Hawaii on one Web Mercator grid at about 611 m (zoom 8), nearest-neighbour from the 30 m COGs, as an 8-bit RGBA COG (transparent where there is no data). It is a picture of the data: read codes from the items. Alaska's Aleutians east of 180 degrees are not on it. Built by `tools/make_overview.py`.",
+      "description": "Every class in LANDFIRE's own colour, from the R, G, B columns of the attribute CSV. CONUS, Alaska and Hawaii on one Web Mercator grid at about 611 m (zoom 8), nearest-neighbour from the 30 m COGs, as an 8-bit RGBA COG (transparent where there is no data). It is a picture of the data: read codes from the items. The westernmost Aleutians, west of the 180th meridian (about 172 E to 180), are not on it. Built by `tools/make_overview.py`.",
       "file:size": 48544413,
       "file:checksum": "d50110cd088f3737620333f8d2d3338eb103e1",
       "proj:code": "EPSG:3857",
@@ -345,7 +345,7 @@
         "visual"
       ],
       "title": "Overview: Life form (EVT_LF)",
-      "description": "The `EVT_LF` column of LANDFIRE's attribute CSV: the life form of each type. CONUS, Alaska and Hawaii on one Web Mercator grid at about 611 m (zoom 8), nearest-neighbour from the 30 m COGs, as an 8-bit RGBA COG (transparent where there is no data). It is a picture of the data: read codes from the items. Alaska's Aleutians east of 180 degrees are not on it. Built by `tools/make_overview.py`.",
+      "description": "The `EVT_LF` column of LANDFIRE's attribute CSV: the life form of each type. CONUS, Alaska and Hawaii on one Web Mercator grid at about 611 m (zoom 8), nearest-neighbour from the 30 m COGs, as an 8-bit RGBA COG (transparent where there is no data). It is a picture of the data: read codes from the items. The westernmost Aleutians, west of the 180th meridian (about 172 E to 180), are not on it. Built by `tools/make_overview.py`.",
       "file:size": 26186442,
       "file:checksum": "d50110471bb09e207f00378d77a71b798f963d",
       "proj:code": "EPSG:3857",

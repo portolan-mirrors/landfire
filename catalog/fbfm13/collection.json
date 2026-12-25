@@ -274,7 +274,7 @@
       "title": "Item index (stac-geoparquet)",
       "description": "Every item of this collection, one row per item.",
       "file:size": 62595,
-      "file:checksum": "d50110bfdf188356ed9766ffc5afe8608283e2"
+      "file:checksum": "d50110f09a4c406f1a8b80995563d4f0006f1c"
     },
     "thumbnail": {
       "href": "./thumbnail.png",
@@ -295,7 +295,7 @@
         "visual"
       ],
       "title": "Overview: LANDFIRE classes and colours",
-      "description": "Every class in LANDFIRE's own colour, from the R, G, B columns of the attribute CSV. CONUS, Alaska and Hawaii on one Web Mercator grid at about 611 m (zoom 8), nearest-neighbour from the 30 m COGs, as an 8-bit RGBA COG (transparent where there is no data). It is a picture of the data: read codes from the items. Alaska's Aleutians east of 180 degrees are not on it. Built by `tools/make_overview.py`.",
+      "description": "Every class in LANDFIRE's own colour, from the R, G, B columns of the attribute CSV. CONUS, Alaska and Hawaii on one Web Mercator grid at about 611 m (zoom 8), nearest-neighbour from the 30 m COGs, as an 8-bit RGBA COG (transparent where there is no data). It is a picture of the data: read codes from the items. The westernmost Aleutians, west of the 180th meridian (about 172 E to 180), are not on it. Built by `tools/make_overview.py`.",
       "file:size": 35729749,
       "file:checksum": "d50110f3b1eabe4b71a68fa5d6613e10758258",
       "proj:code": "EPSG:3857",
@@ -438,7 +438,7 @@
         "visual"
       ],
       "title": "Overview: Fuel group (Anderson's four groups)",
-      "description": "Anderson's ([1982](https://doi.org/10.2737/INT-GTR-122)) four fuel groups: models 1 to 3 are grass, 4 to 7 shrub (chaparral and shrub fields), 8 to 10 timber litter and 11 to 13 logging slash. LANDFIRE codes 91 to 99 are not Anderson models: they mark nonburnable land. CONUS, Alaska and Hawaii on one Web Mercator grid at about 611 m (zoom 8), nearest-neighbour from the 30 m COGs, as an 8-bit RGBA COG (transparent where there is no data). It is a picture of the data: read codes from the items. Alaska's Aleutians east of 180 degrees are not on it. Built by `tools/make_overview.py`.",
+      "description": "Anderson's ([1982](https://doi.org/10.2737/INT-GTR-122)) four fuel groups: models 1 to 3 are grass, 4 to 7 shrub (chaparral and shrub fields), 8 to 10 timber litter and 11 to 13 logging slash. LANDFIRE codes 91 to 99 are not Anderson models: they mark nonburnable land. CONUS, Alaska and Hawaii on one Web Mercator grid at about 611 m (zoom 8), nearest-neighbour from the 30 m COGs, as an 8-bit RGBA COG (transparent where there is no data). It is a picture of the data: read codes from the items. The westernmost Aleutians, west of the 180th meridian (about 172 E to 180), are not on it. Built by `tools/make_overview.py`.",
       "file:size": 26684573,
       "file:checksum": "d50110debbb67f7e2986494e0c9087938b82d4",
       "proj:code": "EPSG:3857",

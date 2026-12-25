@@ -267,8 +267,8 @@
       ],
       "title": "Item index (stac-geoparquet)",
       "description": "Every item of this collection, one row per item.",
-      "file:size": 61178,
-      "file:checksum": "d50110411702bdb13a65ce15b0949a76afb70c"
+      "file:size": 60807,
+      "file:checksum": "d5011034c3e1925f2140f674817adab52ecf87"
     },
     "thumbnail": {
       "href": "./thumbnail.png",
@@ -289,7 +289,7 @@
         "visual"
       ],
       "title": "Overview: LANDFIRE classes and colours",
-      "description": "Every class in LANDFIRE's own colour, from the R, G, B columns of the attribute CSV. CONUS, Alaska and Hawaii on one Web Mercator grid at about 611 m (zoom 8), nearest-neighbour from the 30 m COGs, as an 8-bit RGBA COG (transparent where there is no data). It is a picture of the data: read codes from the items. Alaska's Aleutians east of 180 degrees are not on it. Built by `tools/make_overview.py`.",
+      "description": "Every class in LANDFIRE's own colour, from the R, G, B columns of the attribute CSV. CONUS, Alaska and Hawaii on one Web Mercator grid at about 611 m (zoom 8), nearest-neighbour from the 30 m COGs, as an 8-bit RGBA COG (transparent where there is no data). It is a picture of the data: read codes from the items. The westernmost Aleutians, west of the 180th meridian (about 172 E to 180), are not on it. Built by `tools/make_overview.py`.",
       "file:size": 25490051,
       "file:checksum": "d50110387f461b9b6cf0755463d0710d673bfc",
       "proj:code": "EPSG:3857",
@@ -397,7 +397,7 @@
         "visual"
       ],
       "title": "Overview: Canopy cover: open and closed",
-      "description": "Canopy cover in two bands of LANDFIRE's classes: 15 to 45 (cover from 10 to under 50%) and 55 to 95 (50 to 100%), with 0 non-forested. The split at 50% is this mirror's; LANDFIRE publishes ten-point classes. CONUS, Alaska and Hawaii on one Web Mercator grid at about 611 m (zoom 8), nearest-neighbour from the 30 m COGs, as an 8-bit RGBA COG (transparent where there is no data). It is a picture of the data: read codes from the items. Alaska's Aleutians east of 180 degrees are not on it. Built by `tools/make_overview.py`.",
+      "description": "Canopy cover in two bands of LANDFIRE's classes: 15 to 45 (cover from 10 to under 50%) and 55 to 95 (50 to 100%), with 0 non-forested. The split at 50% is this mirror's; LANDFIRE publishes ten-point classes. CONUS, Alaska and Hawaii on one Web Mercator grid at about 611 m (zoom 8), nearest-neighbour from the 30 m COGs, as an 8-bit RGBA COG (transparent where there is no data). It is a picture of the data: read codes from the items. The westernmost Aleutians, west of the 180th meridian (about 172 E to 180), are not on it. Built by `tools/make_overview.py`.",
       "file:size": 16177929,
       "file:checksum": "d50110ab8fbe06614919e66abda9548003eb17",
       "proj:code": "EPSG:3857",

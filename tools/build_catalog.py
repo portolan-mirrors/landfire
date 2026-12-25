@@ -61,6 +61,7 @@ EXT = {
 COG = "image/tiff; application=geotiff; profile=cloud-optimized"
 PARQUET = "application/vnd.apache.parquet"
 MULTIHASH = "d50110"
+UPSTREAM_NODATA = 32767
 POINT = (-118.75, 34.08, "the Santa Monica Mountains, California")
 FAQ = "https://landfire.gov/faqs"
 # The citation model on LANDFIRE's FAQ page ("LANDFIRE spatial data products"),
@@ -68,7 +69,7 @@ FAQ = "https://landfire.gov/faqs"
 CITATION = ("LANDFIRE: LANDFIRE {layer} layer. ({month} - last update). U.S. Department of "
             "Interior, Geological Survey, and U.S. Department of Agriculture. [Online]. "
             "Available: https://landfire.gov/data/FullExtentDownloads. "
-            "https://doi.org/10.5066/P1MAAYLC")
+            "{doi}")
 
 
 # ----------------------------------------------------------------- helpers
@@ -166,6 +167,12 @@ def state_problems(state) -> list[str]:
                     out.append(f"{key}: {part} has no size or MD5")
             if not rec.get("classes"):
                 out.append(f"{key}: no classes")
+            if rec.get("version") != layers["version"]:
+                out.append(f"{key}: converted from {rec.get('version')}, tools/layers.json says "
+                           f"{layers['version']}; run tools/convert.py")
+            if not str((rec.get("xml") or {}).get("fgdc", {}).get("doi", "")).startswith(
+                    "https://doi.org/"):
+                out.append(f"{key}: the FGDC metadata gives no DOI")
         for r in styles.renderings(lay["id"]):
             ov = (state.get("overviews") or {}).get(f"{lay['id']}/{r['name']}")
             if not ov:
@@ -228,8 +235,11 @@ class Layer:
         pub = self.fgdc["pubdate"]
         month = ["January", "February", "March", "April", "May", "June", "July", "August",
                  "September", "October", "November", "December"][int(pub[4:6]) - 1]
+        self.doi_url = self.fgdc["doi"]
+        self.doi = self.doi_url.removeprefix("https://doi.org/")
+        self.doi_title = f"LANDFIRE {self.version_number} ({self.version_label}) data release DOI"
         self.citation = CITATION.format(layer=f"{self.version_label} {self.title_short}",
-                                        month=f"{pub[:4]}, {month}")
+                                        month=f"{pub[:4]}, {month}", doi=self.doi_url)
 
     @property
     def items_url(self) -> str:
@@ -263,6 +273,10 @@ class Layer:
         return str(row[self.d["label_field"]])
 
     def definition(self, row: dict) -> str | None:
+        """LANDFIRE's FGDC definition of a class, for the layers whose FGDC
+        metadata defines their classes (``fgdc_definitions`` in layers.json)."""
+        if not self.d.get("fgdc_definitions"):
+            return None
         return self.fgdc["value_definitions"].get(self.label(row))
 
     @property
@@ -473,8 +487,7 @@ def item_for(lay: Layer, rec: dict) -> dict:
              "title": "CC0 1.0 Universal"},
             {"rel": "via", "href": lay.d["page"], "type": "text/html",
              "title": f"LANDFIRE's {lay.code} product page"},
-            {"rel": "cite-as", "href": fg["doi"] or "https://doi.org/10.5066/P1MAAYLC",
-             "type": "text/html", "title": "LANDFIRE 2.6.0 (LF 2025) data release DOI"},
+            {"rel": "cite-as", "href": lay.doi_url, "type": "text/html", "title": lay.doi_title},
             {"rel": "alternate", "href": browser(f"{folder}/{iid}.json"), "type": "text/html",
              "title": "Open in the data browser"},
         ],
@@ -589,7 +602,8 @@ def overview_asset(lay: Layer, r: dict) -> dict:
         "description": (f"{about} CONUS, Alaska and Hawaii on one Web Mercator grid at about "
                         "611 m (zoom 8), nearest-neighbour from the 30 m COGs, as an 8-bit RGBA "
                         "COG (transparent where there is no data). It is a picture of the data: "
-                        "read codes from the items. Alaska's Aleutians east of 180 degrees are "
+                        "read codes from the items. The westernmost Aleutians, west of the 180th "
+                        "meridian (about 172 E to 180), are "
                         "not on it. Built by `tools/make_overview.py`."),
         "file:size": ov["size"],
         "file:checksum": multihash(ov["md5"]),
@@ -675,7 +689,7 @@ def collection_for(lay: Layer, layers: list[Layer], thumb: Path) -> dict:
         "updated": lay.updated,
         "landfire:source_updated": lay.source_updated,
         "landfire:version": f"{lay.version_label} ({lay.version_number})",
-        "sci:doi": "10.5066/P1MAAYLC",
+        "sci:doi": lay.doi,
         "sci:citation": lay.citation,
         "item_assets": {
             "data": {"type": COG, "roles": ["data"], "title": f"{lay.code} codes (COG)"},
@@ -700,8 +714,7 @@ def collection_for(lay: Layer, layers: list[Layer], thumb: Path) -> dict:
              "title": f"LANDFIRE's {lay.code} product page"},
             {"rel": "via", "href": DOWNLOADS, "type": "text/html",
              "title": "LANDFIRE Full Extent Downloads"},
-            {"rel": "cite-as", "href": "https://doi.org/10.5066/P1MAAYLC", "type": "text/html",
-             "title": "LANDFIRE 2.6.0 (LF 2025) data release DOI"},
+            {"rel": "cite-as", "href": lay.doi_url, "type": "text/html", "title": lay.doi_title},
             *([{"rel": "describedby", "href": lay.d["reference"]["href"], "type": "text/html",
                 "title": lay.d["reference"]["title"]}] if lay.d.get("reference") else []),
             *item_links,
@@ -862,32 +875,50 @@ LANDFIRE's [FAQ page]({FAQ}), cite this layer as: {lay.citation}
 Each item's `source` asset is LANDFIRE's zip, checked against the MD5 the download page
 lists. `tools/convert.py` copies the GeoTIFF to a COG with `gdal_translate -of COG`
 (DEFLATE, predictor 2, 512 px tiles, nearest-neighbour overviews) and checks that GDAL's
-band checksum of the COG equals that of the source. The attribute CSV and FGDC XML are copied
-byte for byte. Tracking issue: [portolan-data#125]({ISSUE}).
+band checksum of the COG equals that of the source.{remap_note(lay)} The attribute CSV and FGDC
+XML are copied byte for byte. Tracking issue: [portolan-data#125]({ISSUE}).
 """
+
+
+def remap_note(lay: Layer) -> str:
+    """The items whose source had tiles missing, read as its nodata, that the COG
+    writes as -9999; empty when there are none."""
+    notes = [f" In `{lay.item_id(rec)}`, {fmt_int(rec['source_nodata_pixels'])} cells missing "
+             f"from LANDFIRE's GeoTIFF (they read as {UPSTREAM_NODATA}, its declared nodata) are "
+             "written as -9999, so that COG's band checksum differs from the source's; the "
+             "conversion checked instead that every value's cell count in the COG equals the "
+             "attribute table's."
+             for rec in lay.items
+             if rec.get("source_nodata_pixels") and int(rec["cog"]["header"]["nodata"]) == -9999]
+    return "".join(notes)
 
 
 def known_issues(lay: Layer) -> str:
     out = [
         "- LANDFIRE's CONUS and Hawaii GeoTIFFs declare nodata 32767, but the cells outside the "
         "mapped area hold -9999 (\"Fill-NoData\" in the attribute table). Their COGs declare "
-        "-9999; no cell value changed. The Alaska GeoTIFFs declare -32768, which their outside "
-        "cells hold, and their COGs keep it. So nodata differs by region: read it from the item.",
+        f"-9999.{remap_note(lay) or ' No cell value changed.'} The Alaska GeoTIFFs declare "
+        "-32768, which their outside cells hold, and their COGs keep it. So nodata differs by "
+        "region: read it from the item.",
         "- The rasters are Int16, which a GeoTIFF colour table cannot cover, so the COGs carry "
         "no palette. The colours are in `classification:classes` (`color_hint`), the CSV and "
         "the styles.",
         "- Each region has its own Albers equal-area projection (NAD83); Hawaii's has no EPSG "
         "code, so its items give `proj:projjson`.",
-        "- The overviews leave out Alaska's Aleutians east of 180 degrees. The items keep them.",
+        "- The overviews leave out the westernmost Aleutians, west of the 180th meridian (about "
+        "172 E to 180). The items keep them.",
     ]
-    if lay.d["theme"] == "Fuel" or lay.id in ("evc", "evh"):
-        out.append("- LANDFIRE: \"Disturbances that occurred after the end of the 2025 fiscal "
-                   "year are not accounted for within LF 2025 fuel products.\" (FGDC abstract.)")
+    caveat = re.search(r"Disturbances that occurred after the end of the \d{4} fiscal year are "
+                       r"not accounted for[^.]*\.", lay.fgdc["abstract"])
+    if caveat:
+        out.append(f"- LANDFIRE: \"{caveat.group(0)}\" (FGDC abstract.)")
     if lay.id == "cc":
         out.append("- The FGDC metadata defines `CC_PERCENT` as \"Display attribute. Canopy height "
                    "meters * 10 (midpoints)\", which does not match the column: it holds the "
                    "canopy cover class (for example \"Tree Cover >= 10 and < 20%\"). The value is "
-                   "the class midpoint in percent (15 for 10 to under 20%).")
+                   "the class midpoint in percent (15 for 10 to under 20%). The FGDC value "
+                   "definitions also give \"Non-Forested\" as \"5%\"; this catalog does not "
+                   "publish them as class descriptions.")
     if lay.id == "evt":
         out.append("- The attribute CSV is LANDFIRE's national EVT list, so it holds types "
                    "from every region; the `classes` table holds only the types present.")
@@ -1088,7 +1119,7 @@ from rasterio.warp import transform
 lon, lat = {lon}, {lat}
 base = "{PUBLIC}"
 for layer in {ids!r}:
-    url = f"{{base}}/{{layer}}/{{layer}}-conus/LF2025_{{layer.upper()}}_CONUS.tif"
+    url = f"{{base}}/{{layer}}/{{layer}}-conus/{fb.version}_{{layer.upper()}}_CONUS.tif"
     with rasterio.open(url) as ds:
         (x,), (y,) = transform("EPSG:4326", ds.crs, [lon], [lat])
         print(layer, int(next(ds.sample([(x, y)]))[0]))

@@ -268,7 +268,7 @@
       "title": "Item index (stac-geoparquet)",
       "description": "Every item of this collection, one row per item.",
       "file:size": 62503,
-      "file:checksum": "d501101adc622140b62dd9f16f4c3b4b55c54d"
+      "file:checksum": "d50110934ef2b3fa5e402ea7a97e09ec02e75b"
     },
     "thumbnail": {
       "href": "./thumbnail.png",
@@ -289,7 +289,7 @@
         "visual"
       ],
       "title": "Overview: LANDFIRE classes and colours",
-      "description": "Every class in LANDFIRE's own colour, from the R, G, B columns of the attribute CSV. CONUS, Alaska and Hawaii on one Web Mercator grid at about 611 m (zoom 8), nearest-neighbour from the 30 m COGs, as an 8-bit RGBA COG (transparent where there is no data). It is a picture of the data: read codes from the items. Alaska's Aleutians east of 180 degrees are not on it. Built by `tools/make_overview.py`.",
+      "description": "Every class in LANDFIRE's own colour, from the R, G, B columns of the attribute CSV. CONUS, Alaska and Hawaii on one Web Mercator grid at about 611 m (zoom 8), nearest-neighbour from the 30 m COGs, as an 8-bit RGBA COG (transparent where there is no data). It is a picture of the data: read codes from the items. The westernmost Aleutians, west of the 180th meridian (about 172 E to 180), are not on it. Built by `tools/make_overview.py`.",
       "file:size": 25684948,
       "file:checksum": "d501100222b0e6c6de558582d4f74c975818ba",
       "proj:code": "EPSG:3857",
@@ -487,7 +487,7 @@
         "visual"
       ],
       "title": "Overview: Canopy bulk density in four bands",
-      "description": "Canopy bulk density in four bands, from the stored value (kg/m^3 x 100): 0 is non-forested, 1 to 5 is up to 0.05 kg/m^3, 6 to 10 up to 0.10, 11 to 20 up to 0.20, 21 to 45 up to 0.45. The bands are this mirror's, chosen to split the value range; LANDFIRE publishes no bands. CONUS, Alaska and Hawaii on one Web Mercator grid at about 611 m (zoom 8), nearest-neighbour from the 30 m COGs, as an 8-bit RGBA COG (transparent where there is no data). It is a picture of the data: read codes from the items. Alaska's Aleutians east of 180 degrees are not on it. Built by `tools/make_overview.py`.",
+      "description": "Canopy bulk density in four bands, from the stored value (kg/m^3 x 100): 0 is non-forested, 1 to 5 is up to 0.05 kg/m^3, 6 to 10 up to 0.10, 11 to 20 up to 0.20, 21 to 45 above 0.20 (45 is LANDFIRE's \"0.45 kg/m^3 and above\"). The bands are this mirror's, chosen to split the value range; LANDFIRE publishes no bands. CONUS, Alaska and Hawaii on one Web Mercator grid at about 611 m (zoom 8), nearest-neighbour from the 30 m COGs, as an 8-bit RGBA COG (transparent where there is no data). It is a picture of the data: read codes from the items. The westernmost Aleutians, west of the 180th meridian (about 172 E to 180), are not on it. Built by `tools/make_overview.py`.",
       "file:size": 20144712,
       "file:checksum": "d501107fa98dd3619bfe080004839579bb05e6",
       "proj:code": "EPSG:3857",
@@ -540,7 +540,7 @@
           "color": "#FC4E2A"
         },
         {
-          "label": "0.21 to 0.45 kg/m^3",
+          "label": "0.21 kg/m^3 and above",
           "color": "#800026"
         }
       ]
@@ -553,8 +553,8 @@
       ],
       "title": "Canopy bulk density in four bands",
       "description": "MapLibre style over overview-bands.tif.",
-      "file:size": 1697,
-      "file:checksum": "d50110b226985b809fefde9825dab1d7524086"
+      "file:size": 1701,
+      "file:checksum": "d501101389c26bc3e5e2e3b20c449d619d1382"
     }
   }
 }

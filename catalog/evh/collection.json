@@ -289,7 +289,7 @@
         "visual"
       ],
       "title": "Overview: LANDFIRE classes and colours",
-      "description": "Every class in LANDFIRE's own colour, from the R, G, B columns of the attribute CSV. CONUS, Alaska and Hawaii on one Web Mercator grid at about 611 m (zoom 8), nearest-neighbour from the 30 m COGs, as an 8-bit RGBA COG (transparent where there is no data). It is a picture of the data: read codes from the items. Alaska's Aleutians east of 180 degrees are not on it. Built by `tools/make_overview.py`.",
+      "description": "Every class in LANDFIRE's own colour, from the R, G, B columns of the attribute CSV. CONUS, Alaska and Hawaii on one Web Mercator grid at about 611 m (zoom 8), nearest-neighbour from the 30 m COGs, as an 8-bit RGBA COG (transparent where there is no data). It is a picture of the data: read codes from the items. The westernmost Aleutians, west of the 180th meridian (about 172 E to 180), are not on it. Built by `tools/make_overview.py`.",
       "file:size": 69367939,
       "file:checksum": "d501109c8af0336c3c2dcfeaf5f44ee4f553ce",
       "proj:code": "EPSG:3857",
@@ -345,7 +345,7 @@
         "visual"
       ],
       "title": "Overview: Life form of the height class",
-      "description": "The life form that the height code measures. The FGDC metadata defines the codes: \"101 to 199 - Tree heights 1 meter to 99 meters or greater. 201 to 230 - Shrub heights - 1 meter to 3 meters or greater. 301 to 310 - Herb heights - 0.1 meter to 1 meter or greater.\" Codes 11 to 100 are land cover with no height value; see the CSV for each. CONUS, Alaska and Hawaii on one Web Mercator grid at about 611 m (zoom 8), nearest-neighbour from the 30 m COGs, as an 8-bit RGBA COG (transparent where there is no data). It is a picture of the data: read codes from the items. Alaska's Aleutians east of 180 degrees are not on it. Built by `tools/make_overview.py`.",
+      "description": "The life form that the height code measures. The FGDC metadata defines the codes: \"101 to 199 - Tree heights 1 meter to 99 meters or greater. 201 to 230 - Shrub heights - 1 meter to 3 meters or greater. 301 to 310 - Herb heights - 0.1 meter to 1 meter or greater.\" Codes 11 to 100 are land cover with no height value; see the CSV for each. CONUS, Alaska and Hawaii on one Web Mercator grid at about 611 m (zoom 8), nearest-neighbour from the 30 m COGs, as an 8-bit RGBA COG (transparent where there is no data). It is a picture of the data: read codes from the items. The westernmost Aleutians, west of the 180th meridian (about 172 E to 180), are not on it. Built by `tools/make_overview.py`.",
       "file:size": 23719652,
       "file:checksum": "d501104f9c6904e5287d2e60cb51fc9a9c085a",
       "proj:code": "EPSG:3857",

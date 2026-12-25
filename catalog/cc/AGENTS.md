@@ -57,8 +57,6 @@ It prints the attribute row of the code at that cell:
 {'VALUE': 0, 'PIXELS': 6701153779, 'CC_PERCENT': 'Non-Forested'}
 ```
 
-Code 0 is `Non-Forested`: "5%" (LANDFIRE's FGDC metadata; the same text is the class's `description` in `classification:classes`).
-
 The classes present in Hawaii, largest first:
 
 ```sql
@@ -85,12 +83,12 @@ GROUP BY region ORDER BY region;
 
 ## Quirks
 
-- LANDFIRE's CONUS and Hawaii GeoTIFFs declare nodata 32767, but the cells outside the mapped area hold -9999 ("Fill-NoData" in the attribute table). Their COGs declare -9999; no cell value changed. The Alaska GeoTIFFs declare -32768, which their outside cells hold, and their COGs keep it. So nodata differs by region: read it from the item.
+- LANDFIRE's CONUS and Hawaii GeoTIFFs declare nodata 32767, but the cells outside the mapped area hold -9999 ("Fill-NoData" in the attribute table). Their COGs declare -9999. In `cc-conus`, 1,048,576 cells missing from LANDFIRE's GeoTIFF (they read as 32767, its declared nodata) are written as -9999, so that COG's band checksum differs from the source's; the conversion checked instead that every value's cell count in the COG equals the attribute table's. The Alaska GeoTIFFs declare -32768, which their outside cells hold, and their COGs keep it. So nodata differs by region: read it from the item.
 - The rasters are Int16, which a GeoTIFF colour table cannot cover, so the COGs carry no palette. The colours are in `classification:classes` (`color_hint`), the CSV and the styles.
 - Each region has its own Albers equal-area projection (NAD83); Hawaii's has no EPSG code, so its items give `proj:projjson`.
-- The overviews leave out Alaska's Aleutians east of 180 degrees. The items keep them.
+- The overviews leave out the westernmost Aleutians, west of the 180th meridian (about 172 E to 180). The items keep them.
 - LANDFIRE: "Disturbances that occurred after the end of the 2025 fiscal year are not accounted for within LF 2025 fuel products." (FGDC abstract.)
-- The FGDC metadata defines `CC_PERCENT` as "Display attribute. Canopy height meters * 10 (midpoints)", which does not match the column: it holds the canopy cover class (for example "Tree Cover >= 10 and < 20%"). The value is the class midpoint in percent (15 for 10 to under 20%).
+- The FGDC metadata defines `CC_PERCENT` as "Display attribute. Canopy height meters * 10 (midpoints)", which does not match the column: it holds the canopy cover class (for example "Tree Cover >= 10 and < 20%"). The value is the class midpoint in percent (15 for 10 to under 20%). The FGDC value definitions also give "Non-Forested" as "5%"; this catalog does not publish them as class descriptions.
 
 ## Related collections
 

@@ -7,7 +7,8 @@ resampling (GDAL reads the COG's internal overview nearest the target
 resolution), and the class codes are painted with the colours of each
 rendering in ``tools/styles.py``: an 8-bit RGBA COG, transparent where there
 is no data, with each band's statistics embedded. Alaska's westernmost
-Aleutians, east of 180, fall outside the grid; the data keeps them.
+Aleutians, west of the 180th meridian (about 172 E to 180), fall outside the
+grid; the data keeps them.
 
 The thumbnail frames the region ``styles.FRAMES`` names, at 1024 x 683 px,
 over the Esri World Light Gray canvas, from the default overview. The render

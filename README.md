@@ -20,7 +20,9 @@ Alaska and Hawaii, at 30 m:
 LANDFIRE publishes each layer and region as a zip on its
 [Full Extent Downloads](https://landfire.gov/data/FullExtentDownloads) page. This mirror
 converts each GeoTIFF to a Cloud Optimized GeoTIFF with the same Int16 codes (checked
-with GDAL's band checksum), and hosts it on Source Cooperative with LANDFIRE's attribute
+with GDAL's band checksum; for CC CONUS, whose GeoTIFF lacks 1,048,576 cells of ocean that
+the COG writes as nodata, with a cell count of every value against LANDFIRE's attribute
+table), and hosts it on Source Cooperative with LANDFIRE's attribute
 CSV, the FGDC metadata, a Parquet table of the classes present, two overview COGs per
 layer and the STAC metadata. Each collection has one item per region and a
 stac-geoparquet `items.parquet`.
