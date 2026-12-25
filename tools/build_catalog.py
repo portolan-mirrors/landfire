@@ -57,7 +57,32 @@ EXT = {
     "sci": "https://stac-extensions.github.io/scientific/v1.0.0/schema.json",
     "contacts": "https://stac-extensions.github.io/contacts/v1.0.0/schema.json",
     "table": "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "render": "https://stac-extensions.github.io/render/v2.0.0/schema.json",
 }
+# portolan-browser's discrete colormap table holds at most 1,024 entries; an
+# item with more classes gets no render rather than a truncated one.
+MAX_RENDER_CLASSES = 1024
+
+
+def class_renders(lay, nodata: int) -> dict:
+    """Renders of the data COG, one per rendering in tools/styles.py (the
+    default first, as the overviews and styles order them): every code
+    present in any region keyed to the colour that rendering gives it, so an
+    item page draws the full-resolution COG as the collection's overview
+    looks. Codes without a colour draw transparent, like nodata."""
+    out = {}
+    for r in styles.renderings(lay.id):
+        cmap = {}
+        for value, row in sorted(lay.all_classes().items()):
+            colour = styles.colour_of(lay.id, r["name"], value, row)
+            if colour:
+                cmap[str(value)] = [int(colour[i:i + 2], 16) for i in (1, 3, 5)] + [255]
+        if cmap and len(cmap) <= MAX_RENDER_CLASSES:
+            out[r["name"]] = {"title": f"{r['title']} ({len(cmap)} classes)",
+                              "assets": ["data"], "colormap": cmap, "nodata": nodata}
+    return out
+
+
 COG = "image/tiff; application=geotiff; profile=cloud-optimized"
 PARQUET = "application/vnd.apache.parquet"
 MULTIHASH = "d50110"
@@ -435,6 +460,9 @@ def item_for(lay: Layer, rec: dict) -> dict:
         "bands": [band_for(lay, rec)],
         "classification:classes": classes_for(lay, rec),
     }
+    renders = class_renders(lay, int(h["nodata"]))
+    if renders:
+        props["renders"] = renders
     assets = {
         "data": data,
         "classes": {
@@ -485,7 +513,8 @@ def item_for(lay: Layer, rec: dict) -> dict:
         "type": "Feature",
         "stac_version": "1.1.0",
         "stac_extensions": [EXT[k] for k in ("portolan", "file", "proj", "raster",
-                                             "classification", "table")],
+                                             "classification", "table")]
+                           + ([EXT["render"]] if renders else []),
         "id": iid,
         "geometry": as_multipolygon(h["geometry"]),
         "bbox": h["bbox"],
