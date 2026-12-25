@@ -756,10 +756,6 @@ def collection_for(lay: Layer, layers: list[Layer], thumb: Path) -> dict:
 
 # -------------------------------------------------------------------- docs
 
-def nodata_list(lay: Layer) -> str:
-    return ", ".join(f"{rec['region']} {int(rec['cog']['header']['nodata'])}" for rec in lay.items)
-
-
 def region_table(lay: Layer) -> str:
     rows = ["| Item | Region | COG size | Grid (rows x columns) | Nodata | Classes present "
             "| Mapped cells |",
@@ -989,17 +985,25 @@ GROUP BY ALL ORDER BY km2 DESC;
 
 
 def scaled_sql(lay: Layer) -> str:
+    """The mean of forested cells below the open-ended top class, and that class's
+    share: the top code (CBH 100, CBD 45) means "at least", so counting it at its
+    lower bound would understate the mean."""
     if lay.kind != "scaled":
         return ""
     conus = lay.url(lay.items[0]["classes_parquet"]["path"])
+    top_value, top_row = max(lay.all_classes().items())
+    top = lay.label(top_row)
     return f"""
 
-The mean over forested cells in CONUS, in {lay.d['unit']} (code times `raster:scale`
-{lay.d['scale']}):
+Code {top_value} is open-ended (LANDFIRE's "{top}"), so no mean over all forested cells is
+exact. This gives the mean of the forested cells below it, in {lay.d['unit']} (code times
+`raster:scale` {lay.d['scale']}), and the share of forested cells in code {top_value}, in CONUS:
 
 ```sql
 INSTALL httpfs; LOAD httpfs;
-SELECT round(sum(VALUE * PIXELS) / sum(PIXELS) * {lay.d['scale']}, 3) AS mean
+SELECT round(sum(VALUE * PIXELS) FILTER (WHERE VALUE < {top_value})
+             / sum(PIXELS) FILTER (WHERE VALUE < {top_value}) * {lay.d['scale']}, 3) AS mean_below_top,
+       round(100 * sum(PIXELS) FILTER (WHERE VALUE = {top_value}) / sum(PIXELS), 1) AS pct_top
 FROM read_parquet('{conus}')
 WHERE VALUE > 0;
 ```"""
@@ -1072,7 +1076,7 @@ RELATED = {
 }
 
 
-def related(lay: Layer, layers: list[Layer]) -> str:
+def related(lay: Layer) -> str:
     """The closest sibling layer and why; all eight share a grid per region."""
     other, why = RELATED[lay.id]
     return (f"[`{other}`](../{other}/collection.json) holds {why}. Every layer in the "
@@ -1080,7 +1084,7 @@ def related(lay: Layer, layers: list[Layer]) -> str:
             "index reads the same place in all eight.")
 
 
-def collection_agents(lay: Layer, layers: list[Layer]) -> str:
+def collection_agents(lay: Layer) -> str:
     g = styles.GROUPINGS[lay.id]
     return f"""# Agent guide: {lay.title}
 
@@ -1105,7 +1109,7 @@ This guide covers what is particular to {lay.code}. In LANDFIRE's words (FGDC ab
 
 ## Related collections
 
-{related(lay, layers)}
+{related(lay)}
 """
 
 
@@ -1313,7 +1317,7 @@ def build(from_published: bool = False) -> list[Layer]:
         for r in rend:
             dump(cdir / "styles" / f"{r['name']}.json", style_for(lay, r))
         write_text(cdir / "README.md", collection_readme(lay, layers))
-        write_text(cdir / "AGENTS.md", collection_agents(lay, layers))
+        write_text(cdir / "AGENTS.md", collection_agents(lay))
         thumb = cdir / "thumbnail.png"
         if not thumb.exists() or md5_file(thumb) != lay.thumb["md5"]:
             raise SystemExit(f"{thumb} is not the recorded thumbnail; run tools/make_overview.py")

@@ -31,12 +31,15 @@ FROM read_parquet('https://data.source.coop/portolan-mirrors/landfire/cbd/cbd-co
 GROUP BY ALL ORDER BY km2 DESC;
 ```
 
-The mean over forested cells in CONUS, in kg/m^3 (code times `raster:scale`
-0.01):
+Code 45 is open-ended (LANDFIRE's "CBD >= 0.45 kg/m^3"), so no mean over all forested cells is
+exact. This gives the mean of the forested cells below it, in kg/m^3 (code times
+`raster:scale` 0.01), and the share of forested cells in code 45, in CONUS:
 
 ```sql
 INSTALL httpfs; LOAD httpfs;
-SELECT round(sum(VALUE * PIXELS) / sum(PIXELS) * 0.01, 3) AS mean
+SELECT round(sum(VALUE * PIXELS) FILTER (WHERE VALUE < 45)
+             / sum(PIXELS) FILTER (WHERE VALUE < 45) * 0.01, 3) AS mean_below_top,
+       round(100 * sum(PIXELS) FILTER (WHERE VALUE = 45) / sum(PIXELS), 1) AS pct_top
 FROM read_parquet('https://data.source.coop/portolan-mirrors/landfire/cbd/cbd-conus/LF2025_CBD_CONUS_classes.parquet')
 WHERE VALUE > 0;
 ```

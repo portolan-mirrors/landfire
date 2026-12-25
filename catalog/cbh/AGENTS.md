@@ -31,12 +31,15 @@ FROM read_parquet('https://data.source.coop/portolan-mirrors/landfire/cbh/cbh-co
 GROUP BY ALL ORDER BY km2 DESC;
 ```
 
-The mean over forested cells in CONUS, in m (code times `raster:scale`
-0.1):
+Code 100 is open-ended (LANDFIRE's "CBH >= 10 meters"), so no mean over all forested cells is
+exact. This gives the mean of the forested cells below it, in m (code times
+`raster:scale` 0.1), and the share of forested cells in code 100, in CONUS:
 
 ```sql
 INSTALL httpfs; LOAD httpfs;
-SELECT round(sum(VALUE * PIXELS) / sum(PIXELS) * 0.1, 3) AS mean
+SELECT round(sum(VALUE * PIXELS) FILTER (WHERE VALUE < 100)
+             / sum(PIXELS) FILTER (WHERE VALUE < 100) * 0.1, 3) AS mean_below_top,
+       round(100 * sum(PIXELS) FILTER (WHERE VALUE = 100) / sum(PIXELS), 1) AS pct_top
 FROM read_parquet('https://data.source.coop/portolan-mirrors/landfire/cbh/cbh-conus/LF2025_CBH_CONUS_classes.parquet')
 WHERE VALUE > 0;
 ```

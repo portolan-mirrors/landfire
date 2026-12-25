@@ -2,8 +2,10 @@
 
 Every collection has two renderings:
 
-* ``landfire``, the default: every class in LANDFIRE's own colour, from the
-  R, G, B columns of the attribute CSV that ships in each zip;
+* ``landfire``: every class in LANDFIRE's own colour, from the R, G, B
+  columns of the attribute CSV that ships in each zip. It is the default
+  unless the grouping sets ``"default": True``, as CBH and CBD do, because
+  LANDFIRE colours their non-forested code 0 black;
 * a grouping that reads the same codes another way, defined here with its
   source: the fuel model family for FBFM40 and FBFM13, the life form for EVT,
   EVC and EVH, and value bands for CBH, CBD and CC.
