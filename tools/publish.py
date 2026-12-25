@@ -444,14 +444,20 @@ PROXY_ENDPOINT = "https://data.source.coop"
 PROXY_PROFILE = "source-coop-proxy"
 
 
-def via_proxy(config: dict[str, str]) -> dict[str, str]:
+def via_proxy(config: dict[str, str], environ=None) -> dict[str, str]:
     """The same target, addressed through the data.source.coop S3 gateway.
 
     The gateway names the account as the bucket, so
     s3://<bucket>/<account>/<product> becomes s3://<account>/<product>.
     Credentials come from the ``source-coop-proxy`` profile, whose
-    credential_process (`source-coop creds`) refreshes them as they expire.
+    credential_process (`source-coop creds`) refreshes them as they expire;
+    exported AWS keys would override it, so they stop the run.
     """
+    import os
+    if (os.environ if environ is None else environ).get("AWS_ACCESS_KEY_ID"):
+        sys.exit("AWS_ACCESS_KEY_ID is set, so boto3 would use those keys and not the "
+                 f"refreshing {PROXY_PROFILE} profile: unset AWS_ACCESS_KEY_ID, "
+                 "AWS_SECRET_ACCESS_KEY and AWS_SESSION_TOKEN and run again")
     _, prefix = split_s3_uri(config["write_prefix"])
     account, _, product = prefix.partition("/")
     if not product:

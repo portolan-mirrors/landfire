@@ -479,7 +479,7 @@ def item_for(lay: Layer, rec: dict) -> dict:
         "stac_extensions": [EXT[k] for k in ("portolan", "file", "proj", "raster",
                                              "classification", "table")],
         "id": iid,
-        "geometry": h["geometry"],
+        "geometry": as_multipolygon(h["geometry"]),
         "bbox": h["bbox"],
         "properties": props,
         "links": [
@@ -513,6 +513,18 @@ def absolute_links(item: dict, rel_path: str) -> dict:
 
 
 # -------------------------------------------------------------- collection
+
+def as_multipolygon(geom: dict) -> dict:
+    """Every footprint as a MultiPolygon. Alaska's is cut at the antimeridian
+    into one; giving the others the same type keeps each items.parquet to one
+    geometry type, which also makes rustac write it byte for byte the same on
+    every run (it lists mixed types in an unordered set)."""
+    if geom["type"] == "MultiPolygon":
+        return geom
+    if geom["type"] != "Polygon":
+        raise SystemExit(f"unexpected footprint type {geom['type']}")
+    return {"type": "MultiPolygon", "coordinates": [geom["coordinates"]]}
+
 
 def union_bbox(boxes: list[list[float]]) -> list[float]:
     """The smallest bbox holding every box, antimeridian-aware.

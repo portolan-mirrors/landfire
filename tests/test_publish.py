@@ -437,7 +437,12 @@ class RecordingSession:
 
 direct = {"write_prefix": "s3://us-west-2.opendata.source.coop/acct/product",
           "region": "us-west-2", "profile": "p"}
-proxied = via_proxy(direct)
+proxied = via_proxy(direct, environ={})
+try:
+    via_proxy(direct, environ={"AWS_ACCESS_KEY_ID": "AKIA"})
+    errors.append("via_proxy accepts exported keys, which would override its profile")
+except SystemExit:
+    pass
 check(proxied["write_prefix"] == "s3://acct/product", "the gateway names the account as the bucket")
 check(proxied["endpoint_url"] == PROXY_ENDPOINT, "the gateway endpoint is set")
 check(proxied["profile"] == PROXY_PROFILE, "the gateway uses the refreshing source-coop profile")

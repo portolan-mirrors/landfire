@@ -50,6 +50,12 @@ for href in children:
     if coll["assets"].get("items", {}).get("roles") != ["collection-mirror"]:
         failures.append(f"{cid}: no collection-mirror asset for items.parquet")
     table = pq.read_table(parquet)
+    geo = json.loads(pq.ParquetFile(parquet).metadata.metadata[b"geo"])
+    types = geo["columns"]["geometry"]["geometry_types"]
+    if types != ["MultiPolygon"]:
+        # rustac lists mixed geometry types in an unordered set, so the file
+        # would differ from run to run and CI's drift check would fail.
+        failures.append(f"{cid}: items.parquet geometry types {types}, expected MultiPolygon")
     missing = REQUIRED - set(table.column_names)
     if missing:
         failures.append(f"{cid}: items.parquet lacks {sorted(missing)}")
