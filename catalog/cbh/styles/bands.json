@@ -10,19 +10,19 @@
       },
       {
         "label": "0.1 to 1 m",
-        "color": "#B10026"
+        "color": "#3F007D"
       },
       {
         "label": "1.1 to 2 m",
-        "color": "#FC4E2A"
+        "color": "#6A51A3"
       },
       {
         "label": "2.1 to 4 m",
-        "color": "#FEB24C"
+        "color": "#9E9AC8"
       },
       {
         "label": "4.1 m and above",
-        "color": "#FFF3B0"
+        "color": "#DADAEB"
       }
     ]
   },

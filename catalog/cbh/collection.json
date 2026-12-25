@@ -880,8 +880,8 @@
       ],
       "title": "Thumbnail: the Northern Rockies, Idaho and Montana",
       "description": "The default overview over the Esri World Light Gray canvas, framed on the Northern Rockies, Idaho and Montana.",
-      "file:size": 240900,
-      "file:checksum": "d501106c7f1ef7f71c8870f2292b657abf7815"
+      "file:size": 240690,
+      "file:checksum": "d50110a19b798f9b3280c0c8605066b003ebd8"
     },
     "overview-bands": {
       "href": "https://data.source.coop/portolan-mirrors/landfire/cbh/overview-bands.tif",
@@ -892,8 +892,8 @@
       ],
       "title": "Overview: Canopy base height in four bands",
       "description": "Canopy base height in four bands, from the stored value (metres x 10): 0 is non-forested, 1 to 10 is up to 1 m, 11 to 20 up to 2 m, 21 to 40 up to 4 m, 41 to 100 above 4 m (100 is LANDFIRE's \"CBH >= 10 meters\"). The bands are this mirror's, chosen to split the value range; LANDFIRE publishes no bands. CONUS, Alaska and Hawaii on one Web Mercator grid at about 611 m (zoom 8), nearest-neighbour from the 30 m COGs, as an 8-bit RGBA COG (transparent where there is no data). It is a picture of the data: read codes from the items. The westernmost Aleutians, west of the 180th meridian (about 172 E to 180), are not on it. Built by `tools/make_overview.py`.",
-      "file:size": 19645405,
-      "file:checksum": "d50110465aeef1ab4eea53c5f988db5fbb1b93",
+      "file:size": 19653600,
+      "file:checksum": "d501103a3c464af7b7b95efa096986e0fd60c7",
       "proj:code": "EPSG:3857",
       "proj:shape": [
         15889,
@@ -935,19 +935,19 @@
         },
         {
           "label": "0.1 to 1 m",
-          "color": "#B10026"
+          "color": "#3F007D"
         },
         {
           "label": "1.1 to 2 m",
-          "color": "#FC4E2A"
+          "color": "#6A51A3"
         },
         {
           "label": "2.1 to 4 m",
-          "color": "#FEB24C"
+          "color": "#9E9AC8"
         },
         {
           "label": "4.1 m and above",
-          "color": "#FFF3B0"
+          "color": "#DADAEB"
         }
       ]
     },
@@ -961,7 +961,7 @@
       "title": "Canopy base height in four bands",
       "description": "MapLibre style over overview-bands.tif.",
       "file:size": 1632,
-      "file:checksum": "d501104b5d36de22c4bbf966cf26661d4f8276"
+      "file:checksum": "d5011053dbd2ccf2438ed1153d8480b47878af"
     },
     "overview-landfire": {
       "href": "https://data.source.coop/portolan-mirrors/landfire/cbh/overview-landfire.tif",
