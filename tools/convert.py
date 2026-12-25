@@ -550,7 +550,6 @@ def main() -> int:
     todo.sort(key=lambda t: t[1] != "CONUS")
     out_root = data_dir()
     args.scratch.mkdir(parents=True, exist_ok=True)
-    state = load_state()
     failed = []
     with ProcessPoolExecutor(max_workers=args.jobs) as pool:
         futs = {pool.submit(convert_one, lay, reg, version, lst, args.zips, out_root,
@@ -563,10 +562,7 @@ def main() -> int:
                 failed.append(futs[fut])
                 print(f"FAILED {futs[fut]}: {exc}", flush=True)
                 continue
-            with state_lock():
-                state = load_state()
-                state["items"][key] = rec
-                save_state(state)
+            update_state("items", key, rec)
             print(f"{key}: {rec['cog']['size'] / 1e9:.2f} GB COG, "
                   f"{len(rec['classes'])} classes", flush=True)
     if failed:

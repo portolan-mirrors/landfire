@@ -1,97 +1,70 @@
-# Portolan Catalog Template
+# LANDFIRE fuels and vegetation (LF 2025): Portolan mirror
 
-A starting point for a [Portolan](https://www.portolan-sdi.org/) catalog whose
-metadata lives in git. Click **Use this template**, work through
-[SETUP.md](SETUP.md), and you have a repository whose CI validates every change
-before it publishes.
+[Open in data browser](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/landfire/catalog.json) · [Source repository](https://github.com/portolan-mirrors/landfire) · [Report a problem](https://github.com/portolan-mirrors/landfire/issues) · [Hosting repository](https://source.coop/portolan-mirrors/landfire)
 
-**`catalog/` is the published catalog.** Everything in it is published.
-Everything outside it never is. That boundary is the whole publish contract,
-and `tools/publish.py` has no flag or config key that widens it.
+This repository builds and maintains a [Portolan](https://www.portolan-sdi.org/) catalog
+of eight [LANDFIRE](https://landfire.gov/) layers for the conterminous United States,
+Alaska and Hawaii, at 30 m:
 
-## Three kinds of file
+| Collection | Layer |
+|---|---|
+| `fbfm40` | 40 Scott and Burgan Fire Behavior Fuel Models |
+| `fbfm13` | 13 Anderson Fire Behavior Fuel Models |
+| `cbh` | Forest Canopy Base Height |
+| `cbd` | Forest Canopy Bulk Density |
+| `cc` | Forest Canopy Cover |
+| `evt` | Existing Vegetation Type |
+| `evc` | Existing Vegetation Cover |
+| `evh` | Existing Vegetation Height |
 
-| Kind | Where | Example |
-|---|---|---|
-| Tracked and published | inside `catalog/` | STAC JSON, `README.md`, `AGENTS.md`, thumbnails, logos |
-| Tracked, never published | outside `catalog/` | `tools/`, `tests/`, `docs/`, this README, `catalog.publish.yaml` |
-| Neither | gitignored | GeoParquet, COGs, PMTiles, credentials |
+LANDFIRE publishes each layer and region as a zip on its
+[Full Extent Downloads](https://landfire.gov/data/FullExtentDownloads) page. This mirror
+converts each GeoTIFF to a Cloud Optimized GeoTIFF with the same Int16 codes (checked
+with GDAL's band checksum), and hosts it on Source Cooperative with LANDFIRE's attribute
+CSV, the FGDC metadata, a Parquet table of the classes present, two overview COGs per
+layer and the STAC metadata. Each collection has one item per region and a
+stac-geoparquet `items.parquet`.
 
-The data lives in object storage next to the published metadata. The
-repository references it by URL and never stores it.
+- Catalog: <https://data.source.coop/portolan-mirrors/landfire/catalog.json>
+- License: CC0 1.0. Every layer's FGDC metadata states: "These data are marked with a
+  Creative Common CC0 1.0 Universal License. These data are in the public domain and do
+  not have any use constraints."
+- Contact: nissim@radiant.earth
+- Tracking issue: [portolan-data#125](https://github.com/portolan-sdi/portolan-data/issues/125)
 
 ## Layout
 
-| Path | What it is |
+| Path | What |
 |---|---|
-| `catalog/` | The published tree, synced 1:1 to object storage |
-| `catalog.publish.yaml` | Where it publishes, and under what public URL |
-| `tools/publish.py` | The sync. Dry run by default |
-| `tools/upload_data.py` | The data upload. Dry run by default |
-| `tests/` | The gates CI runs on every pull request |
-| `docs/conformance.md` | Any validator finding this catalog accepts, and why |
-| `SETUP.md` | The checklist. Delete it when you are done |
+| `tools/layers.json` | The layers, version and regions |
+| `tools/convert.py` | Zip to COG, tables and state (runs on the maintainer's VM) |
+| `tools/make_overview.py` | Overview COGs, thumbnails, documented point samples |
+| `tools/styles.py` | The renderings: groupings, colours, thumbnail frames |
+| `tools/build_catalog.py` | Every STAC object and document under `catalog/` |
+| `tools/check_upstream.py` | The weekly change detection |
+| `tools/upload_data.py`, `tools/publish.py`, `tools/publish_state.py` | Uploads |
+| `catalog/` | The published catalog (tracked metadata; items are generated) |
+| `tests/` | The gates (`python3 tests/run_all.py`) |
 
-## Publish
+See [AGENTS.md](AGENTS.md) for how to rebuild and publish.
 
-```bash
-python3 tools/publish.py            # dry run: what would change
-python3 tools/publish.py --confirm  # upload; needs AWS credentials
-```
+## How this mirror stays current
 
-It never deletes. Removing a file from `catalog/` does not unpublish it, so
-delete the object yourself if that is what you meant.
+LANDFIRE releases one version a year; LF 2025 (version 2.6.0) is the newest on the
+download page. `.github/workflows/sync.yml` runs weekly. It reads every page of the
+download listing and the HTTP headers (ETag, Last-Modified, size) of the 24 mirrored zips,
+and compares them, and the MD5s the page lists, with the state the published catalog was
+built from (`sync/state.json` in the bucket). It writes the result to
+[`sync/check.json`](https://data.source.coop/portolan-mirrors/landfire/sync/check.json)
+with the organization's OIDC role, and downloads nothing.
 
-## Upload the data
+A GitHub-hosted runner cannot rebuild the mirror: a CONUS zip is up to 9 GB and needs
+about three times that on disk to convert. So when a newer version is listed, or a zip
+is replaced in place, the job opens the issue "LANDFIRE changed upstream: manual rebuild
+needed" with the details, and a maintainer reruns the conversion (AGENTS.md, Rebuilding).
+The same weekly run checks that the published metadata equals this repository's main
+branch and that every documented query runs; a failure opens "Scheduled sync check
+failed", and the next clean run closes it.
 
-The data is too large for git, so it lives outside `catalog/`.
-`tools/upload_data.py` carries it to the same bucket prefix. Set `data_dir` in
-`catalog.publish.yaml` to the directory that holds it.
-
-```bash
-python3 tools/upload_data.py            # dry run: what would change
-python3 tools/upload_data.py --confirm  # upload; needs AWS credentials
-```
-
-Both scripts share one set of rules. `upload_data.py` imports the sentinel
-guard, the content types, the change detection, and the upload pool from
-`publish.py`. It changes one thing, the directory it walks. Only the suffixes
-in its allow-list upload, so staged scratch files stay out of the bucket.
-
-## Test
-
-```bash
-python3 tests/run_all.py
-```
-
-| Gate | What it checks |
-|---|---|
-| `test_setup.py` | Template placeholders are all edited, or all untouched |
-| `test_links.py` | Every relative link and asset href resolves |
-| `test_publish.py` | Nothing outside `catalog/` can be uploaded |
-| `test_upload_data.py` | Only staged files with an allowed suffix upload |
-| `test_stac_valid.py` | Valid STAC 1.1.0 and declared extensions, via `stac-node-validator` |
-| `test_conformance.py` | Portolan conformance, via `rashid` |
-
-Both validator gates fail when their tools are absent. CI installs both.
-For local runs, install them first (Node.js 22.12.0 or newer is required):
-
-```bash
-python -m pip install 'rashid>=0.5.2,<0.6.0'
-npm install --global stac-node-validator@2.0.0
-```
-
-## What this template does not decide
-
-How a published catalog points back at the repository that maintains it. Three
-encodings are in use across real catalogs and none is standardized, so this
-template ships none of them rather than freezing one in by default. The
-tradeoffs are in
-[portolan-spec#145](https://github.com/portolan-sdi/portolan-spec/issues/145)
-and in the
-[git-backed catalogs guidance](https://github.com/portolan-sdi/portolan-spec/blob/main/specs/best-practices/git-backed-catalogs.md).
-
-## License
-
-Apache-2.0, covering the tooling in this repository. The data you catalog
-carries its own license, which belongs in `catalog/README.md`.
+Metadata changes publish on merge: `.github/workflows/publish.yml` rebuilds the tree from
+the published state and uploads the changed catalog files through the OIDC role.

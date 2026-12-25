@@ -1,0 +1,40 @@
+{
+  "version": 8,
+  "name": "CBH: LANDFIRE classes and colours",
+  "metadata": {
+    "portolan:description": "Forest Canopy Base Height (CBH), in LANDFIRE colours, from the collection's RGBA overview COG (99 legend entries: Non-Forested, CBH = 00.3 meters, CBH = 00.4 meters, CBH = 00.5 meters, CBH = 00.6 meters, CBH = 00.7 meters, CBH = 00.8 meters, CBH = 00.9 meters and 91 more). No data is transparent. Needs maplibre-cog-protocol for cog:// sources.",
+    "portolan:legend": []
+  },
+  "sources": {
+    "basemap": {
+      "type": "raster",
+      "tileSize": 256,
+      "attribution": "Esri, HERE, Garmin, (c) OpenStreetMap contributors",
+      "tiles": [
+        "https://services.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}"
+      ]
+    },
+    "landfire": {
+      "type": "raster",
+      "tileSize": 256,
+      "url": "cog://https://data.source.coop/portolan-mirrors/landfire/cbh/overview-landfire.tif",
+      "attribution": "LANDFIRE (USGS, USDA Forest Service), CC0"
+    }
+  },
+  "layers": [
+    {
+      "id": "basemap",
+      "type": "raster",
+      "source": "basemap"
+    },
+    {
+      "id": "landfire",
+      "type": "raster",
+      "source": "landfire",
+      "paint": {
+        "raster-resampling": "nearest",
+        "raster-opacity": 0.9
+      }
+    }
+  ]
+}

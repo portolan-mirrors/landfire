@@ -1,0 +1,53 @@
+{
+  "version": 8,
+  "name": "CC: Canopy cover: open and closed",
+  "metadata": {
+    "portolan:description": "Forest Canopy Cover (CC), canopy cover: open and closed, from the collection's RGBA overview COG (3 legend entries: Non-forested, 10 to under 50% cover, 50 to 100% cover). No data is transparent. Needs maplibre-cog-protocol for cog:// sources.",
+    "portolan:legend": [
+      {
+        "label": "Non-forested",
+        "color": "#BDBDBD"
+      },
+      {
+        "label": "10 to under 50% cover",
+        "color": "#A1D99B"
+      },
+      {
+        "label": "50 to 100% cover",
+        "color": "#238B45"
+      }
+    ]
+  },
+  "sources": {
+    "basemap": {
+      "type": "raster",
+      "tileSize": 256,
+      "attribution": "Esri, HERE, Garmin, (c) OpenStreetMap contributors",
+      "tiles": [
+        "https://services.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}"
+      ]
+    },
+    "landfire": {
+      "type": "raster",
+      "tileSize": 256,
+      "url": "cog://https://data.source.coop/portolan-mirrors/landfire/cc/overview-bands.tif",
+      "attribution": "LANDFIRE (USGS, USDA Forest Service), CC0"
+    }
+  },
+  "layers": [
+    {
+      "id": "basemap",
+      "type": "raster",
+      "source": "basemap"
+    },
+    {
+      "id": "landfire",
+      "type": "raster",
+      "source": "landfire",
+      "paint": {
+        "raster-resampling": "nearest",
+        "raster-opacity": 0.9
+      }
+    }
+  ]
+}

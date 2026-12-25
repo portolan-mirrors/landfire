@@ -1,0 +1,77 @@
+{
+  "version": 8,
+  "name": "EVT: Life form (EVT_LF)",
+  "metadata": {
+    "portolan:description": "Existing Vegetation Type (EVT), life form (evt_lf), from the collection's RGBA overview COG (9 legend entries: Tree, Shrub, Herb, Sparse, Barren, Agriculture, Developed, Water and 1 more). No data is transparent. Needs maplibre-cog-protocol for cog:// sources.",
+    "portolan:legend": [
+      {
+        "label": "Tree",
+        "color": "#2F6B3A"
+      },
+      {
+        "label": "Shrub",
+        "color": "#B5652B"
+      },
+      {
+        "label": "Herb",
+        "color": "#E8D36A"
+      },
+      {
+        "label": "Sparse",
+        "color": "#D9C9A8"
+      },
+      {
+        "label": "Barren",
+        "color": "#8C8C8C"
+      },
+      {
+        "label": "Agriculture",
+        "color": "#F0A8D0"
+      },
+      {
+        "label": "Developed",
+        "color": "#D7301F"
+      },
+      {
+        "label": "Water",
+        "color": "#3A7BD5"
+      },
+      {
+        "label": "Snow-Ice",
+        "color": "#D6F0FF"
+      }
+    ]
+  },
+  "sources": {
+    "basemap": {
+      "type": "raster",
+      "tileSize": 256,
+      "attribution": "Esri, HERE, Garmin, (c) OpenStreetMap contributors",
+      "tiles": [
+        "https://services.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}"
+      ]
+    },
+    "landfire": {
+      "type": "raster",
+      "tileSize": 256,
+      "url": "cog://https://data.source.coop/portolan-mirrors/landfire/evt/overview-lifeform.tif",
+      "attribution": "LANDFIRE (USGS, USDA Forest Service), CC0"
+    }
+  },
+  "layers": [
+    {
+      "id": "basemap",
+      "type": "raster",
+      "source": "basemap"
+    },
+    {
+      "id": "landfire",
+      "type": "raster",
+      "source": "landfire",
+      "paint": {
+        "raster-resampling": "nearest",
+        "raster-opacity": 0.9
+      }
+    }
+  ]
+}

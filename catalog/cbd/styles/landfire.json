@@ -1,0 +1,181 @@
+{
+  "version": 8,
+  "name": "CBD: LANDFIRE classes and colours",
+  "metadata": {
+    "portolan:description": "Forest Canopy Bulk Density (CBD), in LANDFIRE colours, from the collection's RGBA overview COG (28 legend entries: Non-Forested, CBD = 0.01 kg/m^3, CBD = 0.02 kg/m^3, CBD = 0.03 kg/m^3, CBD = 0.04 kg/m^3, CBD = 0.05 kg/m^3, CBD = 0.06 kg/m^3, CBD = 0.08 kg/m^3 and 20 more). No data is transparent. Needs maplibre-cog-protocol for cog:// sources.",
+    "portolan:legend": [
+      {
+        "value": 0,
+        "label": "Non-Forested",
+        "color": "#000000"
+      },
+      {
+        "value": 1,
+        "label": "CBD = 0.01 kg/m^3",
+        "color": "#BEFFE8"
+      },
+      {
+        "value": 2,
+        "label": "CBD = 0.02 kg/m^3",
+        "color": "#B6F8E6"
+      },
+      {
+        "value": 3,
+        "label": "CBD = 0.03 kg/m^3",
+        "color": "#B2F4E4"
+      },
+      {
+        "value": 4,
+        "label": "CBD = 0.04 kg/m^3",
+        "color": "#AEF0E3"
+      },
+      {
+        "value": 5,
+        "label": "CBD = 0.05 kg/m^3",
+        "color": "#A9ECE1"
+      },
+      {
+        "value": 6,
+        "label": "CBD = 0.06 kg/m^3",
+        "color": "#A5E8E0"
+      },
+      {
+        "value": 8,
+        "label": "CBD = 0.08 kg/m^3",
+        "color": "#9DE0DD"
+      },
+      {
+        "value": 9,
+        "label": "CBD = 0.09 kg/m^3",
+        "color": "#98DCDC"
+      },
+      {
+        "value": 11,
+        "label": "CBD = 0.11 kg/m^3",
+        "color": "#90D4D9"
+      },
+      {
+        "value": 12,
+        "label": "CBD = 0.12 kg/m^3",
+        "color": "#8CD0D7"
+      },
+      {
+        "value": 13,
+        "label": "CBD = 0.13 kg/m^3",
+        "color": "#88CCD6"
+      },
+      {
+        "value": 14,
+        "label": "CBD = 0.14 kg/m^3",
+        "color": "#83C8D5"
+      },
+      {
+        "value": 16,
+        "label": "CBD = 0.16 kg/m^3",
+        "color": "#7BC0D2"
+      },
+      {
+        "value": 17,
+        "label": "CBD = 0.17 kg/m^3",
+        "color": "#77BCD0"
+      },
+      {
+        "value": 18,
+        "label": "CBD = 0.18 kg/m^3",
+        "color": "#72B8CF"
+      },
+      {
+        "value": 19,
+        "label": "CBD = 0.19 kg/m^3",
+        "color": "#6EB4CD"
+      },
+      {
+        "value": 22,
+        "label": "CBD = 0.22 kg/m^3",
+        "color": "#62A8C9"
+      },
+      {
+        "value": 24,
+        "label": "CBD = 0.24 kg/m^3",
+        "color": "#59A1C6"
+      },
+      {
+        "value": 25,
+        "label": "CBD = 0.25 kg/m^3",
+        "color": "#559DC5"
+      },
+      {
+        "value": 27,
+        "label": "CBD = 0.27 kg/m^3",
+        "color": "#4C95C2"
+      },
+      {
+        "value": 30,
+        "label": "CBD = 0.3 kg/m^3",
+        "color": "#4089BE"
+      },
+      {
+        "value": 31,
+        "label": "CBD = 0.31 kg/m^3",
+        "color": "#3C85BC"
+      },
+      {
+        "value": 34,
+        "label": "CBD = 0.34 kg/m^3",
+        "color": "#2F79B8"
+      },
+      {
+        "value": 35,
+        "label": "CBD = 0.35 kg/m^3",
+        "color": "#2B75B7"
+      },
+      {
+        "value": 38,
+        "label": "CBD = 0.38 kg/m^3",
+        "color": "#1E69B2"
+      },
+      {
+        "value": 42,
+        "label": "CBD = 0.42 kg/m^3",
+        "color": "#0D59AD"
+      },
+      {
+        "value": 45,
+        "label": "CBD >= 0.45 kg/m^3",
+        "color": "#004DA8"
+      }
+    ]
+  },
+  "sources": {
+    "basemap": {
+      "type": "raster",
+      "tileSize": 256,
+      "attribution": "Esri, HERE, Garmin, (c) OpenStreetMap contributors",
+      "tiles": [
+        "https://services.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}"
+      ]
+    },
+    "landfire": {
+      "type": "raster",
+      "tileSize": 256,
+      "url": "cog://https://data.source.coop/portolan-mirrors/landfire/cbd/overview-landfire.tif",
+      "attribution": "LANDFIRE (USGS, USDA Forest Service), CC0"
+    }
+  },
+  "layers": [
+    {
+      "id": "basemap",
+      "type": "raster",
+      "source": "basemap"
+    },
+    {
+      "id": "landfire",
+      "type": "raster",
+      "source": "landfire",
+      "paint": {
+        "raster-resampling": "nearest",
+        "raster-opacity": 0.9
+      }
+    }
+  ]
+}

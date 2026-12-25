@@ -1,0 +1,57 @@
+{
+  "version": 8,
+  "name": "EVC: Life form of the cover class",
+  "metadata": {
+    "portolan:description": "Existing Vegetation Cover (EVC), life form of the cover class, from the collection's RGBA overview COG (4 legend entries: Other land cover (codes 11-100), Tree cover (101-199), Shrub cover (201-299), Herb cover (301-399)). No data is transparent. Needs maplibre-cog-protocol for cog:// sources.",
+    "portolan:legend": [
+      {
+        "label": "Other land cover (codes 11-100)",
+        "color": "#9E9E9E"
+      },
+      {
+        "label": "Tree cover (101-199)",
+        "color": "#2F6B3A"
+      },
+      {
+        "label": "Shrub cover (201-299)",
+        "color": "#B5652B"
+      },
+      {
+        "label": "Herb cover (301-399)",
+        "color": "#E8D36A"
+      }
+    ]
+  },
+  "sources": {
+    "basemap": {
+      "type": "raster",
+      "tileSize": 256,
+      "attribution": "Esri, HERE, Garmin, (c) OpenStreetMap contributors",
+      "tiles": [
+        "https://services.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}"
+      ]
+    },
+    "landfire": {
+      "type": "raster",
+      "tileSize": 256,
+      "url": "cog://https://data.source.coop/portolan-mirrors/landfire/evc/overview-lifeform.tif",
+      "attribution": "LANDFIRE (USGS, USDA Forest Service), CC0"
+    }
+  },
+  "layers": [
+    {
+      "id": "basemap",
+      "type": "raster",
+      "source": "basemap"
+    },
+    {
+      "id": "landfire",
+      "type": "raster",
+      "source": "landfire",
+      "paint": {
+        "raster-resampling": "nearest",
+        "raster-opacity": 0.9
+      }
+    }
+  ]
+}

@@ -28,47 +28,95 @@ Files between `ops-sync` markers are synced from [portolan-ops](https://github.c
 One canonical home per fact. If a value like a color, URL, or policy line exists in portolan-ops, link to it rather than copying it.
 <!-- ops-sync:end -->
 
-## This Repository
+# LANDFIRE fuels and vegetation: git-backed Portolan mirror
 
-A template for a git-backed Portolan catalog. Repositories created from it
-inherit everything here, so a mistake in this file propagates.
+The tools and the tracked metadata of a Portolan catalog of eight LANDFIRE
+LF 2025 layers (FBFM40, FBFM13, CBH, CBD, CC, EVT, EVC, EVH) for CONUS,
+Alaska and Hawaii, published to Source Cooperative at
+`s3://portolan-mirrors/landfire` and served at
+<https://data.source.coop/portolan-mirrors/landfire/catalog.json>.
+Tracking issue: [portolan-data#125](https://github.com/portolan-sdi/portolan-data/issues/125).
+Contact: nissim@radiant.earth.
 
-### The publish boundary
+LANDFIRE distributes zips, not cloud-native files, so this mirror hosts its
+own copies: one lossless COG per layer and region, LANDFIRE's attribute CSV
+and FGDC XML byte for byte, a Parquet table of the classes present, and two
+RGBA overview COGs per layer. About 40 GB in all.
 
-`catalog/` is the published catalog. Everything in it is published, and
-nothing outside it ever is. Do not move a file into `catalog/` to make it
-publish, and do not add a path outside `publish_dir` to `tools/publish.py`.
-The boundary is the only thing standing between a scratch file and a public
-bucket, and it holds because it is structural rather than a list of
-exclusions.
+### Edit the generator, not its output
 
-### Data never enters git
+`tools/build_catalog.py` writes every STAC object, `README.md`, `AGENTS.md`
+and style under `catalog/`. Nothing there is hand-written. Layer definitions
+are in `tools/layers.json`; the renderings (the grouping of codes, colours,
+thumbnail frames) in `tools/styles.py`. Item JSON and `items.parquet` are
+git-ignored: built and published, never committed. `catalog/*/thumbnail.png`
+is committed.
 
-Never commit a GeoParquet, COG, PMTiles, Zarr, or COPC file. If a gate needs
-bytes to check, generate them in CI. Git keeps every version of a binary
-forever and deleting it later reclaims nothing.
+### State
 
-### The conformance allow-list
+`work/state/state.json` records, per item, the zip (URL, MD5 from LANDFIRE's
+page, ETag, Last-Modified, size), the COG (size, MD5, GDAL band checksum,
+header, statistics), the CSV, the FGDC facts, the classes Parquet and the
+class rows; and the overviews, thumbnails and documented point samples. It
+is published at `sync/state.json`. `tools/build_catalog.py --from-published`
+rebuilds the tree from it, so CI needs no data. Never hand-edit the state.
 
-`ACCEPTED` in `tests/test_conformance.py` ships empty. Never add an entry
-without a matching row in `docs/conformance.md` giving the rule, where it
-fires, why it is accepted, and the issue tracking its removal.
+### Publishing
 
-### Published agent guides
+Metadata: `.github/workflows/publish.yml` publishes every push to main (while
+it is the tip) with the org's OIDC role; it uploads the catalog only. Data
+(COGs, tables, XML, overviews) and the state are uploaded from the VM:
 
-Every claim in a `catalog/**/AGENTS.md` is either quoted from a source or
-measured from the data. An invented join key or column name produces a
-confident wrong answer that nothing downstream catches.
+```bash
+eval "$(~/.cargo/bin/source-coop creds --format env)"
+env -u AWS_PROFILE .venv/bin/python tools/upload_data.py --via-proxy --confirm \
+  && env -u AWS_PROFILE .venv/bin/python tools/publish.py --via-proxy --confirm \
+  && env -u AWS_PROFILE .venv/bin/python tools/publish_state.py --via-proxy --confirm
+```
 
-### The links back to this repository
+Order matters: data, then catalog, then state. `tools/publish.py` runs
+`tools/preflight.py` first and never deletes. This repository does not use
+`portolan push`. `tools/upload_data.py` compares a multipart object by size
+alone: pass `--force` after replacing a COG with one of the same size.
 
-`catalog/catalog.json` ships a `vcs` link and an `issues` link. Both hrefs are
-setup placeholders, so `tests/test_setup.py` catches a half-edited repository.
-The Portolan spec recommends these two links for a git-backed catalog. See
-[git-backed catalogs](https://github.com/portolan-sdi/portolan-spec/blob/main/specs/best-practices/git-backed-catalogs.md),
-which merged in August 2026.
+### Rebuilding (a new LANDFIRE version or a replaced zip)
 
-Keep both hrefs absolute. The repository sits outside the published catalog,
-so a relative href resolves against the public base URL. Each placeholder
-holds a `://`, because `tests/test_links.py` treats an href without one as a
-path and looks for it on disk.
+`.github/workflows/sync.yml` checks LANDFIRE weekly and opens the issue
+"LANDFIRE changed upstream: manual rebuild needed". A runner cannot hold a
+CONUS GeoTIFF, so rebuild on a machine with GDAL and about 100 GB of scratch:
+
+1. For a new version, set `version`, `version_label` and `version_number` in
+   `tools/layers.json` (and the time interval and DOI in
+   `tools/build_catalog.py` if the FGDC metadata changed them).
+2. `python tools/convert.py --jobs 6` (download, MD5 check, COG, band checksum
+   check; about an hour for CONUS on 64 cores).
+3. `python tools/make_overview.py` (overviews, thumbnails, point samples).
+4. `python tools/build_catalog.py`, then `python tests/run_all.py`. Run
+   `tests/test_doc_queries.py` after publishing: it reads the published files.
+5. Measure the upload (`tools/upload_data.py` dry run prints the GB), then
+   publish as above, commit the tracked files, and let CI verify.
+
+### Validation
+
+`python3 tests/run_all.py` after a build (rashid, stac-node-validator, links,
+the generated tree, the change detection, the publish contract).
+`tests/test_doc_queries.py` runs every documented query against the
+published files and compares the point recipe's output with the docs.
+
+### Upstream facts that are easy to get wrong
+
+- Two nodata conventions. CONUS and Hawaii GeoTIFFs declare nodata 32767,
+  but outside cells hold -9999 ("Fill-NoData" in the attribute table); their
+  COGs declare -9999. Alaska GeoTIFFs declare -32768, which their outside
+  cells hold, and the attribute table leaves those cells out; their COGs keep
+  -32768. `convert.nodata_for` refuses anything else.
+- The CONUS and Hawaii GeoTIFFs carry statistics with the fill cells counted;
+  `tools/convert.py` replaces them with exact statistics from the value
+  attribute table.
+- The rasters are Int16, so no GeoTIFF palette: colours come from the CSV.
+- Each region has its own Albers CRS; Hawaii's has no EPSG code.
+- The EVT CSV is the national list; the CBD and CBH CSVs start with a UTF-8
+  byte order mark.
+- The FGDC definition of `CC_PERCENT` ("Canopy height meters * 10
+  (midpoints)") is wrong; the column is the cover class.
+- landfire.gov answers Python's default user agent with 403.

@@ -1,0 +1,654 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/item-assets/v1.0.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json",
+    "https://stac-extensions.github.io/raster/v2.0.0/schema.json",
+    "https://stac-extensions.github.io/classification/v2.0.0/schema.json",
+    "https://stac-extensions.github.io/scientific/v1.0.0/schema.json",
+    "https://stac-extensions.github.io/contacts/v1.0.0/schema.json"
+  ],
+  "id": "fbfm40",
+  "title": "LANDFIRE LF 2025 40 Scott and Burgan Fire Behavior Fuel Models (FBFM40)",
+  "description": "LANDFIRE LF 2025 (2.6.0) 40 Scott and Burgan Fire Behavior Fuel Models (FBFM40) for the conterminous United States, Alaska and Hawaii, 30 m. In LANDFIRE's words: \"LANDFIRE's 2025 Update (LF 2025) 40 Scott and Burgan Fire Behavior Fuel Models (FBFM40) product represents distinct distributions of fuel loadings found among surface fuel components (live and dead), size classes, and fuel types (Scott and Burgan 2005).\" One item per region holds the codes as a Cloud Optimized GeoTIFF, converted losslessly from LANDFIRE's zip, with the class dictionary (`classification:classes`), LANDFIRE's attribute CSV, a Parquet table of the classes present and the FGDC metadata. `items.parquet` indexes the items. Read the [agent guide](AGENTS.md) before you query: each region has its own Albers projection.",
+  "keywords": [
+    "LANDFIRE",
+    "wildland fire",
+    "fuels",
+    "FBFM40",
+    "40 Scott and Burgan Fire Behavior Fuel Models",
+    "United States",
+    "Alaska",
+    "Hawaii",
+    "30 m",
+    "LF 2025"
+  ],
+  "license": "CC0-1.0",
+  "providers": [
+    {
+      "name": "LANDFIRE (U.S. Geological Survey EROS and USDA Forest Service)",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://landfire.gov/",
+      "description": "LANDFIRE, a program of the U.S. Department of the Interior and the USDA Forest Service; the data are produced at the USGS Earth Resources Observation and Science (EROS) Center, Sioux Falls, SD, per the FGDC metadata. Distributes the zips on its Full Extent Downloads page."
+    },
+    {
+      "name": "Portolan Mirrors",
+      "roles": [
+        "host",
+        "processor"
+      ],
+      "url": "https://source.coop/portolan-mirrors/landfire",
+      "email": "nissim@radiant.earth",
+      "description": "Converts LANDFIRE's GeoTIFFs to COGs, and hosts them with the attribute tables, FGDC metadata, overviews, item index and documentation."
+    }
+  ],
+  "contacts": [
+    {
+      "name": "Portolan Mirrors",
+      "organization": "Portolan Mirrors",
+      "roles": [
+        "maintainer"
+      ],
+      "emails": [
+        {
+          "value": "nissim@radiant.earth"
+        }
+      ]
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          157.381986,
+          18.840195,
+          -64.05405,
+          71.448617
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2025-01-01T00:00:00Z",
+          "2025-12-31T23:59:59Z"
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-25T06:13:40Z",
+  "landfire:source_updated": "2026-11-18T19:23:56Z",
+  "landfire:version": "LF 2025 (2.6.0)",
+  "sci:doi": "10.5066/P1MAAYLC",
+  "sci:citation": "LANDFIRE: LANDFIRE LF 2025 40 Scott and Burgan Fire Behavior Fuel Models (FBFM40) layer. (2026, April - last update). U.S. Department of Interior, Geological Survey, and U.S. Department of Agriculture. [Online]. Available: https://landfire.gov/data/FullExtentDownloads. https://doi.org/10.5066/P1MAAYLC",
+  "item_assets": {
+    "data": {
+      "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+      "roles": [
+        "data"
+      ],
+      "title": "FBFM40 codes (COG)"
+    },
+    "classes": {
+      "type": "application/vnd.apache.parquet",
+      "roles": [
+        "metadata"
+      ],
+      "title": "Classes present, with pixel counts (Parquet)"
+    },
+    "attributes": {
+      "type": "text/csv",
+      "roles": [
+        "metadata"
+      ],
+      "title": "LANDFIRE's attribute CSV"
+    },
+    "metadata": {
+      "type": "application/xml",
+      "roles": [
+        "metadata"
+      ],
+      "title": "FGDC metadata"
+    },
+    "source": {
+      "type": "application/zip",
+      "roles": [
+        "source"
+      ],
+      "title": "LANDFIRE's download zip"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "LANDFIRE fuels and vegetation"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "LANDFIRE fuels and vegetation"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Agent guide"
+    },
+    {
+      "rel": "license",
+      "href": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "type": "text/html",
+      "title": "CC0 1.0 Universal"
+    },
+    {
+      "rel": "via",
+      "href": "https://landfire.gov/fuel/fbfm40",
+      "type": "text/html",
+      "title": "LANDFIRE's FBFM40 product page"
+    },
+    {
+      "rel": "via",
+      "href": "https://landfire.gov/data/FullExtentDownloads",
+      "type": "text/html",
+      "title": "LANDFIRE Full Extent Downloads"
+    },
+    {
+      "rel": "cite-as",
+      "href": "https://doi.org/10.5066/P1MAAYLC",
+      "type": "text/html",
+      "title": "LANDFIRE 2.6.0 (LF 2025) data release DOI"
+    },
+    {
+      "rel": "describedby",
+      "href": "https://doi.org/10.2737/RMRS-GTR-153",
+      "type": "text/html",
+      "title": "Scott and Burgan (2005), Standard fire behavior fuel models, RMRS-GTR-153"
+    },
+    {
+      "rel": "item",
+      "href": "./fbfm40-conus/fbfm40-conus.json",
+      "type": "application/geo+json",
+      "title": "Conterminous United States (CONUS)"
+    },
+    {
+      "rel": "item",
+      "href": "./fbfm40-ak/fbfm40-ak.json",
+      "type": "application/geo+json",
+      "title": "Alaska (AK)"
+    },
+    {
+      "rel": "item",
+      "href": "./fbfm40-hi/fbfm40-hi.json",
+      "type": "application/geo+json",
+      "title": "Hawaii (HI)"
+    },
+    {
+      "rel": "related",
+      "href": "../fbfm13/collection.json",
+      "type": "application/json",
+      "title": "LANDFIRE LF 2025 13 Anderson Fire Behavior Fuel Models (FBFM13)"
+    },
+    {
+      "rel": "related",
+      "href": "../cbh/collection.json",
+      "type": "application/json",
+      "title": "LANDFIRE LF 2025 Forest Canopy Base Height (CBH)"
+    },
+    {
+      "rel": "related",
+      "href": "../cbd/collection.json",
+      "type": "application/json",
+      "title": "LANDFIRE LF 2025 Forest Canopy Bulk Density (CBD)"
+    },
+    {
+      "rel": "related",
+      "href": "../cc/collection.json",
+      "type": "application/json",
+      "title": "LANDFIRE LF 2025 Forest Canopy Cover (CC)"
+    },
+    {
+      "rel": "related",
+      "href": "../evt/collection.json",
+      "type": "application/json",
+      "title": "LANDFIRE LF 2025 Existing Vegetation Type (EVT)"
+    },
+    {
+      "rel": "related",
+      "href": "../evc/collection.json",
+      "type": "application/json",
+      "title": "LANDFIRE LF 2025 Existing Vegetation Cover (EVC)"
+    },
+    {
+      "rel": "related",
+      "href": "../evh/collection.json",
+      "type": "application/json",
+      "title": "LANDFIRE LF 2025 Existing Vegetation Height (EVH)"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/landfire/fbfm40/collection.json",
+      "type": "text/html",
+      "title": "Open in the data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/landfire",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/landfire/issues",
+      "type": "text/html",
+      "title": "Report a problem"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/landfire",
+      "type": "text/html",
+      "title": "Hosting repository on Source Cooperative"
+    }
+  ],
+  "assets": {
+    "items": {
+      "href": "./items.parquet",
+      "type": "application/vnd.apache.parquet",
+      "roles": [
+        "collection-mirror"
+      ],
+      "title": "Item index (stac-geoparquet)",
+      "description": "Every item of this collection, one row per item.",
+      "file:size": 62533,
+      "file:checksum": "d50110e3a7f5312b4d654f5cf844e85aa7a097"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "roles": [
+        "thumbnail"
+      ],
+      "title": "Thumbnail: the Sierra Nevada and the Central Valley, California",
+      "description": "The default overview over the Esri World Light Gray canvas, framed on the Sierra Nevada and the Central Valley, California.",
+      "file:size": 587136,
+      "file:checksum": "d501100bc7ed7dbe825f0e524e3a4398d7911a"
+    },
+    "overview-landfire": {
+      "href": "https://data.source.coop/portolan-mirrors/landfire/fbfm40/overview-landfire.tif",
+      "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+      "roles": [
+        "overview",
+        "visual"
+      ],
+      "title": "Overview: LANDFIRE classes and colours",
+      "description": "Every class in LANDFIRE's own colour, from the R, G, B columns of the attribute CSV. CONUS, Alaska and Hawaii on one Web Mercator grid at about 611 m (zoom 8), nearest-neighbour from the 30 m COGs, as an 8-bit RGBA COG (transparent where there is no data). It is a picture of the data: read codes from the items. Alaska's Aleutians east of 180 degrees are not on it. Built by `tools/make_overview.py`.",
+      "file:size": 47595423,
+      "file:checksum": "d50110308f3879a60131a57f3dab78d0bae4fe",
+      "proj:code": "EPSG:3857",
+      "proj:shape": [
+        15889,
+        21118
+      ],
+      "proj:transform": [
+        611.49622628141,
+        0.0,
+        -20037508.342789244,
+        0.0,
+        -611.49622628141,
+        11753184.61533845
+      ],
+      "raster:spatial_resolution": 611.496226,
+      "bands": [
+        {
+          "name": "red",
+          "data_type": "uint8"
+        },
+        {
+          "name": "green",
+          "data_type": "uint8"
+        },
+        {
+          "name": "blue",
+          "data_type": "uint8"
+        },
+        {
+          "name": "alpha",
+          "data_type": "uint8"
+        }
+      ],
+      "landfire:legend": [
+        {
+          "value": 91,
+          "label": "NB1",
+          "color": "#686868"
+        },
+        {
+          "value": 92,
+          "label": "NB2",
+          "color": "#E1E1E1"
+        },
+        {
+          "value": 93,
+          "label": "NB3",
+          "color": "#FFEDED"
+        },
+        {
+          "value": 98,
+          "label": "NB8",
+          "color": "#000ED6"
+        },
+        {
+          "value": 99,
+          "label": "NB9",
+          "color": "#4D6E70"
+        },
+        {
+          "value": 101,
+          "label": "GR1",
+          "color": "#FFEBBE"
+        },
+        {
+          "value": 102,
+          "label": "GR2",
+          "color": "#FFD373"
+        },
+        {
+          "value": 103,
+          "label": "GR3",
+          "color": "#FFEC8B"
+        },
+        {
+          "value": 104,
+          "label": "GR4",
+          "color": "#FFFF73"
+        },
+        {
+          "value": 105,
+          "label": "GR5",
+          "color": "#F5DE29"
+        },
+        {
+          "value": 106,
+          "label": "GR6",
+          "color": "#E6E640"
+        },
+        {
+          "value": 107,
+          "label": "GR7",
+          "color": "#CDC673"
+        },
+        {
+          "value": 108,
+          "label": "GR8",
+          "color": "#8B864E"
+        },
+        {
+          "value": 121,
+          "label": "GS1",
+          "color": "#FFAA00"
+        },
+        {
+          "value": 122,
+          "label": "GS2",
+          "color": "#FFA77F"
+        },
+        {
+          "value": 123,
+          "label": "GS3",
+          "color": "#FF6300"
+        },
+        {
+          "value": 124,
+          "label": "GS4",
+          "color": "#CD6600"
+        },
+        {
+          "value": 141,
+          "label": "SH1",
+          "color": "#D7C29E"
+        },
+        {
+          "value": 142,
+          "label": "SH2",
+          "color": "#D7B09E"
+        },
+        {
+          "value": 143,
+          "label": "SH3",
+          "color": "#CD8966"
+        },
+        {
+          "value": 144,
+          "label": "SH4",
+          "color": "#895A44"
+        },
+        {
+          "value": 145,
+          "label": "SH5",
+          "color": "#CDAA66"
+        },
+        {
+          "value": 146,
+          "label": "SH6",
+          "color": "#ED7044"
+        },
+        {
+          "value": 147,
+          "label": "SH7",
+          "color": "#CD7D39"
+        },
+        {
+          "value": 148,
+          "label": "SH8",
+          "color": "#A83800"
+        },
+        {
+          "value": 149,
+          "label": "SH9",
+          "color": "#731A00"
+        },
+        {
+          "value": 161,
+          "label": "TU1",
+          "color": "#E9FFBE"
+        },
+        {
+          "value": 162,
+          "label": "TU2",
+          "color": "#AAFF00"
+        },
+        {
+          "value": 163,
+          "label": "TU3",
+          "color": "#B4D79E"
+        },
+        {
+          "value": 164,
+          "label": "TU4",
+          "color": "#70A800"
+        },
+        {
+          "value": 165,
+          "label": "TU5",
+          "color": "#267300"
+        },
+        {
+          "value": 181,
+          "label": "TL1",
+          "color": "#BEFFE8"
+        },
+        {
+          "value": 182,
+          "label": "TL2",
+          "color": "#00FFC5"
+        },
+        {
+          "value": 183,
+          "label": "TL3",
+          "color": "#BED2FF"
+        },
+        {
+          "value": 184,
+          "label": "TL4",
+          "color": "#7B68EE"
+        },
+        {
+          "value": 185,
+          "label": "TL5",
+          "color": "#BEE8FF"
+        },
+        {
+          "value": 186,
+          "label": "TL6",
+          "color": "#00C5FF"
+        },
+        {
+          "value": 187,
+          "label": "TL7",
+          "color": "#0084A8"
+        },
+        {
+          "value": 188,
+          "label": "TL8",
+          "color": "#005CE6"
+        },
+        {
+          "value": 189,
+          "label": "TL9",
+          "color": "#4D6E91"
+        },
+        {
+          "value": 201,
+          "label": "SB1",
+          "color": "#E8BEFF"
+        },
+        {
+          "value": 202,
+          "label": "SB2",
+          "color": "#C500FF"
+        },
+        {
+          "value": 203,
+          "label": "SB3",
+          "color": "#FFBEE8"
+        },
+        {
+          "value": 204,
+          "label": "SB4",
+          "color": "#FF7F7F"
+        }
+      ]
+    },
+    "style-landfire": {
+      "href": "./styles/landfire.json",
+      "type": "application/vnd.mapbox.style+json",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "title": "LANDFIRE classes and colours",
+      "description": "MapLibre style over overview-landfire.tif.",
+      "file:size": 5206,
+      "file:checksum": "d50110c024cb39834dc64ba367dd2a8ece9de9"
+    },
+    "overview-fuel-type": {
+      "href": "https://data.source.coop/portolan-mirrors/landfire/fbfm40/overview-fuel-type.tif",
+      "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+      "roles": [
+        "overview",
+        "visual"
+      ],
+      "title": "Overview: Fuel type (fuel model family)",
+      "description": "The fuel model's family, the letters of its code: Scott and Burgan ([2005](https://doi.org/10.2737/RMRS-GTR-153)) group the 40 models by the fuel type that carries the fire, and number each family in its own hundred. CONUS, Alaska and Hawaii on one Web Mercator grid at about 611 m (zoom 8), nearest-neighbour from the 30 m COGs, as an 8-bit RGBA COG (transparent where there is no data). It is a picture of the data: read codes from the items. Alaska's Aleutians east of 180 degrees are not on it. Built by `tools/make_overview.py`.",
+      "file:size": 32434981,
+      "file:checksum": "d501109b14ea33b8954484338af81f2be58244",
+      "proj:code": "EPSG:3857",
+      "proj:shape": [
+        15889,
+        21118
+      ],
+      "proj:transform": [
+        611.49622628141,
+        0.0,
+        -20037508.342789244,
+        0.0,
+        -611.49622628141,
+        11753184.61533845
+      ],
+      "raster:spatial_resolution": 611.496226,
+      "bands": [
+        {
+          "name": "red",
+          "data_type": "uint8"
+        },
+        {
+          "name": "green",
+          "data_type": "uint8"
+        },
+        {
+          "name": "blue",
+          "data_type": "uint8"
+        },
+        {
+          "name": "alpha",
+          "data_type": "uint8"
+        }
+      ],
+      "landfire:legend": [
+        {
+          "label": "NB: nonburnable",
+          "color": "#9E9E9E"
+        },
+        {
+          "label": "GR: grass",
+          "color": "#F2E05C"
+        },
+        {
+          "label": "GS: grass-shrub",
+          "color": "#E3A948"
+        },
+        {
+          "label": "SH: shrub",
+          "color": "#B5652B"
+        },
+        {
+          "label": "TU: timber-understory",
+          "color": "#7FA34A"
+        },
+        {
+          "label": "TL: timber litter",
+          "color": "#2F6B3A"
+        },
+        {
+          "label": "SB: slash-blowdown",
+          "color": "#7B4B94"
+        }
+      ]
+    },
+    "style-fuel-type": {
+      "href": "./styles/fuel-type.json",
+      "type": "application/vnd.mapbox.style+json",
+      "roles": [
+        "style"
+      ],
+      "title": "Fuel type (fuel model family)",
+      "description": "MapLibre style over overview-fuel-type.tif.",
+      "file:size": 1887,
+      "file:checksum": "d501102dc03384dbc05e7a0be30130303a50ec"
+    }
+  }
+}

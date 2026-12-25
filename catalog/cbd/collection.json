@@ -1,0 +1,560 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/item-assets/v1.0.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json",
+    "https://stac-extensions.github.io/raster/v2.0.0/schema.json",
+    "https://stac-extensions.github.io/classification/v2.0.0/schema.json",
+    "https://stac-extensions.github.io/scientific/v1.0.0/schema.json",
+    "https://stac-extensions.github.io/contacts/v1.0.0/schema.json"
+  ],
+  "id": "cbd",
+  "title": "LANDFIRE LF 2025 Forest Canopy Bulk Density (CBD)",
+  "description": "LANDFIRE LF 2025 (2.6.0) Forest Canopy Bulk Density (CBD) for the conterminous United States, Alaska and Hawaii, 30 m. In LANDFIRE's words: \"LANDFIRE's 2025 Update (LF 2025) Forest Canopy Bulk Density (CBD) describes the mass of available canopy fuel per unit canopy volume that would burn in a crown fire.\" One item per region holds the codes as a Cloud Optimized GeoTIFF, converted losslessly from LANDFIRE's zip, with the class dictionary (`classification:classes`), LANDFIRE's attribute CSV, a Parquet table of the classes present and the FGDC metadata. `items.parquet` indexes the items. Read the [agent guide](AGENTS.md) before you query: each region has its own Albers projection.",
+  "keywords": [
+    "LANDFIRE",
+    "wildland fire",
+    "fuels",
+    "CBD",
+    "Forest Canopy Bulk Density",
+    "United States",
+    "Alaska",
+    "Hawaii",
+    "30 m",
+    "LF 2025"
+  ],
+  "license": "CC0-1.0",
+  "providers": [
+    {
+      "name": "LANDFIRE (U.S. Geological Survey EROS and USDA Forest Service)",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://landfire.gov/",
+      "description": "LANDFIRE, a program of the U.S. Department of the Interior and the USDA Forest Service; the data are produced at the USGS Earth Resources Observation and Science (EROS) Center, Sioux Falls, SD, per the FGDC metadata. Distributes the zips on its Full Extent Downloads page."
+    },
+    {
+      "name": "Portolan Mirrors",
+      "roles": [
+        "host",
+        "processor"
+      ],
+      "url": "https://source.coop/portolan-mirrors/landfire",
+      "email": "nissim@radiant.earth",
+      "description": "Converts LANDFIRE's GeoTIFFs to COGs, and hosts them with the attribute tables, FGDC metadata, overviews, item index and documentation."
+    }
+  ],
+  "contacts": [
+    {
+      "name": "Portolan Mirrors",
+      "organization": "Portolan Mirrors",
+      "roles": [
+        "maintainer"
+      ],
+      "emails": [
+        {
+          "value": "nissim@radiant.earth"
+        }
+      ]
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          157.381986,
+          18.840195,
+          -64.05405,
+          71.448617
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2025-01-01T00:00:00Z",
+          "2025-12-31T23:59:59Z"
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-25T06:05:59Z",
+  "landfire:source_updated": "2026-11-18T19:06:51Z",
+  "landfire:version": "LF 2025 (2.6.0)",
+  "sci:doi": "10.5066/P1MAAYLC",
+  "sci:citation": "LANDFIRE: LANDFIRE LF 2025 Forest Canopy Bulk Density (CBD) layer. (2026, April - last update). U.S. Department of Interior, Geological Survey, and U.S. Department of Agriculture. [Online]. Available: https://landfire.gov/data/FullExtentDownloads. https://doi.org/10.5066/P1MAAYLC",
+  "item_assets": {
+    "data": {
+      "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+      "roles": [
+        "data"
+      ],
+      "title": "CBD codes (COG)"
+    },
+    "classes": {
+      "type": "application/vnd.apache.parquet",
+      "roles": [
+        "metadata"
+      ],
+      "title": "Classes present, with pixel counts (Parquet)"
+    },
+    "attributes": {
+      "type": "text/csv",
+      "roles": [
+        "metadata"
+      ],
+      "title": "LANDFIRE's attribute CSV"
+    },
+    "metadata": {
+      "type": "application/xml",
+      "roles": [
+        "metadata"
+      ],
+      "title": "FGDC metadata"
+    },
+    "source": {
+      "type": "application/zip",
+      "roles": [
+        "source"
+      ],
+      "title": "LANDFIRE's download zip"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "LANDFIRE fuels and vegetation"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "LANDFIRE fuels and vegetation"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Agent guide"
+    },
+    {
+      "rel": "license",
+      "href": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "type": "text/html",
+      "title": "CC0 1.0 Universal"
+    },
+    {
+      "rel": "via",
+      "href": "https://landfire.gov/fuel/cbd",
+      "type": "text/html",
+      "title": "LANDFIRE's CBD product page"
+    },
+    {
+      "rel": "via",
+      "href": "https://landfire.gov/data/FullExtentDownloads",
+      "type": "text/html",
+      "title": "LANDFIRE Full Extent Downloads"
+    },
+    {
+      "rel": "cite-as",
+      "href": "https://doi.org/10.5066/P1MAAYLC",
+      "type": "text/html",
+      "title": "LANDFIRE 2.6.0 (LF 2025) data release DOI"
+    },
+    {
+      "rel": "item",
+      "href": "./cbd-conus/cbd-conus.json",
+      "type": "application/geo+json",
+      "title": "Conterminous United States (CONUS)"
+    },
+    {
+      "rel": "item",
+      "href": "./cbd-ak/cbd-ak.json",
+      "type": "application/geo+json",
+      "title": "Alaska (AK)"
+    },
+    {
+      "rel": "item",
+      "href": "./cbd-hi/cbd-hi.json",
+      "type": "application/geo+json",
+      "title": "Hawaii (HI)"
+    },
+    {
+      "rel": "related",
+      "href": "../fbfm40/collection.json",
+      "type": "application/json",
+      "title": "LANDFIRE LF 2025 40 Scott and Burgan Fire Behavior Fuel Models (FBFM40)"
+    },
+    {
+      "rel": "related",
+      "href": "../fbfm13/collection.json",
+      "type": "application/json",
+      "title": "LANDFIRE LF 2025 13 Anderson Fire Behavior Fuel Models (FBFM13)"
+    },
+    {
+      "rel": "related",
+      "href": "../cbh/collection.json",
+      "type": "application/json",
+      "title": "LANDFIRE LF 2025 Forest Canopy Base Height (CBH)"
+    },
+    {
+      "rel": "related",
+      "href": "../cc/collection.json",
+      "type": "application/json",
+      "title": "LANDFIRE LF 2025 Forest Canopy Cover (CC)"
+    },
+    {
+      "rel": "related",
+      "href": "../evt/collection.json",
+      "type": "application/json",
+      "title": "LANDFIRE LF 2025 Existing Vegetation Type (EVT)"
+    },
+    {
+      "rel": "related",
+      "href": "../evc/collection.json",
+      "type": "application/json",
+      "title": "LANDFIRE LF 2025 Existing Vegetation Cover (EVC)"
+    },
+    {
+      "rel": "related",
+      "href": "../evh/collection.json",
+      "type": "application/json",
+      "title": "LANDFIRE LF 2025 Existing Vegetation Height (EVH)"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/landfire/cbd/collection.json",
+      "type": "text/html",
+      "title": "Open in the data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/landfire",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/landfire/issues",
+      "type": "text/html",
+      "title": "Report a problem"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/landfire",
+      "type": "text/html",
+      "title": "Hosting repository on Source Cooperative"
+    }
+  ],
+  "assets": {
+    "items": {
+      "href": "./items.parquet",
+      "type": "application/vnd.apache.parquet",
+      "roles": [
+        "collection-mirror"
+      ],
+      "title": "Item index (stac-geoparquet)",
+      "description": "Every item of this collection, one row per item.",
+      "file:size": 62503,
+      "file:checksum": "d501101adc622140b62dd9f16f4c3b4b55c54d"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "roles": [
+        "thumbnail"
+      ],
+      "title": "Thumbnail: the Cascades, Oregon and Washington",
+      "description": "The default overview over the Esri World Light Gray canvas, framed on the Cascades, Oregon and Washington.",
+      "file:size": 395708,
+      "file:checksum": "d501109138d815f1f341c9b0624b89a078367b"
+    },
+    "overview-landfire": {
+      "href": "https://data.source.coop/portolan-mirrors/landfire/cbd/overview-landfire.tif",
+      "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+      "roles": [
+        "overview",
+        "visual"
+      ],
+      "title": "Overview: LANDFIRE classes and colours",
+      "description": "Every class in LANDFIRE's own colour, from the R, G, B columns of the attribute CSV. CONUS, Alaska and Hawaii on one Web Mercator grid at about 611 m (zoom 8), nearest-neighbour from the 30 m COGs, as an 8-bit RGBA COG (transparent where there is no data). It is a picture of the data: read codes from the items. Alaska's Aleutians east of 180 degrees are not on it. Built by `tools/make_overview.py`.",
+      "file:size": 25684948,
+      "file:checksum": "d501100222b0e6c6de558582d4f74c975818ba",
+      "proj:code": "EPSG:3857",
+      "proj:shape": [
+        15889,
+        21118
+      ],
+      "proj:transform": [
+        611.49622628141,
+        0.0,
+        -20037508.342789244,
+        0.0,
+        -611.49622628141,
+        11753184.61533845
+      ],
+      "raster:spatial_resolution": 611.496226,
+      "bands": [
+        {
+          "name": "red",
+          "data_type": "uint8"
+        },
+        {
+          "name": "green",
+          "data_type": "uint8"
+        },
+        {
+          "name": "blue",
+          "data_type": "uint8"
+        },
+        {
+          "name": "alpha",
+          "data_type": "uint8"
+        }
+      ],
+      "landfire:legend": [
+        {
+          "value": 0,
+          "label": "Non-Forested",
+          "color": "#000000"
+        },
+        {
+          "value": 1,
+          "label": "CBD = 0.01 kg/m^3",
+          "color": "#BEFFE8"
+        },
+        {
+          "value": 2,
+          "label": "CBD = 0.02 kg/m^3",
+          "color": "#B6F8E6"
+        },
+        {
+          "value": 3,
+          "label": "CBD = 0.03 kg/m^3",
+          "color": "#B2F4E4"
+        },
+        {
+          "value": 4,
+          "label": "CBD = 0.04 kg/m^3",
+          "color": "#AEF0E3"
+        },
+        {
+          "value": 5,
+          "label": "CBD = 0.05 kg/m^3",
+          "color": "#A9ECE1"
+        },
+        {
+          "value": 6,
+          "label": "CBD = 0.06 kg/m^3",
+          "color": "#A5E8E0"
+        },
+        {
+          "value": 8,
+          "label": "CBD = 0.08 kg/m^3",
+          "color": "#9DE0DD"
+        },
+        {
+          "value": 9,
+          "label": "CBD = 0.09 kg/m^3",
+          "color": "#98DCDC"
+        },
+        {
+          "value": 11,
+          "label": "CBD = 0.11 kg/m^3",
+          "color": "#90D4D9"
+        },
+        {
+          "value": 12,
+          "label": "CBD = 0.12 kg/m^3",
+          "color": "#8CD0D7"
+        },
+        {
+          "value": 13,
+          "label": "CBD = 0.13 kg/m^3",
+          "color": "#88CCD6"
+        },
+        {
+          "value": 14,
+          "label": "CBD = 0.14 kg/m^3",
+          "color": "#83C8D5"
+        },
+        {
+          "value": 16,
+          "label": "CBD = 0.16 kg/m^3",
+          "color": "#7BC0D2"
+        },
+        {
+          "value": 17,
+          "label": "CBD = 0.17 kg/m^3",
+          "color": "#77BCD0"
+        },
+        {
+          "value": 18,
+          "label": "CBD = 0.18 kg/m^3",
+          "color": "#72B8CF"
+        },
+        {
+          "value": 19,
+          "label": "CBD = 0.19 kg/m^3",
+          "color": "#6EB4CD"
+        },
+        {
+          "value": 22,
+          "label": "CBD = 0.22 kg/m^3",
+          "color": "#62A8C9"
+        },
+        {
+          "value": 24,
+          "label": "CBD = 0.24 kg/m^3",
+          "color": "#59A1C6"
+        },
+        {
+          "value": 25,
+          "label": "CBD = 0.25 kg/m^3",
+          "color": "#559DC5"
+        },
+        {
+          "value": 27,
+          "label": "CBD = 0.27 kg/m^3",
+          "color": "#4C95C2"
+        },
+        {
+          "value": 30,
+          "label": "CBD = 0.3 kg/m^3",
+          "color": "#4089BE"
+        },
+        {
+          "value": 31,
+          "label": "CBD = 0.31 kg/m^3",
+          "color": "#3C85BC"
+        },
+        {
+          "value": 34,
+          "label": "CBD = 0.34 kg/m^3",
+          "color": "#2F79B8"
+        },
+        {
+          "value": 35,
+          "label": "CBD = 0.35 kg/m^3",
+          "color": "#2B75B7"
+        },
+        {
+          "value": 38,
+          "label": "CBD = 0.38 kg/m^3",
+          "color": "#1E69B2"
+        },
+        {
+          "value": 42,
+          "label": "CBD = 0.42 kg/m^3",
+          "color": "#0D59AD"
+        },
+        {
+          "value": 45,
+          "label": "CBD >= 0.45 kg/m^3",
+          "color": "#004DA8"
+        }
+      ]
+    },
+    "style-landfire": {
+      "href": "./styles/landfire.json",
+      "type": "application/vnd.mapbox.style+json",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "title": "LANDFIRE classes and colours",
+      "description": "MapLibre style over overview-landfire.tif.",
+      "file:size": 4200,
+      "file:checksum": "d50110c5c4fe463faeb7a4d28948b0ee422f08"
+    },
+    "overview-bands": {
+      "href": "https://data.source.coop/portolan-mirrors/landfire/cbd/overview-bands.tif",
+      "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+      "roles": [
+        "overview",
+        "visual"
+      ],
+      "title": "Overview: Canopy bulk density in four bands",
+      "description": "Canopy bulk density in four bands, from the stored value (kg/m^3 x 100): 0 is non-forested, 1 to 5 is up to 0.05 kg/m^3, 6 to 10 up to 0.10, 11 to 20 up to 0.20, 21 to 45 up to 0.45. The bands are this mirror's, chosen to split the value range; LANDFIRE publishes no bands. CONUS, Alaska and Hawaii on one Web Mercator grid at about 611 m (zoom 8), nearest-neighbour from the 30 m COGs, as an 8-bit RGBA COG (transparent where there is no data). It is a picture of the data: read codes from the items. Alaska's Aleutians east of 180 degrees are not on it. Built by `tools/make_overview.py`.",
+      "file:size": 20144712,
+      "file:checksum": "d501107fa98dd3619bfe080004839579bb05e6",
+      "proj:code": "EPSG:3857",
+      "proj:shape": [
+        15889,
+        21118
+      ],
+      "proj:transform": [
+        611.49622628141,
+        0.0,
+        -20037508.342789244,
+        0.0,
+        -611.49622628141,
+        11753184.61533845
+      ],
+      "raster:spatial_resolution": 611.496226,
+      "bands": [
+        {
+          "name": "red",
+          "data_type": "uint8"
+        },
+        {
+          "name": "green",
+          "data_type": "uint8"
+        },
+        {
+          "name": "blue",
+          "data_type": "uint8"
+        },
+        {
+          "name": "alpha",
+          "data_type": "uint8"
+        }
+      ],
+      "landfire:legend": [
+        {
+          "label": "Non-forested",
+          "color": "#BDBDBD"
+        },
+        {
+          "label": "0.01 to 0.05 kg/m^3",
+          "color": "#FFF3B0"
+        },
+        {
+          "label": "0.06 to 0.10 kg/m^3",
+          "color": "#FEB24C"
+        },
+        {
+          "label": "0.11 to 0.20 kg/m^3",
+          "color": "#FC4E2A"
+        },
+        {
+          "label": "0.21 to 0.45 kg/m^3",
+          "color": "#800026"
+        }
+      ]
+    },
+    "style-bands": {
+      "href": "./styles/bands.json",
+      "type": "application/vnd.mapbox.style+json",
+      "roles": [
+        "style"
+      ],
+      "title": "Canopy bulk density in four bands",
+      "description": "MapLibre style over overview-bands.tif.",
+      "file:size": 1697,
+      "file:checksum": "d50110b226985b809fefde9825dab1d7524086"
+    }
+  }
+}

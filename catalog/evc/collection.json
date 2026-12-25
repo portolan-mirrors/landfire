@@ -1,0 +1,414 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/item-assets/v1.0.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json",
+    "https://stac-extensions.github.io/raster/v2.0.0/schema.json",
+    "https://stac-extensions.github.io/classification/v2.0.0/schema.json",
+    "https://stac-extensions.github.io/scientific/v1.0.0/schema.json",
+    "https://stac-extensions.github.io/contacts/v1.0.0/schema.json"
+  ],
+  "id": "evc",
+  "title": "LANDFIRE LF 2025 Existing Vegetation Cover (EVC)",
+  "description": "LANDFIRE LF 2025 (2.6.0) Existing Vegetation Cover (EVC) for the conterminous United States, Alaska and Hawaii, 30 m. In LANDFIRE's words: \"LANDFIRE's 2025 Update (LF 2025) Existing Vegetation Cover (EVC) represents the vertically projected percent cover of the live canopy for a 30-m cell.\" One item per region holds the codes as a Cloud Optimized GeoTIFF, converted losslessly from LANDFIRE's zip, with the class dictionary (`classification:classes`), LANDFIRE's attribute CSV, a Parquet table of the classes present and the FGDC metadata. `items.parquet` indexes the items. Read the [agent guide](AGENTS.md) before you query: each region has its own Albers projection.",
+  "keywords": [
+    "LANDFIRE",
+    "wildland fire",
+    "vegetation",
+    "EVC",
+    "Existing Vegetation Cover",
+    "United States",
+    "Alaska",
+    "Hawaii",
+    "30 m",
+    "LF 2025"
+  ],
+  "license": "CC0-1.0",
+  "providers": [
+    {
+      "name": "LANDFIRE (U.S. Geological Survey EROS and USDA Forest Service)",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://landfire.gov/",
+      "description": "LANDFIRE, a program of the U.S. Department of the Interior and the USDA Forest Service; the data are produced at the USGS Earth Resources Observation and Science (EROS) Center, Sioux Falls, SD, per the FGDC metadata. Distributes the zips on its Full Extent Downloads page."
+    },
+    {
+      "name": "Portolan Mirrors",
+      "roles": [
+        "host",
+        "processor"
+      ],
+      "url": "https://source.coop/portolan-mirrors/landfire",
+      "email": "nissim@radiant.earth",
+      "description": "Converts LANDFIRE's GeoTIFFs to COGs, and hosts them with the attribute tables, FGDC metadata, overviews, item index and documentation."
+    }
+  ],
+  "contacts": [
+    {
+      "name": "Portolan Mirrors",
+      "organization": "Portolan Mirrors",
+      "roles": [
+        "maintainer"
+      ],
+      "emails": [
+        {
+          "value": "nissim@radiant.earth"
+        }
+      ]
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          157.381986,
+          18.840195,
+          -64.05405,
+          71.448617
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2025-01-01T00:00:00Z",
+          "2025-12-31T23:59:59Z"
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-25T06:06:48Z",
+  "landfire:source_updated": "2026-11-18T18:36:42Z",
+  "landfire:version": "LF 2025 (2.6.0)",
+  "sci:doi": "10.5066/P1MAAYLC",
+  "sci:citation": "LANDFIRE: LANDFIRE LF 2025 Existing Vegetation Cover (EVC) layer. (2026, April - last update). U.S. Department of Interior, Geological Survey, and U.S. Department of Agriculture. [Online]. Available: https://landfire.gov/data/FullExtentDownloads. https://doi.org/10.5066/P1MAAYLC",
+  "item_assets": {
+    "data": {
+      "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+      "roles": [
+        "data"
+      ],
+      "title": "EVC codes (COG)"
+    },
+    "classes": {
+      "type": "application/vnd.apache.parquet",
+      "roles": [
+        "metadata"
+      ],
+      "title": "Classes present, with pixel counts (Parquet)"
+    },
+    "attributes": {
+      "type": "text/csv",
+      "roles": [
+        "metadata"
+      ],
+      "title": "LANDFIRE's attribute CSV"
+    },
+    "metadata": {
+      "type": "application/xml",
+      "roles": [
+        "metadata"
+      ],
+      "title": "FGDC metadata"
+    },
+    "source": {
+      "type": "application/zip",
+      "roles": [
+        "source"
+      ],
+      "title": "LANDFIRE's download zip"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "LANDFIRE fuels and vegetation"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "LANDFIRE fuels and vegetation"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Agent guide"
+    },
+    {
+      "rel": "license",
+      "href": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "type": "text/html",
+      "title": "CC0 1.0 Universal"
+    },
+    {
+      "rel": "via",
+      "href": "https://landfire.gov/vegetation/evc",
+      "type": "text/html",
+      "title": "LANDFIRE's EVC product page"
+    },
+    {
+      "rel": "via",
+      "href": "https://landfire.gov/data/FullExtentDownloads",
+      "type": "text/html",
+      "title": "LANDFIRE Full Extent Downloads"
+    },
+    {
+      "rel": "cite-as",
+      "href": "https://doi.org/10.5066/P1MAAYLC",
+      "type": "text/html",
+      "title": "LANDFIRE 2.6.0 (LF 2025) data release DOI"
+    },
+    {
+      "rel": "item",
+      "href": "./evc-conus/evc-conus.json",
+      "type": "application/geo+json",
+      "title": "Conterminous United States (CONUS)"
+    },
+    {
+      "rel": "item",
+      "href": "./evc-ak/evc-ak.json",
+      "type": "application/geo+json",
+      "title": "Alaska (AK)"
+    },
+    {
+      "rel": "item",
+      "href": "./evc-hi/evc-hi.json",
+      "type": "application/geo+json",
+      "title": "Hawaii (HI)"
+    },
+    {
+      "rel": "related",
+      "href": "../fbfm40/collection.json",
+      "type": "application/json",
+      "title": "LANDFIRE LF 2025 40 Scott and Burgan Fire Behavior Fuel Models (FBFM40)"
+    },
+    {
+      "rel": "related",
+      "href": "../fbfm13/collection.json",
+      "type": "application/json",
+      "title": "LANDFIRE LF 2025 13 Anderson Fire Behavior Fuel Models (FBFM13)"
+    },
+    {
+      "rel": "related",
+      "href": "../cbh/collection.json",
+      "type": "application/json",
+      "title": "LANDFIRE LF 2025 Forest Canopy Base Height (CBH)"
+    },
+    {
+      "rel": "related",
+      "href": "../cbd/collection.json",
+      "type": "application/json",
+      "title": "LANDFIRE LF 2025 Forest Canopy Bulk Density (CBD)"
+    },
+    {
+      "rel": "related",
+      "href": "../cc/collection.json",
+      "type": "application/json",
+      "title": "LANDFIRE LF 2025 Forest Canopy Cover (CC)"
+    },
+    {
+      "rel": "related",
+      "href": "../evt/collection.json",
+      "type": "application/json",
+      "title": "LANDFIRE LF 2025 Existing Vegetation Type (EVT)"
+    },
+    {
+      "rel": "related",
+      "href": "../evh/collection.json",
+      "type": "application/json",
+      "title": "LANDFIRE LF 2025 Existing Vegetation Height (EVH)"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/landfire/evc/collection.json",
+      "type": "text/html",
+      "title": "Open in the data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/landfire",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/landfire/issues",
+      "type": "text/html",
+      "title": "Report a problem"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/landfire",
+      "type": "text/html",
+      "title": "Hosting repository on Source Cooperative"
+    }
+  ],
+  "assets": {
+    "items": {
+      "href": "./items.parquet",
+      "type": "application/vnd.apache.parquet",
+      "roles": [
+        "collection-mirror"
+      ],
+      "title": "Item index (stac-geoparquet)",
+      "description": "Every item of this collection, one row per item.",
+      "file:size": 66009,
+      "file:checksum": "d50110a0e957d56a75bba40a9e0530eeaea494"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "roles": [
+        "thumbnail"
+      ],
+      "title": "Thumbnail: the Upper Great Lakes",
+      "description": "The default overview over the Esri World Light Gray canvas, framed on the Upper Great Lakes.",
+      "file:size": 1352462,
+      "file:checksum": "d50110ff60a2af919fc044f2be066d08d1382f"
+    },
+    "overview-landfire": {
+      "href": "https://data.source.coop/portolan-mirrors/landfire/evc/overview-landfire.tif",
+      "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+      "roles": [
+        "overview",
+        "visual"
+      ],
+      "title": "Overview: LANDFIRE classes and colours",
+      "description": "Every class in LANDFIRE's own colour, from the R, G, B columns of the attribute CSV. CONUS, Alaska and Hawaii on one Web Mercator grid at about 611 m (zoom 8), nearest-neighbour from the 30 m COGs, as an 8-bit RGBA COG (transparent where there is no data). It is a picture of the data: read codes from the items. Alaska's Aleutians east of 180 degrees are not on it. Built by `tools/make_overview.py`.",
+      "file:size": 91471844,
+      "file:checksum": "d50110a5ec6851f59a73a3f4bfae39589d6a6b",
+      "proj:code": "EPSG:3857",
+      "proj:shape": [
+        15889,
+        21118
+      ],
+      "proj:transform": [
+        611.49622628141,
+        0.0,
+        -20037508.342789244,
+        0.0,
+        -611.49622628141,
+        11753184.61533845
+      ],
+      "raster:spatial_resolution": 611.496226,
+      "bands": [
+        {
+          "name": "red",
+          "data_type": "uint8"
+        },
+        {
+          "name": "green",
+          "data_type": "uint8"
+        },
+        {
+          "name": "blue",
+          "data_type": "uint8"
+        },
+        {
+          "name": "alpha",
+          "data_type": "uint8"
+        }
+      ]
+    },
+    "style-landfire": {
+      "href": "./styles/landfire.json",
+      "type": "application/vnd.mapbox.style+json",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "title": "LANDFIRE classes and colours",
+      "description": "MapLibre style over overview-landfire.tif.",
+      "file:size": 1384,
+      "file:checksum": "d50110399d7c50bfffdb6a53349768ba8b3565"
+    },
+    "overview-lifeform": {
+      "href": "https://data.source.coop/portolan-mirrors/landfire/evc/overview-lifeform.tif",
+      "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+      "roles": [
+        "overview",
+        "visual"
+      ],
+      "title": "Overview: Life form of the cover class",
+      "description": "The life form that the cover code measures. The FGDC metadata defines the codes: \"Tree cover 10 to 100%. Shrub cover 10 to 100%. Herb cover 10 to 100%.\" in the 101-199, 201-299 and 301-399 ranges. Codes 11 to 100 are land cover with no cover value (water, snow and ice, developed, barren, agriculture and sparse vegetation); see the CSV for each. CONUS, Alaska and Hawaii on one Web Mercator grid at about 611 m (zoom 8), nearest-neighbour from the 30 m COGs, as an 8-bit RGBA COG (transparent where there is no data). It is a picture of the data: read codes from the items. Alaska's Aleutians east of 180 degrees are not on it. Built by `tools/make_overview.py`.",
+      "file:size": 23719652,
+      "file:checksum": "d501104f9c6904e5287d2e60cb51fc9a9c085a",
+      "proj:code": "EPSG:3857",
+      "proj:shape": [
+        15889,
+        21118
+      ],
+      "proj:transform": [
+        611.49622628141,
+        0.0,
+        -20037508.342789244,
+        0.0,
+        -611.49622628141,
+        11753184.61533845
+      ],
+      "raster:spatial_resolution": 611.496226,
+      "bands": [
+        {
+          "name": "red",
+          "data_type": "uint8"
+        },
+        {
+          "name": "green",
+          "data_type": "uint8"
+        },
+        {
+          "name": "blue",
+          "data_type": "uint8"
+        },
+        {
+          "name": "alpha",
+          "data_type": "uint8"
+        }
+      ],
+      "landfire:legend": [
+        {
+          "label": "Other land cover (codes 11-100)",
+          "color": "#9E9E9E"
+        },
+        {
+          "label": "Tree cover (101-199)",
+          "color": "#2F6B3A"
+        },
+        {
+          "label": "Shrub cover (201-299)",
+          "color": "#B5652B"
+        },
+        {
+          "label": "Herb cover (301-399)",
+          "color": "#E8D36A"
+        }
+      ]
+    },
+    "style-lifeform": {
+      "href": "./styles/lifeform.json",
+      "type": "application/vnd.mapbox.style+json",
+      "roles": [
+        "style"
+      ],
+      "title": "Life form of the cover class",
+      "description": "MapLibre style over overview-lifeform.tif.",
+      "file:size": 1630,
+      "file:checksum": "d5011023ae61d1e97df4043b34554ec7fe44d6"
+    }
+  }
+}

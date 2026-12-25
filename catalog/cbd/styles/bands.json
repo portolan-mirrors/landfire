@@ -1,0 +1,61 @@
+{
+  "version": 8,
+  "name": "CBD: Canopy bulk density in four bands",
+  "metadata": {
+    "portolan:description": "Forest Canopy Bulk Density (CBD), canopy bulk density in four bands, from the collection's RGBA overview COG (5 legend entries: Non-forested, 0.01 to 0.05 kg/m^3, 0.06 to 0.10 kg/m^3, 0.11 to 0.20 kg/m^3, 0.21 to 0.45 kg/m^3). No data is transparent. Needs maplibre-cog-protocol for cog:// sources.",
+    "portolan:legend": [
+      {
+        "label": "Non-forested",
+        "color": "#BDBDBD"
+      },
+      {
+        "label": "0.01 to 0.05 kg/m^3",
+        "color": "#FFF3B0"
+      },
+      {
+        "label": "0.06 to 0.10 kg/m^3",
+        "color": "#FEB24C"
+      },
+      {
+        "label": "0.11 to 0.20 kg/m^3",
+        "color": "#FC4E2A"
+      },
+      {
+        "label": "0.21 to 0.45 kg/m^3",
+        "color": "#800026"
+      }
+    ]
+  },
+  "sources": {
+    "basemap": {
+      "type": "raster",
+      "tileSize": 256,
+      "attribution": "Esri, HERE, Garmin, (c) OpenStreetMap contributors",
+      "tiles": [
+        "https://services.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}"
+      ]
+    },
+    "landfire": {
+      "type": "raster",
+      "tileSize": 256,
+      "url": "cog://https://data.source.coop/portolan-mirrors/landfire/cbd/overview-bands.tif",
+      "attribution": "LANDFIRE (USGS, USDA Forest Service), CC0"
+    }
+  },
+  "layers": [
+    {
+      "id": "basemap",
+      "type": "raster",
+      "source": "basemap"
+    },
+    {
+      "id": "landfire",
+      "type": "raster",
+      "source": "landfire",
+      "paint": {
+        "raster-resampling": "nearest",
+        "raster-opacity": 0.9
+      }
+    }
+  ]
+}

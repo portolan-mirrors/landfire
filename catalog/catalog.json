@@ -1,0 +1,126 @@
+{
+  "type": "Catalog",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json"
+  ],
+  "id": "landfire",
+  "title": "LANDFIRE fuels and vegetation",
+  "description": "LANDFIRE LF 2025 wildland fuel and vegetation layers for the conterminous United States, Alaska and Hawaii, 30 m, as Cloud Optimized GeoTIFFs with LANDFIRE's class dictionaries: the Scott and Burgan and Anderson fire behavior fuel models, canopy base height, bulk density and cover, and existing vegetation type, cover and height. LANDFIRE is a program of the U.S. Department of the Interior and the USDA Forest Service. This mirror converts LANDFIRE's zips and hosts the COGs on Source Cooperative. See the [agent guide](AGENTS.md).",
+  "updated": "2026-12-25T06:47:53Z",
+  "links": [
+    {
+      "rel": "root",
+      "href": "./catalog.json",
+      "type": "application/json",
+      "title": "LANDFIRE fuels and vegetation"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/landfire/catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Agent guide"
+    },
+    {
+      "rel": "child",
+      "href": "./fbfm40/collection.json",
+      "type": "application/json",
+      "title": "LANDFIRE LF 2025 40 Scott and Burgan Fire Behavior Fuel Models (FBFM40)"
+    },
+    {
+      "rel": "child",
+      "href": "./fbfm13/collection.json",
+      "type": "application/json",
+      "title": "LANDFIRE LF 2025 13 Anderson Fire Behavior Fuel Models (FBFM13)"
+    },
+    {
+      "rel": "child",
+      "href": "./cbh/collection.json",
+      "type": "application/json",
+      "title": "LANDFIRE LF 2025 Forest Canopy Base Height (CBH)"
+    },
+    {
+      "rel": "child",
+      "href": "./cbd/collection.json",
+      "type": "application/json",
+      "title": "LANDFIRE LF 2025 Forest Canopy Bulk Density (CBD)"
+    },
+    {
+      "rel": "child",
+      "href": "./cc/collection.json",
+      "type": "application/json",
+      "title": "LANDFIRE LF 2025 Forest Canopy Cover (CC)"
+    },
+    {
+      "rel": "child",
+      "href": "./evt/collection.json",
+      "type": "application/json",
+      "title": "LANDFIRE LF 2025 Existing Vegetation Type (EVT)"
+    },
+    {
+      "rel": "child",
+      "href": "./evc/collection.json",
+      "type": "application/json",
+      "title": "LANDFIRE LF 2025 Existing Vegetation Cover (EVC)"
+    },
+    {
+      "rel": "child",
+      "href": "./evh/collection.json",
+      "type": "application/json",
+      "title": "LANDFIRE LF 2025 Existing Vegetation Height (EVH)"
+    },
+    {
+      "rel": "license",
+      "href": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "type": "text/html",
+      "title": "CC0 1.0 Universal"
+    },
+    {
+      "rel": "via",
+      "href": "https://landfire.gov/data/FullExtentDownloads",
+      "type": "text/html",
+      "title": "LANDFIRE Full Extent Downloads"
+    },
+    {
+      "rel": "icon",
+      "href": "./_assets/logo.png",
+      "type": "image/png",
+      "title": "Portolan Mirrors logo (the host's)"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/landfire/catalog.json",
+      "type": "text/html",
+      "title": "Open in the data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/landfire",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/landfire/issues",
+      "type": "text/html",
+      "title": "Report a problem"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/landfire",
+      "type": "text/html",
+      "title": "Hosting repository on Source Cooperative"
+    }
+  ]
+}

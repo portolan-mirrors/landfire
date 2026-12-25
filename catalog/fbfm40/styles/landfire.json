@@ -1,0 +1,261 @@
+{
+  "version": 8,
+  "name": "FBFM40: LANDFIRE classes and colours",
+  "metadata": {
+    "portolan:description": "40 Scott and Burgan Fire Behavior Fuel Models (FBFM40), in LANDFIRE colours, from the collection's RGBA overview COG (44 legend entries: NB1, NB2, NB3, NB8, NB9, GR1, GR2, GR3 and 36 more). No data is transparent. Needs maplibre-cog-protocol for cog:// sources.",
+    "portolan:legend": [
+      {
+        "value": 91,
+        "label": "NB1",
+        "color": "#686868"
+      },
+      {
+        "value": 92,
+        "label": "NB2",
+        "color": "#E1E1E1"
+      },
+      {
+        "value": 93,
+        "label": "NB3",
+        "color": "#FFEDED"
+      },
+      {
+        "value": 98,
+        "label": "NB8",
+        "color": "#000ED6"
+      },
+      {
+        "value": 99,
+        "label": "NB9",
+        "color": "#4D6E70"
+      },
+      {
+        "value": 101,
+        "label": "GR1",
+        "color": "#FFEBBE"
+      },
+      {
+        "value": 102,
+        "label": "GR2",
+        "color": "#FFD373"
+      },
+      {
+        "value": 103,
+        "label": "GR3",
+        "color": "#FFEC8B"
+      },
+      {
+        "value": 104,
+        "label": "GR4",
+        "color": "#FFFF73"
+      },
+      {
+        "value": 105,
+        "label": "GR5",
+        "color": "#F5DE29"
+      },
+      {
+        "value": 106,
+        "label": "GR6",
+        "color": "#E6E640"
+      },
+      {
+        "value": 107,
+        "label": "GR7",
+        "color": "#CDC673"
+      },
+      {
+        "value": 108,
+        "label": "GR8",
+        "color": "#8B864E"
+      },
+      {
+        "value": 121,
+        "label": "GS1",
+        "color": "#FFAA00"
+      },
+      {
+        "value": 122,
+        "label": "GS2",
+        "color": "#FFA77F"
+      },
+      {
+        "value": 123,
+        "label": "GS3",
+        "color": "#FF6300"
+      },
+      {
+        "value": 124,
+        "label": "GS4",
+        "color": "#CD6600"
+      },
+      {
+        "value": 141,
+        "label": "SH1",
+        "color": "#D7C29E"
+      },
+      {
+        "value": 142,
+        "label": "SH2",
+        "color": "#D7B09E"
+      },
+      {
+        "value": 143,
+        "label": "SH3",
+        "color": "#CD8966"
+      },
+      {
+        "value": 144,
+        "label": "SH4",
+        "color": "#895A44"
+      },
+      {
+        "value": 145,
+        "label": "SH5",
+        "color": "#CDAA66"
+      },
+      {
+        "value": 146,
+        "label": "SH6",
+        "color": "#ED7044"
+      },
+      {
+        "value": 147,
+        "label": "SH7",
+        "color": "#CD7D39"
+      },
+      {
+        "value": 148,
+        "label": "SH8",
+        "color": "#A83800"
+      },
+      {
+        "value": 149,
+        "label": "SH9",
+        "color": "#731A00"
+      },
+      {
+        "value": 161,
+        "label": "TU1",
+        "color": "#E9FFBE"
+      },
+      {
+        "value": 162,
+        "label": "TU2",
+        "color": "#AAFF00"
+      },
+      {
+        "value": 163,
+        "label": "TU3",
+        "color": "#B4D79E"
+      },
+      {
+        "value": 164,
+        "label": "TU4",
+        "color": "#70A800"
+      },
+      {
+        "value": 165,
+        "label": "TU5",
+        "color": "#267300"
+      },
+      {
+        "value": 181,
+        "label": "TL1",
+        "color": "#BEFFE8"
+      },
+      {
+        "value": 182,
+        "label": "TL2",
+        "color": "#00FFC5"
+      },
+      {
+        "value": 183,
+        "label": "TL3",
+        "color": "#BED2FF"
+      },
+      {
+        "value": 184,
+        "label": "TL4",
+        "color": "#7B68EE"
+      },
+      {
+        "value": 185,
+        "label": "TL5",
+        "color": "#BEE8FF"
+      },
+      {
+        "value": 186,
+        "label": "TL6",
+        "color": "#00C5FF"
+      },
+      {
+        "value": 187,
+        "label": "TL7",
+        "color": "#0084A8"
+      },
+      {
+        "value": 188,
+        "label": "TL8",
+        "color": "#005CE6"
+      },
+      {
+        "value": 189,
+        "label": "TL9",
+        "color": "#4D6E91"
+      },
+      {
+        "value": 201,
+        "label": "SB1",
+        "color": "#E8BEFF"
+      },
+      {
+        "value": 202,
+        "label": "SB2",
+        "color": "#C500FF"
+      },
+      {
+        "value": 203,
+        "label": "SB3",
+        "color": "#FFBEE8"
+      },
+      {
+        "value": 204,
+        "label": "SB4",
+        "color": "#FF7F7F"
+      }
+    ]
+  },
+  "sources": {
+    "basemap": {
+      "type": "raster",
+      "tileSize": 256,
+      "attribution": "Esri, HERE, Garmin, (c) OpenStreetMap contributors",
+      "tiles": [
+        "https://services.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}"
+      ]
+    },
+    "landfire": {
+      "type": "raster",
+      "tileSize": 256,
+      "url": "cog://https://data.source.coop/portolan-mirrors/landfire/fbfm40/overview-landfire.tif",
+      "attribution": "LANDFIRE (USGS, USDA Forest Service), CC0"
+    }
+  },
+  "layers": [
+    {
+      "id": "basemap",
+      "type": "raster",
+      "source": "basemap"
+    },
+    {
+      "id": "landfire",
+      "type": "raster",
+      "source": "landfire",
+      "paint": {
+        "raster-resampling": "nearest",
+        "raster-opacity": 0.9
+      }
+    }
+  ]
+}

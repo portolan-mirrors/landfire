@@ -1,0 +1,91 @@
+{
+  "version": 8,
+  "name": "CC: LANDFIRE classes and colours",
+  "metadata": {
+    "portolan:description": "Forest Canopy Cover (CC), in LANDFIRE colours, from the collection's RGBA overview COG (10 legend entries: Non-Forested, Tree Cover >= 10 and < 20%, Tree Cover >= 20 and < 30%, Tree Cover >= 30 and < 40%, Tree Cover >= 40 and < 50%, Tree Cover >= 50 and < 60%, Tree Cover >= 60 and < 70%, Tree Cover >= 70 and < 80% and 2 more). No data is transparent. Needs maplibre-cog-protocol for cog:// sources.",
+    "portolan:legend": [
+      {
+        "value": 0,
+        "label": "Non-Forested",
+        "color": "#B0B0B0"
+      },
+      {
+        "value": 15,
+        "label": "Tree Cover >= 10 and < 20%",
+        "color": "#EAFFBF"
+      },
+      {
+        "value": 25,
+        "label": "Tree Cover >= 20 and < 30%",
+        "color": "#BBE695"
+      },
+      {
+        "value": 35,
+        "label": "Tree Cover >= 30 and < 40%",
+        "color": "#8CC96D"
+      },
+      {
+        "value": 45,
+        "label": "Tree Cover >= 40 and < 50%",
+        "color": "#62B04A"
+      },
+      {
+        "value": 55,
+        "label": "Tree Cover >= 50 and < 60%",
+        "color": "#3B992B"
+      },
+      {
+        "value": 65,
+        "label": "Tree Cover >= 60 and < 70%",
+        "color": "#008000"
+      },
+      {
+        "value": 75,
+        "label": "Tree Cover >= 70 and < 80%",
+        "color": "#0F5C0B"
+      },
+      {
+        "value": 85,
+        "label": "Tree Cover >= 80 and < 90%",
+        "color": "#113D0C"
+      },
+      {
+        "value": 95,
+        "label": "Tree Cover >= 90 and <= 100%",
+        "color": "#10240C"
+      }
+    ]
+  },
+  "sources": {
+    "basemap": {
+      "type": "raster",
+      "tileSize": 256,
+      "attribution": "Esri, HERE, Garmin, (c) OpenStreetMap contributors",
+      "tiles": [
+        "https://services.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}"
+      ]
+    },
+    "landfire": {
+      "type": "raster",
+      "tileSize": 256,
+      "url": "cog://https://data.source.coop/portolan-mirrors/landfire/cc/overview-landfire.tif",
+      "attribution": "LANDFIRE (USGS, USDA Forest Service), CC0"
+    }
+  },
+  "layers": [
+    {
+      "id": "basemap",
+      "type": "raster",
+      "source": "basemap"
+    },
+    {
+      "id": "landfire",
+      "type": "raster",
+      "source": "landfire",
+      "paint": {
+        "raster-resampling": "nearest",
+        "raster-opacity": 0.9
+      }
+    }
+  ]
+}

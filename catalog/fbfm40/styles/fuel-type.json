@@ -1,0 +1,69 @@
+{
+  "version": 8,
+  "name": "FBFM40: Fuel type (fuel model family)",
+  "metadata": {
+    "portolan:description": "40 Scott and Burgan Fire Behavior Fuel Models (FBFM40), fuel type (fuel model family), from the collection's RGBA overview COG (7 legend entries: NB: nonburnable, GR: grass, GS: grass-shrub, SH: shrub, TU: timber-understory, TL: timber litter, SB: slash-blowdown). No data is transparent. Needs maplibre-cog-protocol for cog:// sources.",
+    "portolan:legend": [
+      {
+        "label": "NB: nonburnable",
+        "color": "#9E9E9E"
+      },
+      {
+        "label": "GR: grass",
+        "color": "#F2E05C"
+      },
+      {
+        "label": "GS: grass-shrub",
+        "color": "#E3A948"
+      },
+      {
+        "label": "SH: shrub",
+        "color": "#B5652B"
+      },
+      {
+        "label": "TU: timber-understory",
+        "color": "#7FA34A"
+      },
+      {
+        "label": "TL: timber litter",
+        "color": "#2F6B3A"
+      },
+      {
+        "label": "SB: slash-blowdown",
+        "color": "#7B4B94"
+      }
+    ]
+  },
+  "sources": {
+    "basemap": {
+      "type": "raster",
+      "tileSize": 256,
+      "attribution": "Esri, HERE, Garmin, (c) OpenStreetMap contributors",
+      "tiles": [
+        "https://services.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}"
+      ]
+    },
+    "landfire": {
+      "type": "raster",
+      "tileSize": 256,
+      "url": "cog://https://data.source.coop/portolan-mirrors/landfire/fbfm40/overview-fuel-type.tif",
+      "attribution": "LANDFIRE (USGS, USDA Forest Service), CC0"
+    }
+  },
+  "layers": [
+    {
+      "id": "basemap",
+      "type": "raster",
+      "source": "basemap"
+    },
+    {
+      "id": "landfire",
+      "type": "raster",
+      "source": "landfire",
+      "paint": {
+        "raster-resampling": "nearest",
+        "raster-opacity": 0.9
+      }
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "version": 8,
+  "name": "EVT: LANDFIRE classes and colours",
+  "metadata": {
+    "portolan:description": "Existing Vegetation Type (EVT), in LANDFIRE colours, from the collection's RGBA overview COG (983 legend entries: Alaska Arctic Coastal Sedge-Dwarf-Shrubland, Alaska Arctic Floodplain Forest, Alaska Arctic Large River Floodplain Forest, Alaska Arctic Mesic Alder Shrubland, Alaska Arctic Permafrost Plateau Dwarf-Shrub Lichen Tundra, Alaska Arctic Tidal Flat, Alaska Sub-boreal and Maritime Alpine Mesic Herbaceous Meadow, Alaska Sub-boreal Mesic Subalpine Alder Shrubland and 975 more). No data is transparent. Needs maplibre-cog-protocol for cog:// sources.",
+    "portolan:legend": []
+  },
+  "sources": {
+    "basemap": {
+      "type": "raster",
+      "tileSize": 256,
+      "attribution": "Esri, HERE, Garmin, (c) OpenStreetMap contributors",
+      "tiles": [
+        "https://services.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}"
+      ]
+    },
+    "landfire": {
+      "type": "raster",
+      "tileSize": 256,
+      "url": "cog://https://data.source.coop/portolan-mirrors/landfire/evt/overview-landfire.tif",
+      "attribution": "LANDFIRE (USGS, USDA Forest Service), CC0"
+    }
+  },
+  "layers": [
+    {
+      "id": "basemap",
+      "type": "raster",
+      "source": "basemap"
+    },
+    {
+      "id": "landfire",
+      "type": "raster",
+      "source": "landfire",
+      "paint": {
+        "raster-resampling": "nearest",
+        "raster-opacity": 0.9
+      }
+    }
+  ]
+}

@@ -1,0 +1,126 @@
+{
+  "version": 8,
+  "name": "FBFM13: LANDFIRE classes and colours",
+  "metadata": {
+    "portolan:description": "13 Anderson Fire Behavior Fuel Models (FBFM13), in LANDFIRE colours, from the collection's RGBA overview COG (17 legend entries: FBFM2, FBFM3, FBFM4, FBFM5, FBFM6, FBFM7, FBFM8, FBFM9 and 9 more). No data is transparent. Needs maplibre-cog-protocol for cog:// sources.",
+    "portolan:legend": [
+      {
+        "value": 2,
+        "label": "FBFM2",
+        "color": "#FFFF00"
+      },
+      {
+        "value": 3,
+        "label": "FBFM3",
+        "color": "#E6C50B"
+      },
+      {
+        "value": 4,
+        "label": "FBFM4",
+        "color": "#FFD37F"
+      },
+      {
+        "value": 5,
+        "label": "FBFM5",
+        "color": "#FFAA66"
+      },
+      {
+        "value": 6,
+        "label": "FBFM6",
+        "color": "#CDAA66"
+      },
+      {
+        "value": 7,
+        "label": "FBFM7",
+        "color": "#897044"
+      },
+      {
+        "value": 8,
+        "label": "FBFM8",
+        "color": "#D3FFBE"
+      },
+      {
+        "value": 9,
+        "label": "FBFM9",
+        "color": "#70A800"
+      },
+      {
+        "value": 10,
+        "label": "FBFM10",
+        "color": "#267300"
+      },
+      {
+        "value": 11,
+        "label": "FBFM11",
+        "color": "#E8BEFF"
+      },
+      {
+        "value": 12,
+        "label": "FBFM12",
+        "color": "#7A8EF5"
+      },
+      {
+        "value": 13,
+        "label": "FBFM13",
+        "color": "#C500FF"
+      },
+      {
+        "value": 91,
+        "label": "Urban",
+        "color": "#84008A"
+      },
+      {
+        "value": 92,
+        "label": "Snow/Ice",
+        "color": "#9FA1F0"
+      },
+      {
+        "value": 93,
+        "label": "Agriculture",
+        "color": "#E973FF"
+      },
+      {
+        "value": 98,
+        "label": "Water",
+        "color": "#0000FF"
+      },
+      {
+        "value": 99,
+        "label": "Barren",
+        "color": "#BFBFBF"
+      }
+    ]
+  },
+  "sources": {
+    "basemap": {
+      "type": "raster",
+      "tileSize": 256,
+      "attribution": "Esri, HERE, Garmin, (c) OpenStreetMap contributors",
+      "tiles": [
+        "https://services.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}"
+      ]
+    },
+    "landfire": {
+      "type": "raster",
+      "tileSize": 256,
+      "url": "cog://https://data.source.coop/portolan-mirrors/landfire/fbfm13/overview-landfire.tif",
+      "attribution": "LANDFIRE (USGS, USDA Forest Service), CC0"
+    }
+  },
+  "layers": [
+    {
+      "id": "basemap",
+      "type": "raster",
+      "source": "basemap"
+    },
+    {
+      "id": "landfire",
+      "type": "raster",
+      "source": "landfire",
+      "paint": {
+        "raster-resampling": "nearest",
+        "raster-opacity": 0.9
+      }
+    }
+  ]
+}
