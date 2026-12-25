@@ -957,8 +957,8 @@ SHARED_ISSUES = [
     "-9999. The Alaska GeoTIFFs declare -32768, which their outside cells hold, and their COGs "
     "keep it. So nodata differs by region: read it from the item.",
     "- The rasters are Int16, which a GeoTIFF colour table cannot cover, so the COGs carry "
-    "no palette. The colours are in `classification:classes` (`color_hint`), the CSV and "
-    "the styles.",
+    "no palette. The colours are in `classification:classes` (`color_hint`), the CSV, "
+    "the styles and each item's `renders` (one discrete colormap per style).",
     "- Each region has its own Albers equal-area projection (NAD83); Hawaii's has no EPSG "
     "code, so its items give `proj:projjson`.",
     "- The overviews leave out the westernmost Aleutians, west of the 180th meridian (about "

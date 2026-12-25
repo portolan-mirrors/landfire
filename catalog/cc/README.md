@@ -95,7 +95,7 @@ pictures; read codes from the 30 m items.
 ## Known limitations
 
 - LANDFIRE's CONUS and Hawaii GeoTIFFs declare nodata 32767, but the cells outside the mapped area hold -9999 ("Fill-NoData" in the attribute table); their COGs declare -9999. The Alaska GeoTIFFs declare -32768, which their outside cells hold, and their COGs keep it. So nodata differs by region: read it from the item.
-- The rasters are Int16, which a GeoTIFF colour table cannot cover, so the COGs carry no palette. The colours are in `classification:classes` (`color_hint`), the CSV and the styles.
+- The rasters are Int16, which a GeoTIFF colour table cannot cover, so the COGs carry no palette. The colours are in `classification:classes` (`color_hint`), the CSV, the styles and each item's `renders` (one discrete colormap per style).
 - Each region has its own Albers equal-area projection (NAD83); Hawaii's has no EPSG code, so its items give `proj:projjson`.
 - The overviews leave out the westernmost Aleutians, west of the 180th meridian (about 172 E to 180). The items keep them.
 - In `cc-conus`, 1,048,576 cells missing from LANDFIRE's GeoTIFF (they read as 32767, its declared nodata) are written as -9999, so that COG's band checksum differs from the source's; the conversion checked instead that every value's cell count in the COG equals the attribute table's.
