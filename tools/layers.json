@@ -1,0 +1,82 @@
+{
+  "version": "LF2025",
+  "version_label": "LF 2025",
+  "version_number": "2.6.0",
+  "regions": {
+    "CONUS": {"id": "conus", "title": "Conterminous United States"},
+    "AK": {"id": "ak", "title": "Alaska"},
+    "HI": {"id": "hi", "title": "Hawaii"}
+  },
+  "layers": [
+    {
+      "code": "FBFM40", "id": "fbfm40", "theme": "Fuel",
+      "title": "40 Scott and Burgan Fire Behavior Fuel Models (FBFM40)",
+      "short": "Scott and Burgan fuel model",
+      "page": "https://landfire.gov/fuel/fbfm40",
+      "label_field": "FBFM40",
+      "kind": "class",
+      "reference": {"title": "Scott and Burgan (2005), Standard fire behavior fuel models, RMRS-GTR-153", "href": "https://doi.org/10.2737/RMRS-GTR-153"}
+    },
+    {
+      "code": "FBFM13", "id": "fbfm13", "theme": "Fuel",
+      "title": "13 Anderson Fire Behavior Fuel Models (FBFM13)",
+      "short": "Anderson fuel model",
+      "page": "https://landfire.gov/fuel/fbfm13",
+      "label_field": "FBFM13",
+      "kind": "class",
+      "reference": {"title": "Anderson (1982), Aids to determining fuel models for estimating fire behavior, INT-GTR-122", "href": "https://doi.org/10.2737/INT-GTR-122"}
+    },
+    {
+      "code": "CBH", "id": "cbh", "theme": "Fuel",
+      "title": "Forest Canopy Base Height (CBH)",
+      "short": "canopy base height",
+      "page": "https://landfire.gov/fuel/cbh",
+      "label_field": "METERS",
+      "kind": "scaled",
+      "unit": "m", "scale": 0.1,
+      "value_meaning": "meters x 10"
+    },
+    {
+      "code": "CBD", "id": "cbd", "theme": "Fuel",
+      "title": "Forest Canopy Bulk Density (CBD)",
+      "short": "canopy bulk density",
+      "page": "https://landfire.gov/fuel/cbd",
+      "label_field": "KGM3",
+      "kind": "scaled",
+      "unit": "kg/m^3", "scale": 0.01,
+      "value_meaning": "kg/m^3 x 100"
+    },
+    {
+      "code": "CC", "id": "cc", "theme": "Fuel",
+      "title": "Forest Canopy Cover (CC)",
+      "short": "canopy cover",
+      "page": "https://landfire.gov/fuel/cc",
+      "label_field": "CC_PERCENT",
+      "kind": "class"
+    },
+    {
+      "code": "EVT", "id": "evt", "theme": "Vegetation",
+      "title": "Existing Vegetation Type (EVT)",
+      "short": "existing vegetation type",
+      "page": "https://landfire.gov/vegetation/evt",
+      "label_field": "EVT_NAME",
+      "kind": "class"
+    },
+    {
+      "code": "EVC", "id": "evc", "theme": "Vegetation",
+      "title": "Existing Vegetation Cover (EVC)",
+      "short": "existing vegetation cover",
+      "page": "https://landfire.gov/vegetation/evc",
+      "label_field": "CLASSNAMES",
+      "kind": "class"
+    },
+    {
+      "code": "EVH", "id": "evh", "theme": "Vegetation",
+      "title": "Existing Vegetation Height (EVH)",
+      "short": "existing vegetation height",
+      "page": "https://landfire.gov/vegetation/evh",
+      "label_field": "CLASSNAMES",
+      "kind": "class"
+    }
+  ]
+}
