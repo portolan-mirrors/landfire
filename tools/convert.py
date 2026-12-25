@@ -12,12 +12,16 @@ For each layer and region it:
 3. writes a Cloud Optimized GeoTIFF with ``gdal_translate -of COG``: the same
    Int16 pixel values (DEFLATE, horizontal predictor, 512 px tiles, nearest-
    neighbour internal overviews, band statistics over the mapped cells,
-   computed exactly from the value attribute table). The one change is
-   the nodata tag: LANDFIRE's GeoTIFFs declare 32767, but every cell outside
-   the mapped area holds -9999 ("Fill-NoData" in the attribute table), so the
-   COG declares -9999. The attribute table must hold no 32767 cell;
+   computed exactly from the value attribute table). The one possible change
+   is the nodata tag (see ``nodata_for``): the CONUS and Hawaii GeoTIFFs
+   declare 32767, but the cells outside the mapped area hold -9999
+   ("Fill-NoData" in the attribute table), so their COGs declare -9999 (and
+   write it in the few tiles missing from the source, which read as 32767). The
+   Alaska GeoTIFFs declare -32768, the value their outside cells hold, and
+   their attribute tables leave those cells out; the COG keeps -32768;
 4. proves the conversion lossless: GDAL's band checksum of the COG equals
-   that of the source GeoTIFF;
+   that of the source GeoTIFF or, where missing source tiles became nodata,
+   every value's cell count in the COG equals the attribute table's;
 5. copies the attribute CSV and the FGDC XML byte for byte, and writes the
    value attribute table (the classes present in the region, with pixel
    counts, joined to the CSV's columns) as Parquet;
@@ -59,6 +63,7 @@ from publish import load_config  # noqa: E402
 STATE_FILE = ROOT / "work" / "state" / "state.json"
 FILL = -9999
 UPSTREAM_NODATA = 32767
+ALASKA_NODATA = -32768
 
 
 def md5_file(path: Path) -> str:
@@ -93,6 +98,14 @@ def state_lock():
             yield
         finally:
             fcntl.flock(fh, fcntl.LOCK_UN)
+
+
+def update_state(section: str, key: str, value) -> None:
+    """Set ``state[section][key]`` under the lock, re-reading the state first."""
+    with state_lock():
+        state = load_state()
+        state.setdefault(section, {})[key] = value
+        save_state(state)
 
 
 def save_state(state: dict) -> None:
@@ -189,18 +202,58 @@ def html_unescape(s: str) -> str:
     return html.unescape(s)
 
 
-def vat_statistics(rows: list[dict]) -> dict[str, str]:
-    """Band statistics over the mapped cells (every value but the fill)."""
+def nodata_for(rows: list[dict], declared: float | None,
+               pixels: int) -> tuple[int, int, int]:
+    """The nodata value the COG declares, the number of cells holding it, and
+    how many of those cells hold the declared nodata in the source.
+
+    LANDFIRE uses two conventions. CONUS and Hawaii: the attribute table
+    lists the fill, -9999, with its count, and the GeoTIFF declares 32767.
+    Cells the table leaves out read as 32767: GDAL fills tiles missing from
+    the file with the declared nodata (LF2025_CC_CONUS lacks 1,048,576 cells
+    of ocean). The COG writes them as -9999 too. Alaska: the GeoTIFF
+    declares -32768 and the table leaves those cells out, so their count is
+    the raster's cells less the table's; the COG keeps -32768. Anything else
+    stops the conversion."""
+    values = {int(r["Value"]): int(r["Count"]) for r in rows}
+    listed = sum(values.values())
+    if UPSTREAM_NODATA in values or ALASKA_NODATA in values:
+        raise SystemExit(f"cells hold {UPSTREAM_NODATA} or {ALASKA_NODATA}: unknown convention")
+    if listed > pixels:
+        raise SystemExit(f"the attribute table counts {listed} cells of {pixels}")
+    if FILL in values and declared == UPSTREAM_NODATA:
+        return FILL, values[FILL] + pixels - listed, pixels - listed
+    if FILL not in values and declared == ALASKA_NODATA:
+        return ALASKA_NODATA, pixels - listed, pixels - listed
+    raise SystemExit(f"nodata {declared} with fill {FILL} "
+                     f"{'listed' if FILL in values else 'not listed'}: unknown convention")
+
+
+def vat_statistics(rows: list[dict], nodata_pixels: int) -> dict[str, str]:
+    """Band statistics over the mapped cells: every value but the fill, with
+    ``nodata_pixels`` cells outside the mapped area."""
     pairs = [(int(r["Value"]), int(r["Count"])) for r in rows if int(r["Value"]) != FILL]
-    total = sum(r[1] for r in pairs) + sum(int(r["Count"]) for r in rows
-                                           if int(r["Value"]) == FILL)
     n = sum(c for _, c in pairs)
+    total = n + nodata_pixels
     mean = sum(v * c for v, c in pairs) / n
     var = sum(c * (v - mean) ** 2 for v, c in pairs) / n
     return {"STATISTICS_MINIMUM": str(min(v for v, _ in pairs)),
             "STATISTICS_MAXIMUM": str(max(v for v, _ in pairs)),
             "STATISTICS_MEAN": repr(mean), "STATISTICS_STDDEV": repr(var ** 0.5),
             "STATISTICS_VALID_PERCENT": f"{100 * n / total:.4f}"}
+
+
+def value_counts(path: Path) -> dict[int, int]:
+    """How many cells hold each value, read block by block."""
+    import numpy as np
+    import rasterio
+    counts = np.zeros(65536, np.int64)
+    with rasterio.open(path) as ds:
+        for _, window in ds.block_windows(1):
+            counts += np.bincount(ds.read(1, window=window).view(np.uint16).ravel(),
+                                  minlength=65536)
+    return {int(np.int16(np.uint16(v))): int(c) for v in np.nonzero(counts)[0]
+            for c in [counts[v]]}
 
 
 def band_checksum(path: Path) -> int:
@@ -290,6 +343,7 @@ def refresh_headers(keys: list[str]) -> None:
             if cog.stat().st_size != rec["cog"]["size"]:
                 raise SystemExit(f"{key}: {cog} is not the recorded COG")
             rec["cog"]["header"] = header(cog)
+            rec["nodata"] = int(rec["cog"]["header"]["nodata"])
             print(f"{key}: header refreshed")
         save_state(state)
 
@@ -363,31 +417,43 @@ def convert_one(layer: dict, region: str, version: str, listed: dict, zips: Path
             xml_bytes = zf.read(xml_m)
         src = work / tif_m
         vat_rows = read_vat(work / vat_m)
-        values = {int(r["Value"]) for r in vat_rows}
-        if UPSTREAM_NODATA in values:
-            raise SystemExit(f"{key}: cells hold {UPSTREAM_NODATA}; the nodata change is unsafe")
-        if FILL not in values:
-            raise SystemExit(f"{key}: no {FILL} fill cells in the attribute table")
+        import rasterio
+        with rasterio.open(src) as ds:
+            declared, pixels = ds.nodata, ds.width * ds.height
+        try:
+            nodata, fill_pixels, unlisted = nodata_for(vat_rows, declared, pixels)
+        except SystemExit as exc:
+            raise SystemExit(f"{key}: {exc}") from None
         fields, csv_rows = read_csv(csv_bytes)
         if layer["label_field"] not in fields:
             raise SystemExit(f"{key}: the CSV has no {layer['label_field']} column: {fields}")
         cog = out_dir / f"{name}.tif"
         tmp_cog = out_dir / f"{name}.tif.tmp"
-        # The nodata tag goes on a VRT first, so the statistics the COG step
-        # computes leave the fill cells out.
+        # The nodata tag goes on a VRT first. When the COG's nodata differs
+        # from the source's, the source's nodata cells (missing tiles) are
+        # left transparent, so they read as the COG's nodata.
         vrt = work / f"{name}.vrt"
-        subprocess.run(["gdal_translate", "-q", "-of", "VRT", "-a_nodata", str(FILL),
+        subprocess.run(["gdal_translate", "-q", "-of", "VRT", "-a_nodata", str(nodata),
                         str(src), str(vrt)], check=True)
+        remap = unlisted and nodata != declared
         # The source's statistics count the fill cells as data, and GDAL's
         # -stats on a one-source VRT reads the source with its own nodata
         # (32767), so it would count them too. Replace them with exact
         # statistics from the value attribute table's pixel counts.
         text = re.sub(r"<Metadata>.*?</Metadata>", "", vrt.read_text(), flags=re.S)
-        mdi = "".join(f'<MDI key="{k}">{v}</MDI>' for k, v in vat_statistics(vat_rows).items())
-        text = text.replace('<VRTRasterBand dataType="Int16" band="1">',
-                            f'<VRTRasterBand dataType="Int16" band="1"><Metadata>{mdi}</Metadata>', 1)
-        if mdi not in text:
+        stats = vat_statistics(vat_rows, fill_pixels)
+        mdi = "".join(f'<MDI key="{k}">{v}</MDI>' for k, v in stats.items())
+        text, n = re.subn(r'(<VRTRasterBand dataType="Int16" band="1"[^>]*>)',
+                          lambda m: f"{m.group(1)}<Metadata>{mdi}</Metadata>", text, count=1)
+        if n != 1:
             raise SystemExit(f"{key}: the VRT has no Int16 band 1")
+        if remap:
+            text, n = re.subn(r"<SimpleSource>(.*?)</SimpleSource>",
+                              lambda m: f"<ComplexSource>{m.group(1)}"
+                                        f"<NODATA>{int(declared)}</NODATA></ComplexSource>",
+                              text, count=1, flags=re.S)
+            if n != 1:
+                raise SystemExit(f"{key}: the VRT has no simple source")
         vrt.write_text(text)
         subprocess.run([
             "gdal_translate", "-q", "-of", "COG",
@@ -397,9 +463,22 @@ def convert_one(layer: dict, region: str, version: str, listed: dict, zips: Path
             "-co", "NUM_THREADS=8", "-co", "BIGTIFF=IF_SAFER",
             "--config", "GDAL_CACHEMAX", "2048",
             str(vrt), str(tmp_cog)], check=True)
-        a, b = band_checksum(src), band_checksum(tmp_cog)
-        if a != b:
-            raise SystemExit(f"{key}: band checksum {b} differs from the source's {a}")
+        b = band_checksum(tmp_cog)
+        if remap:
+            # The source's missing tiles became nodata, so its checksum
+            # differs; prove instead that every value's count in the COG is
+            # the attribute table's, and nodata the rest.
+            expected = {int(r["Value"]): int(r["Count"]) for r in vat_rows}
+            expected[nodata] = fill_pixels
+            found = value_counts(tmp_cog)
+            if found != expected:
+                diff = {v: (found.get(v), expected.get(v)) for v in set(found) | set(expected)
+                        if found.get(v) != expected.get(v)}
+                raise SystemExit(f"{key}: COG value counts differ (COG, table): {diff}")
+        else:
+            a = band_checksum(src)
+            if a != b:
+                raise SystemExit(f"{key}: band checksum {b} differs from the source's {a}")
         tmp_cog.replace(cog)
         aux = out_dir / f"{name}.tif.aux.xml"
         if aux.exists():
@@ -410,7 +489,6 @@ def convert_one(layer: dict, region: str, version: str, listed: dict, zips: Path
         xml_out.write_bytes(xml_bytes)
         pq_out = out_dir / f"{name}_classes.parquet"
         joined = write_vat_parquet(vat_rows, fields, csv_rows, key, pq_out)
-        fill_pixels = next(int(r["Count"]) for r in vat_rows if int(r["Value"]) == FILL)
         rec = {
             "layer": layer["id"], "code": code, "region": region, "version": version,
             "zip": {"url": url, "md5": listed["md5"], "size": zpath.stat().st_size,
@@ -430,7 +508,9 @@ def convert_one(layer: dict, region: str, version: str, listed: dict, zips: Path
                                 "size": pq_out.stat().st_size, "md5": md5_file(pq_out),
                                 "rows": len(joined)},
             "classes": joined,
+            "nodata": nodata,
             "fill_pixels": fill_pixels,
+            "source_nodata_pixels": unlisted,
             "converted": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         }
         return key, rec

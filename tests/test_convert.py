@@ -8,8 +8,11 @@ Offline. Writes small Int16 GeoTIFFs and checks:
 * an extent in Alaska Albers (EPSG:3338) that crosses 180 degrees records a
   footprint cut at the antimeridian, no ring spanning the globe, and a bbox
   whose west edge is east of its east edge;
-* the statistics from a value attribute table leave the -9999 fill out of
-  the mean and count it in the valid percent;
+* the statistics from a value attribute table leave the fill out of the
+  mean and count it in the valid percent, for both of LANDFIRE's nodata
+  conventions, and an unknown convention stops the conversion;
+* a collection extent holding a box that crosses 180 degrees starts at
+  that box's west edge;
 * the dBase reader reads LANDFIRE's value attribute table layout.
 """
 import struct
@@ -24,6 +27,7 @@ from rasterio.transform import from_origin
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 import convert  # noqa: E402
+from build_catalog import union_bbox  # noqa: E402
 
 HI_ALBERS = ("+proj=aea +lat_0=13 +lon_0=-157 +lat_1=8 +lat_2=18 +x_0=0 +y_0=0 "
              "+datum=NAD83 +units=m +no_defs")
@@ -84,7 +88,7 @@ with tempfile.TemporaryDirectory() as tmp:
 
     rows = [{"Value": -9999, "Count": 50}, {"Value": 10, "Count": 30},
             {"Value": 20, "Count": 20}]
-    st = convert.vat_statistics(rows)
+    st = convert.vat_statistics(rows, 50)
     check(st["STATISTICS_MINIMUM"] == "10" and st["STATISTICS_MAXIMUM"] == "20",
           f"min and max include the fill: {st}")
     check(abs(float(st["STATISTICS_MEAN"]) - 14.0) < 1e-9, f"the mean is {st['STATISTICS_MEAN']}")
@@ -93,11 +97,41 @@ with tempfile.TemporaryDirectory() as tmp:
     check(st["STATISTICS_VALID_PERCENT"] == "50.0000",
           f"the valid percent is {st['STATISTICS_VALID_PERCENT']}")
 
+    # Alaska's convention: the table leaves the -32768 cells out.
+    st = convert.vat_statistics(rows[1:], 50)
+    check(st["STATISTICS_VALID_PERCENT"] == "50.0000" and st["STATISTICS_MINIMUM"] == "10",
+          f"Alaska-style statistics are {st}")
+    check(convert.nodata_for(rows, 32767, 100) == (-9999, 50, 0), "the CONUS convention failed")
+    check(convert.nodata_for(rows, 32767, 104) == (-9999, 54, 4),
+          "cells missing from the table are not counted as nodata")
+    check(convert.nodata_for(rows[1:], -32768, 100) == (-32768, 50, 50),
+          "the Alaska convention failed")
+    for bad, declared, pixels in ((rows, 32767, 99), (rows, -9999, 100), (rows[1:], 32767, 100),
+                                  (rows, -32768, 100), (rows[1:], -32768, 40),
+                                  (rows + [{"Value": 32767, "Count": 1}], 32767, 101)):
+        try:
+            convert.nodata_for(bad, declared, pixels)
+            failures.append(f"nodata_for accepted {bad} with {declared} over {pixels} cells")
+        except SystemExit:
+            pass
+
+    check(convert.value_counts(hi) == {-9999: 400, 101: 200},
+          f"value_counts read {convert.value_counts(hi)}")
+
     dbf = tmp / "vat.dbf"
     write_dbf(dbf, [(-9999, 50, "Fill-NoData"), (101, 30, "GR1")])
     vat = convert.read_vat(dbf)
     check([(int(r["Value"]), int(r["Count"]), r["FBFM40"]) for r in vat]
           == [(-9999, 50, "Fill-NoData"), (101, 30, "GR1")], f"the dBase reader read {vat}")
+
+# Collection extents: CONUS, Alaska (crossing 180 degrees) and Hawaii.
+conus, ak, hi = [-127.9, 22.8, -65.3, 51.6], [172.1, 50.6, -129.0, 71.9], [-160.6, 18.6, -154.5, 22.5]
+check(union_bbox([conus, hi]) == [-160.6, 18.6, -65.3, 51.6], "a plain union is wrong")
+check(union_bbox([conus, ak, hi]) == [172.1, 18.6, -65.3, 71.9],
+      f"the antimeridian union is {union_bbox([conus, ak, hi])}")
+check(union_bbox([ak]) == ak, "a single crossing box changed")
+check(union_bbox([[170, 0, -170, 1], [-175, 0, 175, 1]]) == [-180.0, 0, 180.0, 1],
+      "a union covering every longitude is not the full span")
 
 if failures:
     print("\n".join(f"FAIL {f}" for f in failures))
