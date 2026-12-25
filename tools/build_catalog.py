@@ -1024,16 +1024,24 @@ def derived_sql(lay: Layer) -> str:
         value, unit, note = ("CASE WHEN VALUE < 200 THEN VALUE - 100 ELSE (VALUE % 100) / 10.0 END",
                              "m", "tree height in metres is the code less 100; shrub and herb "
                              "height in metres is the code less 200 or 300, divided by 10")
+    open_ended = sorted(v for v, row in lay.all_classes().items()
+                        if 101 <= v <= 399 and ">=" in row["CLASSNAMES"])
+    named = ", ".join(f"{v} (\"{lay.all_classes()[v]['CLASSNAMES']}\")" for v in open_ended)
+    excluded = ", ".join(str(v) for v in open_ended) or "-1"
     return f"""
 
 Codes 101 to 399 carry the value itself ({note}; LANDFIRE's class names, such as
-`{lay.all_classes()[221]['CLASSNAMES']}` for 221, state it). The area-weighted mean by life
-form in CONUS:
+`{lay.all_classes()[221]['CLASSNAMES']}` for 221, state it). Open-ended codes have no exact
+value: {named}. The area-weighted mean by life form in CONUS leaves them out and gives their
+share:
 
 ```sql
 INSTALL httpfs; LOAD httpfs;
 SELECT CASE VALUE // 100 WHEN 1 THEN 'tree' WHEN 2 THEN 'shrub' ELSE 'herb' END AS lifeform,
-       round(sum(({value}) * PIXELS) / sum(PIXELS), 1) AS mean_{unit},
+       round(sum(({value}) * PIXELS) FILTER (WHERE VALUE NOT IN ({excluded}))
+             / sum(PIXELS) FILTER (WHERE VALUE NOT IN ({excluded})), 1) AS mean_{unit},
+       round(100 * coalesce(sum(PIXELS) FILTER (WHERE VALUE IN ({excluded})), 0)
+             / sum(PIXELS), 1) AS pct_open_ended,
        round(sum(PIXELS) * 900 / 1e6) AS km2
 FROM read_parquet('{conus}')
 WHERE VALUE BETWEEN 101 AND 399
@@ -1055,9 +1063,11 @@ def decoding(lay: Layer) -> str:
         lines.append(f"- The code is {lay.d['value_meaning']}: `code * {lay.d['scale']}` is "
                      f"{lay.d['unit']}; 0 is non-forested.")
     if lay.id == "evt":
-        lines.append("- `EVT_LF` (life form), `EVT_PHYS`, `EVT_GP_N` (group) and `SAF_SRM` "
-                     "classify each type more coarsely; `EVT_FUEL` is LANDFIRE's fuel "
-                     "mapping key.")
+        lines.append("- Coarser columns, with their FGDC definitions: `EVT_LF` (\"EVT lifeform.\"), "
+                     "`EVT_PHYS` (\"EVT physiognomy.\"), `EVT_GP_N` (\"EVT group name.\"), "
+                     "`EVT_FUEL` and `EVT_FUEL_N` (\"EVT fuel code.\", \"EVT fuel name.\") and "
+                     "`SAF_SRM` (\"Crosswalk to Society of American Foresters and Society of "
+                     "Range Management cover types.\").")
     lines.append(f"- The `{g['name']}` style groups the codes: {g['about']}")
     lines.append("- Classes present per region: " + ", ".join(
         f"{rec['region']} {len(rec['classes'])}" for rec in lay.items) + ".")
@@ -1070,7 +1080,8 @@ RELATED = {
     "cbh": ("cbd", "canopy bulk density, the other crown fire input"),
     "cbd": ("cbh", "canopy base height, the other crown fire input"),
     "cc": ("evc", "existing vegetation cover, by life form"),
-    "evt": ("fbfm40", "the fuel models LANDFIRE assigns from vegetation"),
+    "evt": ("fbfm40", "the fuel models; its FGDC abstract says non-disturbed fuels keep "
+                      "the LF 2016 Remap vegetation assignment"),
     "evc": ("evh", "the height of the same life forms"),
     "evh": ("evc", "the cover of the same life forms"),
 }

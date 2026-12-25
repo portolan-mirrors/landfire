@@ -30,13 +30,17 @@ GROUP BY ALL ORDER BY km2 DESC;
 ```
 
 Codes 101 to 399 carry the value itself (the cover in percent is the code less 100, 200 or 300; LANDFIRE's class names, such as
-`Shrub Cover = 21%` for 221, state it). The area-weighted mean by life
-form in CONUS:
+`Shrub Cover = 21%` for 221, state it). Open-ended codes have no exact
+value: 199 ("Tree Cover >= 99%"), 399 ("Herb Cover >= 99%"). The area-weighted mean by life form in CONUS leaves them out and gives their
+share:
 
 ```sql
 INSTALL httpfs; LOAD httpfs;
 SELECT CASE VALUE // 100 WHEN 1 THEN 'tree' WHEN 2 THEN 'shrub' ELSE 'herb' END AS lifeform,
-       round(sum((VALUE % 100) * PIXELS) / sum(PIXELS), 1) AS mean_pct,
+       round(sum((VALUE % 100) * PIXELS) FILTER (WHERE VALUE NOT IN (199, 399))
+             / sum(PIXELS) FILTER (WHERE VALUE NOT IN (199, 399)), 1) AS mean_pct,
+       round(100 * coalesce(sum(PIXELS) FILTER (WHERE VALUE IN (199, 399)), 0)
+             / sum(PIXELS), 1) AS pct_open_ended,
        round(sum(PIXELS) * 900 / 1e6) AS km2
 FROM read_parquet('https://data.source.coop/portolan-mirrors/landfire/evc/evc-conus/LF2025_EVC_CONUS_classes.parquet')
 WHERE VALUE BETWEEN 101 AND 399

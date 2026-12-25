@@ -30,13 +30,17 @@ GROUP BY ALL ORDER BY km2 DESC;
 ```
 
 Codes 101 to 399 carry the value itself (tree height in metres is the code less 100; shrub and herb height in metres is the code less 200 or 300, divided by 10; LANDFIRE's class names, such as
-`Shrub Height = 2.1 meters` for 221, state it). The area-weighted mean by life
-form in CONUS:
+`Shrub Height = 2.1 meters` for 221, state it). Open-ended codes have no exact
+value: 230 ("Shrub Height >= 3.0 meters"), 310 ("Herb Height >= 1 meter"). The area-weighted mean by life form in CONUS leaves them out and gives their
+share:
 
 ```sql
 INSTALL httpfs; LOAD httpfs;
 SELECT CASE VALUE // 100 WHEN 1 THEN 'tree' WHEN 2 THEN 'shrub' ELSE 'herb' END AS lifeform,
-       round(sum((CASE WHEN VALUE < 200 THEN VALUE - 100 ELSE (VALUE % 100) / 10.0 END) * PIXELS) / sum(PIXELS), 1) AS mean_m,
+       round(sum((CASE WHEN VALUE < 200 THEN VALUE - 100 ELSE (VALUE % 100) / 10.0 END) * PIXELS) FILTER (WHERE VALUE NOT IN (230, 310))
+             / sum(PIXELS) FILTER (WHERE VALUE NOT IN (230, 310)), 1) AS mean_m,
+       round(100 * coalesce(sum(PIXELS) FILTER (WHERE VALUE IN (230, 310)), 0)
+             / sum(PIXELS), 1) AS pct_open_ended,
        round(sum(PIXELS) * 900 / 1e6) AS km2
 FROM read_parquet('https://data.source.coop/portolan-mirrors/landfire/evh/evh-conus/LF2025_EVH_CONUS_classes.parquet')
 WHERE VALUE BETWEEN 101 AND 399

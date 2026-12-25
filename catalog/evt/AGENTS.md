@@ -10,7 +10,7 @@ This guide covers what is particular to EVT. In LANDFIRE's words (FGDC abstract)
 ## Decoding EVT
 
 - The class name is the `EVT_NAME` column of the classes Parquet and the CSV, joined on `VALUE`; `classification:classes` on each item's data asset carries it as `title`.
-- `EVT_LF` (life form), `EVT_PHYS`, `EVT_GP_N` (group) and `SAF_SRM` classify each type more coarsely; `EVT_FUEL` is LANDFIRE's fuel mapping key.
+- Coarser columns, with their FGDC definitions: `EVT_LF` ("EVT lifeform."), `EVT_PHYS` ("EVT physiognomy."), `EVT_GP_N` ("EVT group name."), `EVT_FUEL` and `EVT_FUEL_N` ("EVT fuel code.", "EVT fuel name.") and `SAF_SRM` ("Crosswalk to Society of American Foresters and Society of Range Management cover types.").
 - The `lifeform` style groups the codes: The `EVT_LF` column of LANDFIRE's attribute CSV: the life form of each type.
 - Classes present per region: CONUS 830, AK 131, HI 58.
 
@@ -31,4 +31,4 @@ GROUP BY ALL ORDER BY km2 DESC;
 
 ## Related collections
 
-[`fbfm40`](../fbfm40/collection.json) holds the fuel models LANDFIRE assigns from vegetation. Every layer in the [catalog](../README.md) shares EVT's grid in each region, so one cell index reads the same place in all eight.
+[`fbfm40`](../fbfm40/collection.json) holds the fuel models; its FGDC abstract says non-disturbed fuels keep the LF 2016 Remap vegetation assignment. Every layer in the [catalog](../README.md) shares EVT's grid in each region, so one cell index reads the same place in all eight.
