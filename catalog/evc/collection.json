@@ -93,7 +93,1635 @@
       "roles": [
         "data"
       ],
-      "title": "EVC codes (COG)"
+      "title": "EVC codes (COG)",
+      "classification:classes": [
+        {
+          "value": 11,
+          "name": "Open-Water",
+          "title": "Open Water",
+          "color_hint": "0000FF"
+        },
+        {
+          "value": 12,
+          "name": "Snow-Ice",
+          "title": "Snow/Ice",
+          "color_hint": "9FA1F0"
+        },
+        {
+          "value": 13,
+          "name": "Developed-Upland-Deciduous-Forest",
+          "title": "Developed-Upland Deciduous Forest",
+          "color_hint": "403DA8"
+        },
+        {
+          "value": 14,
+          "name": "Developed-Upland-Evergreen-Forest",
+          "title": "Developed-Upland Evergreen Forest",
+          "color_hint": "444F89"
+        },
+        {
+          "value": 15,
+          "name": "Developed-Upland-Mixed-Forest",
+          "title": "Developed-Upland Mixed Forest",
+          "color_hint": "6677CD"
+        },
+        {
+          "value": 16,
+          "name": "Developed-Upland-Herbaceous",
+          "title": "Developed-Upland Herbaceous",
+          "color_hint": "7A8EF5"
+        },
+        {
+          "value": 17,
+          "name": "Developed-Upland-Shrubland",
+          "title": "Developed-Upland Shrubland",
+          "color_hint": "9EAAD7"
+        },
+        {
+          "value": 21,
+          "name": "Developed-Open-Space",
+          "title": "Developed - Open Space",
+          "color_hint": "FDCCD3"
+        },
+        {
+          "value": 22,
+          "name": "Developed-Low-Intensity",
+          "title": "Developed-Low Intensity",
+          "color_hint": "FF7A8F"
+        },
+        {
+          "value": 23,
+          "name": "Developed-Medium-Intensity",
+          "title": "Developed-Medium Intensity",
+          "color_hint": "FD2C4F"
+        },
+        {
+          "value": 24,
+          "name": "Developed-High-Intensity",
+          "title": "Developed-High Intensity",
+          "color_hint": "AD001C"
+        },
+        {
+          "value": 25,
+          "name": "Developed-Roads",
+          "title": "Developed-Roads",
+          "color_hint": "010101"
+        },
+        {
+          "value": 31,
+          "name": "Barren",
+          "title": "Barren",
+          "color_hint": "BFBFBF"
+        },
+        {
+          "value": 32,
+          "name": "Quarries-Strip-Mines-Gravel-Pits-Well-and-Wind-Pads",
+          "title": "Quarries-Strip Mines-Gravel Pits-Well and Wind Pads",
+          "color_hint": "E6E8FA"
+        },
+        {
+          "value": 61,
+          "name": "NASS-Vineyard",
+          "title": "NASS-Vineyard",
+          "color_hint": "A80084"
+        },
+        {
+          "value": 63,
+          "name": "NASS-Row-Crop-Close-Grown-Crop",
+          "title": "NASS-Row Crop-Close Grown Crop",
+          "color_hint": "FFF58C"
+        },
+        {
+          "value": 64,
+          "name": "NASS-Row-Crop",
+          "title": "NASS-Row Crop",
+          "color_hint": "FAFF77"
+        },
+        {
+          "value": 65,
+          "name": "NASS-Close-Grown-Crop",
+          "title": "NASS-Close Grown Crop",
+          "color_hint": "FFED77"
+        },
+        {
+          "value": 68,
+          "name": "NASS-Wheat",
+          "title": "NASS-Wheat",
+          "color_hint": "FAE3A3"
+        },
+        {
+          "value": 69,
+          "name": "NASS-Aquaculture",
+          "title": "NASS-Aquaculture",
+          "color_hint": "D2FFED"
+        },
+        {
+          "value": 82,
+          "name": "Cultivated-Crops",
+          "title": "Cultivated Crops",
+          "color_hint": "FFFF78"
+        },
+        {
+          "value": 100,
+          "name": "Sparse-Vegetation-Canopy",
+          "title": "Sparse Vegetation Canopy",
+          "color_hint": "7A7F75"
+        },
+        {
+          "value": 110,
+          "name": "Tree-Cover-10",
+          "title": "Tree Cover = 10%",
+          "color_hint": "CCFF99"
+        },
+        {
+          "value": 111,
+          "name": "Tree-Cover-11",
+          "title": "Tree Cover = 11%",
+          "color_hint": "CAFC97"
+        },
+        {
+          "value": 112,
+          "name": "Tree-Cover-12",
+          "title": "Tree Cover = 12%",
+          "color_hint": "C7FA93"
+        },
+        {
+          "value": 113,
+          "name": "Tree-Cover-13",
+          "title": "Tree Cover = 13%",
+          "color_hint": "C2F78F"
+        },
+        {
+          "value": 114,
+          "name": "Tree-Cover-14",
+          "title": "Tree Cover = 14%",
+          "color_hint": "C0F58E"
+        },
+        {
+          "value": 115,
+          "name": "Tree-Cover-15",
+          "title": "Tree Cover = 15%",
+          "color_hint": "BCF28A"
+        },
+        {
+          "value": 116,
+          "name": "Tree-Cover-16",
+          "title": "Tree Cover = 16%",
+          "color_hint": "B7F086"
+        },
+        {
+          "value": 117,
+          "name": "Tree-Cover-17",
+          "title": "Tree Cover = 17%",
+          "color_hint": "B5ED85"
+        },
+        {
+          "value": 118,
+          "name": "Tree-Cover-18",
+          "title": "Tree Cover = 18%",
+          "color_hint": "B2EB81"
+        },
+        {
+          "value": 119,
+          "name": "Tree-Cover-19",
+          "title": "Tree Cover = 19%",
+          "color_hint": "ADE87D"
+        },
+        {
+          "value": 120,
+          "name": "Tree-Cover-20",
+          "title": "Tree Cover = 20%",
+          "color_hint": "ADE87D"
+        },
+        {
+          "value": 121,
+          "name": "Tree-Cover-21",
+          "title": "Tree Cover = 21%",
+          "color_hint": "AAE67A"
+        },
+        {
+          "value": 122,
+          "name": "Tree-Cover-22",
+          "title": "Tree Cover = 22%",
+          "color_hint": "A5E376"
+        },
+        {
+          "value": 123,
+          "name": "Tree-Cover-23",
+          "title": "Tree Cover = 23%",
+          "color_hint": "A3E075"
+        },
+        {
+          "value": 124,
+          "name": "Tree-Cover-24",
+          "title": "Tree Cover = 24%",
+          "color_hint": "A0DE71"
+        },
+        {
+          "value": 125,
+          "name": "Tree-Cover-25",
+          "title": "Tree Cover = 25%",
+          "color_hint": "9BDB6E"
+        },
+        {
+          "value": 126,
+          "name": "Tree-Cover-26",
+          "title": "Tree Cover = 26%",
+          "color_hint": "9AD96C"
+        },
+        {
+          "value": 127,
+          "name": "Tree-Cover-27",
+          "title": "Tree Cover = 27%",
+          "color_hint": "96D669"
+        },
+        {
+          "value": 128,
+          "name": "Tree-Cover-28",
+          "title": "Tree Cover = 28%",
+          "color_hint": "92D466"
+        },
+        {
+          "value": 129,
+          "name": "Tree-Cover-29",
+          "title": "Tree Cover = 29%",
+          "color_hint": "90D164"
+        },
+        {
+          "value": 130,
+          "name": "Tree-Cover-30",
+          "title": "Tree Cover = 30%",
+          "color_hint": "8FD162"
+        },
+        {
+          "value": 131,
+          "name": "Tree-Cover-31",
+          "title": "Tree Cover = 31%",
+          "color_hint": "8ACF5F"
+        },
+        {
+          "value": 132,
+          "name": "Tree-Cover-32",
+          "title": "Tree Cover = 32%",
+          "color_hint": "88CC5E"
+        },
+        {
+          "value": 133,
+          "name": "Tree-Cover-33",
+          "title": "Tree Cover = 33%",
+          "color_hint": "85C95B"
+        },
+        {
+          "value": 134,
+          "name": "Tree-Cover-34",
+          "title": "Tree Cover = 34%",
+          "color_hint": "80C758"
+        },
+        {
+          "value": 135,
+          "name": "Tree-Cover-35",
+          "title": "Tree Cover = 35%",
+          "color_hint": "7FC456"
+        },
+        {
+          "value": 136,
+          "name": "Tree-Cover-36",
+          "title": "Tree Cover = 36%",
+          "color_hint": "7CC253"
+        },
+        {
+          "value": 137,
+          "name": "Tree-Cover-37",
+          "title": "Tree Cover = 37%",
+          "color_hint": "77BF50"
+        },
+        {
+          "value": 138,
+          "name": "Tree-Cover-38",
+          "title": "Tree Cover = 38%",
+          "color_hint": "76BD4F"
+        },
+        {
+          "value": 139,
+          "name": "Tree-Cover-39",
+          "title": "Tree Cover = 39%",
+          "color_hint": "73BA4C"
+        },
+        {
+          "value": 140,
+          "name": "Tree-Cover-40",
+          "title": "Tree Cover = 40%",
+          "color_hint": "70BA4A"
+        },
+        {
+          "value": 141,
+          "name": "Tree-Cover-41",
+          "title": "Tree Cover = 41%",
+          "color_hint": "6EB849"
+        },
+        {
+          "value": 142,
+          "name": "Tree-Cover-42",
+          "title": "Tree Cover = 42%",
+          "color_hint": "6BB547"
+        },
+        {
+          "value": 143,
+          "name": "Tree-Cover-43",
+          "title": "Tree Cover = 43%",
+          "color_hint": "67B344"
+        },
+        {
+          "value": 144,
+          "name": "Tree-Cover-44",
+          "title": "Tree Cover = 44%",
+          "color_hint": "65B043"
+        },
+        {
+          "value": 145,
+          "name": "Tree-Cover-45",
+          "title": "Tree Cover = 45%",
+          "color_hint": "63AD40"
+        },
+        {
+          "value": 146,
+          "name": "Tree-Cover-46",
+          "title": "Tree Cover = 46%",
+          "color_hint": "5EAB3E"
+        },
+        {
+          "value": 147,
+          "name": "Tree-Cover-47",
+          "title": "Tree Cover = 47%",
+          "color_hint": "5DA83D"
+        },
+        {
+          "value": 148,
+          "name": "Tree-Cover-48",
+          "title": "Tree Cover = 48%",
+          "color_hint": "5AA63A"
+        },
+        {
+          "value": 149,
+          "name": "Tree-Cover-49",
+          "title": "Tree Cover = 49%",
+          "color_hint": "56A337"
+        },
+        {
+          "value": 150,
+          "name": "Tree-Cover-50",
+          "title": "Tree Cover = 50%",
+          "color_hint": "56A337"
+        },
+        {
+          "value": 151,
+          "name": "Tree-Cover-51",
+          "title": "Tree Cover = 51%",
+          "color_hint": "54A135"
+        },
+        {
+          "value": 152,
+          "name": "Tree-Cover-52",
+          "title": "Tree Cover = 52%",
+          "color_hint": "4F9E33"
+        },
+        {
+          "value": 153,
+          "name": "Tree-Cover-53",
+          "title": "Tree Cover = 53%",
+          "color_hint": "4E9C32"
+        },
+        {
+          "value": 154,
+          "name": "Tree-Cover-54",
+          "title": "Tree Cover = 54%",
+          "color_hint": "4C992F"
+        },
+        {
+          "value": 155,
+          "name": "Tree-Cover-55",
+          "title": "Tree Cover = 55%",
+          "color_hint": "47962D"
+        },
+        {
+          "value": 156,
+          "name": "Tree-Cover-56",
+          "title": "Tree Cover = 56%",
+          "color_hint": "45942B"
+        },
+        {
+          "value": 157,
+          "name": "Tree-Cover-57",
+          "title": "Tree Cover = 57%",
+          "color_hint": "44912A"
+        },
+        {
+          "value": 158,
+          "name": "Tree-Cover-58",
+          "title": "Tree Cover = 58%",
+          "color_hint": "408F28"
+        },
+        {
+          "value": 159,
+          "name": "Tree-Cover-59",
+          "title": "Tree Cover = 59%",
+          "color_hint": "3E8C26"
+        },
+        {
+          "value": 160,
+          "name": "Tree-Cover-60",
+          "title": "Tree Cover = 60%",
+          "color_hint": "3E8C26"
+        },
+        {
+          "value": 161,
+          "name": "Tree-Cover-61",
+          "title": "Tree Cover = 61%",
+          "color_hint": "3A8A24"
+        },
+        {
+          "value": 162,
+          "name": "Tree-Cover-62",
+          "title": "Tree Cover = 62%",
+          "color_hint": "388722"
+        },
+        {
+          "value": 163,
+          "name": "Tree-Cover-63",
+          "title": "Tree Cover = 63%",
+          "color_hint": "378521"
+        },
+        {
+          "value": 164,
+          "name": "Tree-Cover-64",
+          "title": "Tree Cover = 64%",
+          "color_hint": "33821F"
+        },
+        {
+          "value": 165,
+          "name": "Tree-Cover-65",
+          "title": "Tree Cover = 65%",
+          "color_hint": "31801D"
+        },
+        {
+          "value": 166,
+          "name": "Tree-Cover-66",
+          "title": "Tree Cover = 66%",
+          "color_hint": "307D1D"
+        },
+        {
+          "value": 167,
+          "name": "Tree-Cover-67",
+          "title": "Tree Cover = 67%",
+          "color_hint": "2C7A1B"
+        },
+        {
+          "value": 168,
+          "name": "Tree-Cover-68",
+          "title": "Tree Cover = 68%",
+          "color_hint": "2B7819"
+        },
+        {
+          "value": 169,
+          "name": "Tree-Cover-69",
+          "title": "Tree Cover = 69%",
+          "color_hint": "2A7519"
+        },
+        {
+          "value": 170,
+          "name": "Tree-Cover-70",
+          "title": "Tree Cover = 70%",
+          "color_hint": "277517"
+        },
+        {
+          "value": 171,
+          "name": "Tree-Cover-71",
+          "title": "Tree Cover = 71%",
+          "color_hint": "257316"
+        },
+        {
+          "value": 172,
+          "name": "Tree-Cover-72",
+          "title": "Tree Cover = 72%",
+          "color_hint": "247015"
+        },
+        {
+          "value": 173,
+          "name": "Tree-Cover-73",
+          "title": "Tree Cover = 73%",
+          "color_hint": "216E14"
+        },
+        {
+          "value": 174,
+          "name": "Tree-Cover-74",
+          "title": "Tree Cover = 74%",
+          "color_hint": "206B12"
+        },
+        {
+          "value": 175,
+          "name": "Tree-Cover-75",
+          "title": "Tree Cover = 75%",
+          "color_hint": "1F6912"
+        },
+        {
+          "value": 176,
+          "name": "Tree-Cover-76",
+          "title": "Tree Cover = 76%",
+          "color_hint": "1C6610"
+        },
+        {
+          "value": 177,
+          "name": "Tree-Cover-77",
+          "title": "Tree Cover = 77%",
+          "color_hint": "1A630F"
+        },
+        {
+          "value": 178,
+          "name": "Tree-Cover-78",
+          "title": "Tree Cover = 78%",
+          "color_hint": "1A610F"
+        },
+        {
+          "value": 179,
+          "name": "Tree-Cover-79",
+          "title": "Tree Cover = 79%",
+          "color_hint": "175E0D"
+        },
+        {
+          "value": 180,
+          "name": "Tree-Cover-80",
+          "title": "Tree Cover = 80%",
+          "color_hint": "165E0C"
+        },
+        {
+          "value": 181,
+          "name": "Tree-Cover-81",
+          "title": "Tree Cover = 81%",
+          "color_hint": "155C0C"
+        },
+        {
+          "value": 182,
+          "name": "Tree-Cover-82",
+          "title": "Tree Cover = 82%",
+          "color_hint": "13590B"
+        },
+        {
+          "value": 183,
+          "name": "Tree-Cover-83",
+          "title": "Tree Cover = 83%",
+          "color_hint": "11570A"
+        },
+        {
+          "value": 184,
+          "name": "Tree-Cover-84",
+          "title": "Tree Cover = 84%",
+          "color_hint": "115409"
+        },
+        {
+          "value": 185,
+          "name": "Tree-Cover-85",
+          "title": "Tree Cover = 85%",
+          "color_hint": "0E5208"
+        },
+        {
+          "value": 186,
+          "name": "Tree-Cover-86",
+          "title": "Tree Cover = 86%",
+          "color_hint": "0D4F07"
+        },
+        {
+          "value": 187,
+          "name": "Tree-Cover-87",
+          "title": "Tree Cover = 87%",
+          "color_hint": "0D4D07"
+        },
+        {
+          "value": 188,
+          "name": "Tree-Cover-88",
+          "title": "Tree Cover = 88%",
+          "color_hint": "0A4A06"
+        },
+        {
+          "value": 189,
+          "name": "Tree-Cover-89",
+          "title": "Tree Cover = 89%",
+          "color_hint": "094705"
+        },
+        {
+          "value": 190,
+          "name": "Tree-Cover-90",
+          "title": "Tree Cover = 90%",
+          "color_hint": "094705"
+        },
+        {
+          "value": 191,
+          "name": "Tree-Cover-91",
+          "title": "Tree Cover = 91%",
+          "color_hint": "074504"
+        },
+        {
+          "value": 192,
+          "name": "Tree-Cover-92",
+          "title": "Tree Cover = 92%",
+          "color_hint": "064203"
+        },
+        {
+          "value": 193,
+          "name": "Tree-Cover-93",
+          "title": "Tree Cover = 93%",
+          "color_hint": "064003"
+        },
+        {
+          "value": 194,
+          "name": "Tree-Cover-94",
+          "title": "Tree Cover = 94%",
+          "color_hint": "043D02"
+        },
+        {
+          "value": 195,
+          "name": "Tree-Cover-95",
+          "title": "Tree Cover = 95%",
+          "color_hint": "043B02"
+        },
+        {
+          "value": 196,
+          "name": "Tree-Cover-96",
+          "title": "Tree Cover = 96%",
+          "color_hint": "033802"
+        },
+        {
+          "value": 197,
+          "name": "Tree-Cover-97",
+          "title": "Tree Cover = 97%",
+          "color_hint": "023601"
+        },
+        {
+          "value": 198,
+          "name": "Tree-Cover-98",
+          "title": "Tree Cover = 98%",
+          "color_hint": "013301"
+        },
+        {
+          "value": 199,
+          "name": "Tree-Cover-99",
+          "title": "Tree Cover >= 99%",
+          "color_hint": "003300"
+        },
+        {
+          "value": 210,
+          "name": "Shrub-Cover-10",
+          "title": "Shrub Cover = 10%",
+          "color_hint": "D4B27D"
+        },
+        {
+          "value": 211,
+          "name": "Shrub-Cover-11",
+          "title": "Shrub Cover = 11%",
+          "color_hint": "D4B07B"
+        },
+        {
+          "value": 212,
+          "name": "Shrub-Cover-12",
+          "title": "Shrub Cover = 12%",
+          "color_hint": "D4AF7B"
+        },
+        {
+          "value": 213,
+          "name": "Shrub-Cover-13",
+          "title": "Shrub Cover = 13%",
+          "color_hint": "D4AE79"
+        },
+        {
+          "value": 214,
+          "name": "Shrub-Cover-14",
+          "title": "Shrub Cover = 14%",
+          "color_hint": "D1AA77"
+        },
+        {
+          "value": 215,
+          "name": "Shrub-Cover-15",
+          "title": "Shrub Cover = 15%",
+          "color_hint": "D1A875"
+        },
+        {
+          "value": 216,
+          "name": "Shrub-Cover-16",
+          "title": "Shrub Cover = 16%",
+          "color_hint": "D1A675"
+        },
+        {
+          "value": 217,
+          "name": "Shrub-Cover-17",
+          "title": "Shrub Cover = 17%",
+          "color_hint": "D1A573"
+        },
+        {
+          "value": 218,
+          "name": "Shrub-Cover-18",
+          "title": "Shrub Cover = 18%",
+          "color_hint": "D1A473"
+        },
+        {
+          "value": 219,
+          "name": "Shrub-Cover-19",
+          "title": "Shrub Cover = 19%",
+          "color_hint": "D1A171"
+        },
+        {
+          "value": 220,
+          "name": "Shrub-Cover-20",
+          "title": "Shrub Cover = 20%",
+          "color_hint": "CF9F70"
+        },
+        {
+          "value": 221,
+          "name": "Shrub-Cover-21",
+          "title": "Shrub Cover = 21%",
+          "color_hint": "CF9C6D"
+        },
+        {
+          "value": 222,
+          "name": "Shrub-Cover-22",
+          "title": "Shrub Cover = 22%",
+          "color_hint": "CF9B6D"
+        },
+        {
+          "value": 223,
+          "name": "Shrub-Cover-23",
+          "title": "Shrub Cover = 23%",
+          "color_hint": "CF9A6B"
+        },
+        {
+          "value": 224,
+          "name": "Shrub-Cover-24",
+          "title": "Shrub Cover = 24%",
+          "color_hint": "CF986B"
+        },
+        {
+          "value": 225,
+          "name": "Shrub-Cover-25",
+          "title": "Shrub Cover = 25%",
+          "color_hint": "CF9769"
+        },
+        {
+          "value": 226,
+          "name": "Shrub-Cover-26",
+          "title": "Shrub Cover = 26%",
+          "color_hint": "CC9368"
+        },
+        {
+          "value": 227,
+          "name": "Shrub-Cover-27",
+          "title": "Shrub Cover = 27%",
+          "color_hint": "CC9266"
+        },
+        {
+          "value": 228,
+          "name": "Shrub-Cover-28",
+          "title": "Shrub Cover = 28%",
+          "color_hint": "CC9166"
+        },
+        {
+          "value": 229,
+          "name": "Shrub-Cover-29",
+          "title": "Shrub Cover = 29%",
+          "color_hint": "CC8E64"
+        },
+        {
+          "value": 230,
+          "name": "Shrub-Cover-30",
+          "title": "Shrub Cover = 30%",
+          "color_hint": "CC8E64"
+        },
+        {
+          "value": 231,
+          "name": "Shrub-Cover-31",
+          "title": "Shrub Cover = 31%",
+          "color_hint": "C98961"
+        },
+        {
+          "value": 232,
+          "name": "Shrub-Cover-32",
+          "title": "Shrub Cover = 32%",
+          "color_hint": "C98961"
+        },
+        {
+          "value": 233,
+          "name": "Shrub-Cover-33",
+          "title": "Shrub Cover = 33%",
+          "color_hint": "C9865F"
+        },
+        {
+          "value": 234,
+          "name": "Shrub-Cover-34",
+          "title": "Shrub Cover = 34%",
+          "color_hint": "C9865F"
+        },
+        {
+          "value": 235,
+          "name": "Shrub-Cover-35",
+          "title": "Shrub Cover = 35%",
+          "color_hint": "C9845F"
+        },
+        {
+          "value": 236,
+          "name": "Shrub-Cover-36",
+          "title": "Shrub Cover = 36%",
+          "color_hint": "C7815B"
+        },
+        {
+          "value": 237,
+          "name": "Shrub-Cover-37",
+          "title": "Shrub Cover = 37%",
+          "color_hint": "C77F5B"
+        },
+        {
+          "value": 238,
+          "name": "Shrub-Cover-38",
+          "title": "Shrub Cover = 38%",
+          "color_hint": "C77E5A"
+        },
+        {
+          "value": 239,
+          "name": "Shrub-Cover-39",
+          "title": "Shrub Cover = 39%",
+          "color_hint": "C77E5A"
+        },
+        {
+          "value": 240,
+          "name": "Shrub-Cover-40",
+          "title": "Shrub Cover = 40%",
+          "color_hint": "C77B58"
+        },
+        {
+          "value": 241,
+          "name": "Shrub-Cover-41",
+          "title": "Shrub Cover = 41%",
+          "color_hint": "C47956"
+        },
+        {
+          "value": 242,
+          "name": "Shrub-Cover-42",
+          "title": "Shrub Cover = 42%",
+          "color_hint": "C47654"
+        },
+        {
+          "value": 243,
+          "name": "Shrub-Cover-43",
+          "title": "Shrub Cover = 43%",
+          "color_hint": "C47654"
+        },
+        {
+          "value": 244,
+          "name": "Shrub-Cover-44",
+          "title": "Shrub Cover = 44%",
+          "color_hint": "C47352"
+        },
+        {
+          "value": 245,
+          "name": "Shrub-Cover-45",
+          "title": "Shrub Cover = 45%",
+          "color_hint": "C47352"
+        },
+        {
+          "value": 246,
+          "name": "Shrub-Cover-46",
+          "title": "Shrub Cover = 46%",
+          "color_hint": "C26E4F"
+        },
+        {
+          "value": 247,
+          "name": "Shrub-Cover-47",
+          "title": "Shrub Cover = 47%",
+          "color_hint": "C26E4F"
+        },
+        {
+          "value": 248,
+          "name": "Shrub-Cover-48",
+          "title": "Shrub Cover = 48%",
+          "color_hint": "C26E4F"
+        },
+        {
+          "value": 249,
+          "name": "Shrub-Cover-49",
+          "title": "Shrub Cover = 49%",
+          "color_hint": "C26B4E"
+        },
+        {
+          "value": 250,
+          "name": "Shrub-Cover-50",
+          "title": "Shrub Cover = 50%",
+          "color_hint": "BF694D"
+        },
+        {
+          "value": 251,
+          "name": "Shrub-Cover-51",
+          "title": "Shrub Cover = 51%",
+          "color_hint": "BF664B"
+        },
+        {
+          "value": 252,
+          "name": "Shrub-Cover-52",
+          "title": "Shrub Cover = 52%",
+          "color_hint": "BF664B"
+        },
+        {
+          "value": 253,
+          "name": "Shrub-Cover-53",
+          "title": "Shrub Cover = 53%",
+          "color_hint": "BF6449"
+        },
+        {
+          "value": 254,
+          "name": "Shrub-Cover-54",
+          "title": "Shrub Cover = 54%",
+          "color_hint": "BD6148"
+        },
+        {
+          "value": 255,
+          "name": "Shrub-Cover-55",
+          "title": "Shrub Cover = 55%",
+          "color_hint": "BD6046"
+        },
+        {
+          "value": 256,
+          "name": "Shrub-Cover-56",
+          "title": "Shrub Cover = 56%",
+          "color_hint": "BD5E46"
+        },
+        {
+          "value": 257,
+          "name": "Shrub-Cover-57",
+          "title": "Shrub Cover = 57%",
+          "color_hint": "BD5E46"
+        },
+        {
+          "value": 258,
+          "name": "Shrub-Cover-58",
+          "title": "Shrub Cover = 58%",
+          "color_hint": "BD5C44"
+        },
+        {
+          "value": 259,
+          "name": "Shrub-Cover-59",
+          "title": "Shrub Cover = 59%",
+          "color_hint": "BA5943"
+        },
+        {
+          "value": 260,
+          "name": "Shrub-Cover-60",
+          "title": "Shrub Cover = 60%",
+          "color_hint": "BA5741"
+        },
+        {
+          "value": 261,
+          "name": "Shrub-Cover-61",
+          "title": "Shrub Cover = 61%",
+          "color_hint": "BA5541"
+        },
+        {
+          "value": 262,
+          "name": "Shrub-Cover-62",
+          "title": "Shrub Cover = 62%",
+          "color_hint": "BA543F"
+        },
+        {
+          "value": 263,
+          "name": "Shrub-Cover-63",
+          "title": "Shrub Cover = 63%",
+          "color_hint": "B8533E"
+        },
+        {
+          "value": 264,
+          "name": "Shrub-Cover-64",
+          "title": "Shrub Cover = 64%",
+          "color_hint": "B8513E"
+        },
+        {
+          "value": 265,
+          "name": "Shrub-Cover-65",
+          "title": "Shrub Cover = 65%",
+          "color_hint": "B84F3D"
+        },
+        {
+          "value": 266,
+          "name": "Shrub-Cover-66",
+          "title": "Shrub Cover = 66%",
+          "color_hint": "B54C3C"
+        },
+        {
+          "value": 267,
+          "name": "Shrub-Cover-67",
+          "title": "Shrub Cover = 67%",
+          "color_hint": "B54A3A"
+        },
+        {
+          "value": 268,
+          "name": "Shrub-Cover-68",
+          "title": "Shrub Cover = 68%",
+          "color_hint": "B54A3A"
+        },
+        {
+          "value": 269,
+          "name": "Shrub-Cover-69",
+          "title": "Shrub Cover = 69%",
+          "color_hint": "B5483A"
+        },
+        {
+          "value": 270,
+          "name": "Shrub-Cover-70",
+          "title": "Shrub Cover = 70%",
+          "color_hint": "B34637"
+        },
+        {
+          "value": 271,
+          "name": "Shrub-Cover-71",
+          "title": "Shrub Cover = 71%",
+          "color_hint": "B34437"
+        },
+        {
+          "value": 272,
+          "name": "Shrub-Cover-72",
+          "title": "Shrub Cover = 72%",
+          "color_hint": "B34236"
+        },
+        {
+          "value": 273,
+          "name": "Shrub-Cover-73",
+          "title": "Shrub Cover = 73%",
+          "color_hint": "B34036"
+        },
+        {
+          "value": 274,
+          "name": "Shrub-Cover-74",
+          "title": "Shrub Cover = 74%",
+          "color_hint": "B03F35"
+        },
+        {
+          "value": 275,
+          "name": "Shrub-Cover-75",
+          "title": "Shrub Cover = 75%",
+          "color_hint": "B03D33"
+        },
+        {
+          "value": 276,
+          "name": "Shrub-Cover-76",
+          "title": "Shrub Cover = 76%",
+          "color_hint": "B03B33"
+        },
+        {
+          "value": 278,
+          "name": "Shrub-Cover-78",
+          "title": "Shrub Cover = 78%",
+          "color_hint": "AD3731"
+        },
+        {
+          "value": 279,
+          "name": "Shrub-Cover-79",
+          "title": "Shrub Cover = 79%",
+          "color_hint": "AD3731"
+        },
+        {
+          "value": 310,
+          "name": "Herb-Cover-10",
+          "title": "Herb Cover = 10%",
+          "color_hint": "FFCC66"
+        },
+        {
+          "value": 311,
+          "name": "Herb-Cover-11",
+          "title": "Herb Cover = 11%",
+          "color_hint": "FFCC66"
+        },
+        {
+          "value": 312,
+          "name": "Herb-Cover-12",
+          "title": "Herb Cover = 12%",
+          "color_hint": "FFC966"
+        },
+        {
+          "value": 313,
+          "name": "Herb-Cover-13",
+          "title": "Herb Cover = 13%",
+          "color_hint": "FFC966"
+        },
+        {
+          "value": 314,
+          "name": "Herb-Cover-14",
+          "title": "Herb Cover = 14%",
+          "color_hint": "FFC963"
+        },
+        {
+          "value": 315,
+          "name": "Herb-Cover-15",
+          "title": "Herb Cover = 15%",
+          "color_hint": "FFC663"
+        },
+        {
+          "value": 316,
+          "name": "Herb-Cover-16",
+          "title": "Herb Cover = 16%",
+          "color_hint": "FFC561"
+        },
+        {
+          "value": 317,
+          "name": "Herb-Cover-17",
+          "title": "Herb Cover = 17%",
+          "color_hint": "FFC561"
+        },
+        {
+          "value": 318,
+          "name": "Herb-Cover-18",
+          "title": "Herb Cover = 18%",
+          "color_hint": "FFC15E"
+        },
+        {
+          "value": 319,
+          "name": "Herb-Cover-19",
+          "title": "Herb Cover = 19%",
+          "color_hint": "FFC15E"
+        },
+        {
+          "value": 320,
+          "name": "Herb-Cover-20",
+          "title": "Herb Cover = 20%",
+          "color_hint": "FFC05C"
+        },
+        {
+          "value": 321,
+          "name": "Herb-Cover-21",
+          "title": "Herb Cover = 21%",
+          "color_hint": "FFBE5C"
+        },
+        {
+          "value": 322,
+          "name": "Herb-Cover-22",
+          "title": "Herb Cover = 22%",
+          "color_hint": "FFBE5C"
+        },
+        {
+          "value": 323,
+          "name": "Herb-Cover-23",
+          "title": "Herb Cover = 23%",
+          "color_hint": "FFBD59"
+        },
+        {
+          "value": 324,
+          "name": "Herb-Cover-24",
+          "title": "Herb Cover = 24%",
+          "color_hint": "FFBA59"
+        },
+        {
+          "value": 325,
+          "name": "Herb-Cover-25",
+          "title": "Herb Cover = 25%",
+          "color_hint": "FFB957"
+        },
+        {
+          "value": 326,
+          "name": "Herb-Cover-26",
+          "title": "Herb Cover = 26%",
+          "color_hint": "FFB957"
+        },
+        {
+          "value": 327,
+          "name": "Herb-Cover-27",
+          "title": "Herb Cover = 27%",
+          "color_hint": "FFB554"
+        },
+        {
+          "value": 328,
+          "name": "Herb-Cover-28",
+          "title": "Herb Cover = 28%",
+          "color_hint": "FFB554"
+        },
+        {
+          "value": 329,
+          "name": "Herb-Cover-29",
+          "title": "Herb Cover = 29%",
+          "color_hint": "FFB452"
+        },
+        {
+          "value": 330,
+          "name": "Herb-Cover-30",
+          "title": "Herb Cover = 30%",
+          "color_hint": "FFB152"
+        },
+        {
+          "value": 331,
+          "name": "Herb-Cover-31",
+          "title": "Herb Cover = 31%",
+          "color_hint": "FFB04F"
+        },
+        {
+          "value": 332,
+          "name": "Herb-Cover-32",
+          "title": "Herb Cover = 32%",
+          "color_hint": "FFB04F"
+        },
+        {
+          "value": 333,
+          "name": "Herb-Cover-33",
+          "title": "Herb Cover = 33%",
+          "color_hint": "FFAD4F"
+        },
+        {
+          "value": 334,
+          "name": "Herb-Cover-34",
+          "title": "Herb Cover = 34%",
+          "color_hint": "FFAC4D"
+        },
+        {
+          "value": 335,
+          "name": "Herb-Cover-35",
+          "title": "Herb Cover = 35%",
+          "color_hint": "FFAC4D"
+        },
+        {
+          "value": 336,
+          "name": "Herb-Cover-36",
+          "title": "Herb Cover = 36%",
+          "color_hint": "FFAB4A"
+        },
+        {
+          "value": 337,
+          "name": "Herb-Cover-37",
+          "title": "Herb Cover = 37%",
+          "color_hint": "FFA74A"
+        },
+        {
+          "value": 338,
+          "name": "Herb-Cover-38",
+          "title": "Herb Cover = 38%",
+          "color_hint": "FFA647"
+        },
+        {
+          "value": 339,
+          "name": "Herb-Cover-39",
+          "title": "Herb Cover = 39%",
+          "color_hint": "FFA647"
+        },
+        {
+          "value": 340,
+          "name": "Herb-Cover-40",
+          "title": "Herb Cover = 40%",
+          "color_hint": "FFA245"
+        },
+        {
+          "value": 341,
+          "name": "Herb-Cover-41",
+          "title": "Herb Cover = 41%",
+          "color_hint": "FFA245"
+        },
+        {
+          "value": 342,
+          "name": "Herb-Cover-42",
+          "title": "Herb Cover = 42%",
+          "color_hint": "FFA142"
+        },
+        {
+          "value": 343,
+          "name": "Herb-Cover-43",
+          "title": "Herb Cover = 43%",
+          "color_hint": "FF9E42"
+        },
+        {
+          "value": 344,
+          "name": "Herb-Cover-44",
+          "title": "Herb Cover = 44%",
+          "color_hint": "FF9E42"
+        },
+        {
+          "value": 345,
+          "name": "Herb-Cover-45",
+          "title": "Herb Cover = 45%",
+          "color_hint": "FF9C40"
+        },
+        {
+          "value": 346,
+          "name": "Herb-Cover-46",
+          "title": "Herb Cover = 46%",
+          "color_hint": "FF9940"
+        },
+        {
+          "value": 347,
+          "name": "Herb-Cover-47",
+          "title": "Herb Cover = 47%",
+          "color_hint": "FF983D"
+        },
+        {
+          "value": 348,
+          "name": "Herb-Cover-48",
+          "title": "Herb Cover = 48%",
+          "color_hint": "FF983D"
+        },
+        {
+          "value": 349,
+          "name": "Herb-Cover-49",
+          "title": "Herb Cover = 49%",
+          "color_hint": "FF933B"
+        },
+        {
+          "value": 350,
+          "name": "Herb-Cover-50",
+          "title": "Herb Cover = 50%",
+          "color_hint": "FF933B"
+        },
+        {
+          "value": 351,
+          "name": "Herb-Cover-51",
+          "title": "Herb Cover = 51%",
+          "color_hint": "FF9238"
+        },
+        {
+          "value": 352,
+          "name": "Herb-Cover-52",
+          "title": "Herb Cover = 52%",
+          "color_hint": "FF8E38"
+        },
+        {
+          "value": 353,
+          "name": "Herb-Cover-53",
+          "title": "Herb Cover = 53%",
+          "color_hint": "FF8D36"
+        },
+        {
+          "value": 354,
+          "name": "Herb-Cover-54",
+          "title": "Herb Cover = 54%",
+          "color_hint": "FF8D36"
+        },
+        {
+          "value": 355,
+          "name": "Herb-Cover-55",
+          "title": "Herb Cover = 55%",
+          "color_hint": "FF8936"
+        },
+        {
+          "value": 356,
+          "name": "Herb-Cover-56",
+          "title": "Herb Cover = 56%",
+          "color_hint": "FF8833"
+        },
+        {
+          "value": 357,
+          "name": "Herb-Cover-57",
+          "title": "Herb Cover = 57%",
+          "color_hint": "FF8833"
+        },
+        {
+          "value": 358,
+          "name": "Herb-Cover-58",
+          "title": "Herb Cover = 58%",
+          "color_hint": "FF8730"
+        },
+        {
+          "value": 359,
+          "name": "Herb-Cover-59",
+          "title": "Herb Cover = 59%",
+          "color_hint": "FF8330"
+        },
+        {
+          "value": 360,
+          "name": "Herb-Cover-60",
+          "title": "Herb Cover = 60%",
+          "color_hint": "FF822E"
+        },
+        {
+          "value": 361,
+          "name": "Herb-Cover-61",
+          "title": "Herb Cover = 61%",
+          "color_hint": "FF822E"
+        },
+        {
+          "value": 362,
+          "name": "Herb-Cover-62",
+          "title": "Herb Cover = 62%",
+          "color_hint": "FF7C2B"
+        },
+        {
+          "value": 363,
+          "name": "Herb-Cover-63",
+          "title": "Herb Cover = 63%",
+          "color_hint": "FF7C2B"
+        },
+        {
+          "value": 364,
+          "name": "Herb-Cover-64",
+          "title": "Herb Cover = 64%",
+          "color_hint": "FF7B29"
+        },
+        {
+          "value": 365,
+          "name": "Herb-Cover-65",
+          "title": "Herb Cover = 65%",
+          "color_hint": "FF7729"
+        },
+        {
+          "value": 366,
+          "name": "Herb-Cover-66",
+          "title": "Herb Cover = 66%",
+          "color_hint": "FF7729"
+        },
+        {
+          "value": 367,
+          "name": "Herb-Cover-67",
+          "title": "Herb Cover = 67%",
+          "color_hint": "FF7626"
+        },
+        {
+          "value": 368,
+          "name": "Herb-Cover-68",
+          "title": "Herb Cover = 68%",
+          "color_hint": "FF7226"
+        },
+        {
+          "value": 369,
+          "name": "Herb-Cover-69",
+          "title": "Herb Cover = 69%",
+          "color_hint": "FF7024"
+        },
+        {
+          "value": 370,
+          "name": "Herb-Cover-70",
+          "title": "Herb Cover = 70%",
+          "color_hint": "FF7024"
+        },
+        {
+          "value": 371,
+          "name": "Herb-Cover-71",
+          "title": "Herb Cover = 71%",
+          "color_hint": "FF6B21"
+        },
+        {
+          "value": 372,
+          "name": "Herb-Cover-72",
+          "title": "Herb Cover = 72%",
+          "color_hint": "FF6B21"
+        },
+        {
+          "value": 373,
+          "name": "Herb-Cover-73",
+          "title": "Herb Cover = 73%",
+          "color_hint": "FF691F"
+        },
+        {
+          "value": 374,
+          "name": "Herb-Cover-74",
+          "title": "Herb Cover = 74%",
+          "color_hint": "FF661F"
+        },
+        {
+          "value": 375,
+          "name": "Herb-Cover-75",
+          "title": "Herb Cover = 75%",
+          "color_hint": "FF641C"
+        },
+        {
+          "value": 376,
+          "name": "Herb-Cover-76",
+          "title": "Herb Cover = 76%",
+          "color_hint": "FF641C"
+        },
+        {
+          "value": 377,
+          "name": "Herb-Cover-77",
+          "title": "Herb Cover = 77%",
+          "color_hint": "FF641C"
+        },
+        {
+          "value": 378,
+          "name": "Herb-Cover-78",
+          "title": "Herb Cover = 78%",
+          "color_hint": "FF5E19"
+        },
+        {
+          "value": 379,
+          "name": "Herb-Cover-79",
+          "title": "Herb Cover = 79%",
+          "color_hint": "FF5E19"
+        },
+        {
+          "value": 380,
+          "name": "Herb-Cover-80",
+          "title": "Herb Cover = 80%",
+          "color_hint": "FF5D17"
+        },
+        {
+          "value": 381,
+          "name": "Herb-Cover-81",
+          "title": "Herb Cover = 81%",
+          "color_hint": "FF5917"
+        },
+        {
+          "value": 382,
+          "name": "Herb-Cover-82",
+          "title": "Herb Cover = 82%",
+          "color_hint": "FF5714"
+        },
+        {
+          "value": 383,
+          "name": "Herb-Cover-83",
+          "title": "Herb Cover = 83%",
+          "color_hint": "FF5714"
+        },
+        {
+          "value": 384,
+          "name": "Herb-Cover-84",
+          "title": "Herb Cover = 84%",
+          "color_hint": "FF5112"
+        },
+        {
+          "value": 385,
+          "name": "Herb-Cover-85",
+          "title": "Herb Cover = 85%",
+          "color_hint": "FF5112"
+        },
+        {
+          "value": 386,
+          "name": "Herb-Cover-86",
+          "title": "Herb Cover = 86%",
+          "color_hint": "FF4F0F"
+        },
+        {
+          "value": 387,
+          "name": "Herb-Cover-87",
+          "title": "Herb Cover = 87%",
+          "color_hint": "FF4B0F"
+        },
+        {
+          "value": 388,
+          "name": "Herb-Cover-88",
+          "title": "Herb Cover = 88%",
+          "color_hint": "FF4B0F"
+        },
+        {
+          "value": 389,
+          "name": "Herb-Cover-89",
+          "title": "Herb Cover = 89%",
+          "color_hint": "FF490D"
+        },
+        {
+          "value": 390,
+          "name": "Herb-Cover-90",
+          "title": "Herb Cover = 90%",
+          "color_hint": "FF450D"
+        },
+        {
+          "value": 391,
+          "name": "Herb-Cover-91",
+          "title": "Herb Cover = 91%",
+          "color_hint": "FF430A"
+        },
+        {
+          "value": 392,
+          "name": "Herb-Cover-92",
+          "title": "Herb Cover = 92%",
+          "color_hint": "FF430A"
+        },
+        {
+          "value": 393,
+          "name": "Herb-Cover-93",
+          "title": "Herb Cover = 93%",
+          "color_hint": "FF3D08"
+        },
+        {
+          "value": 394,
+          "name": "Herb-Cover-94",
+          "title": "Herb Cover = 94%",
+          "color_hint": "FF3D08"
+        },
+        {
+          "value": 395,
+          "name": "Herb-Cover-95",
+          "title": "Herb Cover = 95%",
+          "color_hint": "FF3B05"
+        },
+        {
+          "value": 396,
+          "name": "Herb-Cover-96",
+          "title": "Herb Cover = 96%",
+          "color_hint": "FF3705"
+        },
+        {
+          "value": 397,
+          "name": "Herb-Cover-97",
+          "title": "Herb Cover = 97%",
+          "color_hint": "FF3503"
+        },
+        {
+          "value": 398,
+          "name": "Herb-Cover-98",
+          "title": "Herb Cover = 98%",
+          "color_hint": "FF3503"
+        },
+        {
+          "value": 399,
+          "name": "Herb-Cover-99",
+          "title": "Herb Cover >= 99%",
+          "color_hint": "FF3300"
+        }
+      ]
     },
     "classes": {
       "type": "application/vnd.apache.parquet",
@@ -305,6 +1933,8 @@
         -611.49622628141,
         11753184.61533845
       ],
+      "start_datetime": "2025-01-01T00:00:00Z",
+      "end_datetime": "2025-12-31T23:59:59Z",
       "raster:spatial_resolution": 611.496226,
       "bands": [
         {
@@ -361,6 +1991,8 @@
         -611.49622628141,
         11753184.61533845
       ],
+      "start_datetime": "2025-01-01T00:00:00Z",
+      "end_datetime": "2025-12-31T23:59:59Z",
       "raster:spatial_resolution": 611.496226,
       "bands": [
         {

@@ -93,7 +93,128 @@
       "roles": [
         "data"
       ],
-      "title": "FBFM13 codes (COG)"
+      "title": "FBFM13 codes (COG)",
+      "classification:classes": [
+        {
+          "value": 2,
+          "name": "FBFM2",
+          "title": "FBFM2",
+          "color_hint": "FFFF00",
+          "description": "Burns fine, herbaceous fuels, stand is curing or dead, may produce fire brands on oak or pine stands."
+        },
+        {
+          "value": 3,
+          "name": "FBFM3",
+          "title": "FBFM3",
+          "color_hint": "E6C50B",
+          "description": "Most intense fire of grass group, spreads quickly with wind, one third of stand dead or cured, stands average 3ft tall."
+        },
+        {
+          "value": 4,
+          "name": "FBFM4",
+          "title": "FBFM4",
+          "color_hint": "FFD37F",
+          "description": "Fast spreading fire, continuous overstory, flammable foliage and dead woody material, deep litter layer can inhibit suppression."
+        },
+        {
+          "value": 5,
+          "name": "FBFM5",
+          "title": "FBFM5",
+          "color_hint": "FFAA66",
+          "description": "Low intensity fires, young, green shrubs with little dead material, fuels consist of litter from understory."
+        },
+        {
+          "value": 6,
+          "name": "FBFM6",
+          "title": "FBFM6",
+          "color_hint": "CDAA66",
+          "description": "Broad range of shrubs, fire requires moderate winds to maintain flame at shrub height, or will drop to the ground with low winds."
+        },
+        {
+          "value": 7,
+          "name": "FBFM7",
+          "title": "FBFM7",
+          "color_hint": "897044",
+          "description": "Foliage highly flammable, allowing fire to reach shrub strata levels, shrubs generally 2 to 6ft high."
+        },
+        {
+          "value": 8,
+          "name": "FBFM8",
+          "title": "FBFM8",
+          "color_hint": "D3FFBE",
+          "description": "Slow, ground burning fires, closed canopy stands with short needle conifers or hardwoods, litter consists mainly of needles and leaves, with little undergrowth, occasional flares with concentrated fuels."
+        },
+        {
+          "value": 9,
+          "name": "FBFM9",
+          "title": "FBFM9",
+          "color_hint": "70A800",
+          "description": "Longer flames, quicker surface fires, closed canopy stand of long-needles or hardwoods, rolling leaves in fall can cause spotting, dead-down material can cause occasional crowning."
+        },
+        {
+          "value": 10,
+          "name": "FBFM10",
+          "title": "FBFM10",
+          "color_hint": "267300",
+          "description": "Surface and ground fire more intense, dead-down fuels more abundant, frequent crowning and spotting causing fire control to be more difficult."
+        },
+        {
+          "value": 11,
+          "name": "FBFM11",
+          "title": "FBFM11",
+          "color_hint": "E8BEFF",
+          "description": "Fairly active fire, fuels consist of slash and herbaceous materials, slash originates from light partial cuts or thinning projects, fire is limited by spacing of fuel load and shade from overstory."
+        },
+        {
+          "value": 12,
+          "name": "FBFM12",
+          "title": "FBFM12",
+          "color_hint": "7A8EF5",
+          "description": "Rapid spreading and high intensity fires, dominated by slash resulting from heavy thinning projects and clearcuts, slash is mostly 3 inches or less."
+        },
+        {
+          "value": 13,
+          "name": "FBFM13",
+          "title": "FBFM13",
+          "color_hint": "C500FF",
+          "description": "Fire spreads quickly through smaller material and intensity builds slowly as large material ignites, continuous layer of slash larger than 3 inches in diameter predominates, resulting from clearcuts and heavy partial cuts, active flames sustained for long periods of time, fire is susceptible to spotting and weather conditions."
+        },
+        {
+          "value": 91,
+          "name": "Urban",
+          "title": "Urban",
+          "color_hint": "84008A",
+          "description": "Urban."
+        },
+        {
+          "value": 92,
+          "name": "Snow-Ice",
+          "title": "Snow/Ice",
+          "color_hint": "9FA1F0",
+          "description": "Snow/Ice."
+        },
+        {
+          "value": 93,
+          "name": "Agriculture",
+          "title": "Agriculture",
+          "color_hint": "E973FF",
+          "description": "Agriculture."
+        },
+        {
+          "value": 98,
+          "name": "Water",
+          "title": "Water",
+          "color_hint": "0000FF",
+          "description": "Water."
+        },
+        {
+          "value": 99,
+          "name": "Barren",
+          "title": "Barren",
+          "color_hint": "BFBFBF",
+          "description": "Barren."
+        }
+      ]
     },
     "classes": {
       "type": "application/vnd.apache.parquet",
@@ -311,6 +432,8 @@
         -611.49622628141,
         11753184.61533845
       ],
+      "start_datetime": "2025-01-01T00:00:00Z",
+      "end_datetime": "2025-12-31T23:59:59Z",
       "raster:spatial_resolution": 611.496226,
       "bands": [
         {
@@ -454,6 +577,8 @@
         -611.49622628141,
         11753184.61533845
       ],
+      "start_datetime": "2025-01-01T00:00:00Z",
+      "end_datetime": "2025-12-31T23:59:59Z",
       "raster:spatial_resolution": 611.496226,
       "bands": [
         {

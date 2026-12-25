@@ -2,100 +2,50 @@
 
 [Open in data browser](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/landfire/cbd/collection.json) · [Source repository](https://github.com/portolan-mirrors/landfire) · [Report a problem](https://github.com/portolan-mirrors/landfire/issues) · [Hosting repository](https://source.coop/portolan-mirrors/landfire)
 
-Read the [README](README.md) for what the data is. This guide is for querying it.
+The files, keys, projections and quirks every layer shares are in the
+[catalog agent guide](../AGENTS.md); the [README](README.md) has the point quickstart.
+This guide covers what is particular to CBD. In LANDFIRE's words (FGDC abstract):
+"Forest Canopy Bulk Density (CBD) describes the mass of available canopy fuel per unit canopy volume that would burn in a crown fire."
 
-## Files and keys
+## Decoding CBD
 
-- `items.parquet`: one row per region (`landfire:region` CONUS, AK, HI). `assets.data.href` is
-  the COG, `assets.classes.href` the classes table, `assets.attributes.href` LANDFIRE's CSV.
-- Raster band 1: the CBD code, Int16. Nodata differs by region: read the item's
-  `nodata` (CONUS -9999, AK -32768, HI -9999).
-- Join key: the raster code equals `VALUE` in the classes Parquet and in the CSV. The class
-  name is `KGM3`.
-- The code is kg/m^3 x 100: `value * 0.01` is kg/m^3. 0 is non-forested.
-- `classification:classes` on each item's data asset gives `value`, `title` (LANDFIRE's
-  name) and `color_hint` for every code in that region.
+- The class name is the `KGM3` column of the classes Parquet and the CSV, joined on `VALUE`; `classification:classes` on each item's data asset carries it as `title`.
+- The code is kg/m^3 x 100: `code * 0.01` is kg/m^3; 0 is non-forested.
+- The `bands` style groups the codes: Canopy bulk density in four bands, from the stored value (kg/m^3 x 100): 0 is non-forested, 1 to 5 is up to 0.05 kg/m^3, 6 to 10 up to 0.10, 11 to 20 up to 0.20, 21 to 45 above 0.20 (45 is LANDFIRE's "CBD >= 0.45 kg/m^3"). The bands are this mirror's, chosen to split the value range; LANDFIRE publishes no bands.
+- Classes present per region: CONUS 32, AK 20, HI 17.
 
-## Projection
-
-Each region has its own CRS: an Albers equal-area conic on NAD83, 30 m cells. Transform a
-point into the COG's CRS before you sample, as the recipe does; do not assume EPSG:5070 for
-Alaska or Hawaii. The CONUS grid is 101,538 x
-156,335 cells: read windows or overviews, never the
-whole band.
-
-## Recipes
-
-The code and its attribute row at a point (the region is found from the index):
-
-```python
-import duckdb
-import rasterio
-from rasterio.warp import transform
-
-lon, lat = -118.75, 34.08  # the Santa Monica Mountains, California
-con = duckdb.connect()
-con.execute("INSTALL spatial; LOAD spatial; INSTALL httpfs; LOAD httpfs")
-# The item whose footprint holds the point, from the stac-geoparquet index.
-href = con.execute("""
-    SELECT assets.data.href, assets.classes.href
-    FROM read_parquet('https://data.source.coop/portolan-mirrors/landfire/cbd/items.parquet')
-    WHERE ST_Contains(geometry, ST_Point(?, ?))
-""", [lon, lat]).fetchone()
-with rasterio.open(href[0]) as ds:
-    (x,), (y,) = transform("EPSG:4326", ds.crs, [lon], [lat])
-    code = int(next(ds.sample([(x, y)]))[0])
-cur = con.execute(
-    "SELECT * EXCLUDE (R, G, B, RED, GREEN, BLUE) FROM read_parquet(?) WHERE VALUE = ?",
-    [href[1], code])
-print(dict(zip([d[0] for d in cur.description], cur.fetchone())))
-```
-
-It prints the attribute row of the code at that cell:
-
-<!-- output -->
-```text
-{'VALUE': 0, 'PIXELS': 6701153779, 'KGM3_X_100': 'Non-Forested', 'KGM3': 'Non-Forested'}
-```
-
-The classes present in Hawaii, largest first:
+## Recipe: area by bands in CONUS
 
 ```sql
 INSTALL httpfs; LOAD httpfs;
-SELECT VALUE, "KGM3", PIXELS, round(PIXELS * 900 / 1e6, 1) AS km2
-FROM read_parquet('https://data.source.coop/portolan-mirrors/landfire/cbd/cbd-hi/LF2025_CBD_HI_classes.parquet')
-ORDER BY PIXELS DESC
-LIMIT 5;
+SELECT CASE
+            WHEN VALUE BETWEEN 0 AND 0 THEN 'Non-forested'
+            WHEN VALUE BETWEEN 1 AND 5 THEN '0.01 to 0.05 kg/m^3'
+            WHEN VALUE BETWEEN 6 AND 10 THEN '0.06 to 0.10 kg/m^3'
+            WHEN VALUE BETWEEN 11 AND 20 THEN '0.11 to 0.20 kg/m^3'
+            WHEN VALUE BETWEEN 21 AND 45 THEN '0.21 kg/m^3 and above'
+            ELSE 'other' END AS "group",
+       round(sum(PIXELS) * 900 / 1e6) AS km2,
+       round(100 * sum(PIXELS) / sum(sum(PIXELS)) OVER (), 1) AS pct
+FROM read_parquet('https://data.source.coop/portolan-mirrors/landfire/cbd/cbd-conus/LF2025_CBD_CONUS_classes.parquet')
+GROUP BY ALL ORDER BY km2 DESC;
 ```
 
-Class area per region, from the three classes tables at once:
+The mean over forested cells in CONUS, in kg/m^3 (code times `raster:scale`
+0.01):
 
 ```sql
 INSTALL httpfs; LOAD httpfs;
-SELECT regexp_extract(filename, '_([A-Z]+)_classes', 1) AS region,
-       count(*) AS classes, round(sum(PIXELS) * 900 / 1e6) AS mapped_km2
-FROM read_parquet([
-  'https://data.source.coop/portolan-mirrors/landfire/cbd/cbd-conus/LF2025_CBD_CONUS_classes.parquet',
-  'https://data.source.coop/portolan-mirrors/landfire/cbd/cbd-ak/LF2025_CBD_AK_classes.parquet',
-  'https://data.source.coop/portolan-mirrors/landfire/cbd/cbd-hi/LF2025_CBD_HI_classes.parquet'
-], filename = true)
-GROUP BY region ORDER BY region;
+SELECT round(sum(VALUE * PIXELS) / sum(PIXELS) * 0.01, 3) AS mean
+FROM read_parquet('https://data.source.coop/portolan-mirrors/landfire/cbd/cbd-conus/LF2025_CBD_CONUS_classes.parquet')
+WHERE VALUE > 0;
 ```
 
-## Quirks
+## Quirks of this layer
 
-- LANDFIRE's CONUS and Hawaii GeoTIFFs declare nodata 32767, but the cells outside the mapped area hold -9999 ("Fill-NoData" in the attribute table). Their COGs declare -9999. No cell value changed. The Alaska GeoTIFFs declare -32768, which their outside cells hold, and their COGs keep it. So nodata differs by region: read it from the item.
-- The rasters are Int16, which a GeoTIFF colour table cannot cover, so the COGs carry no palette. The colours are in `classification:classes` (`color_hint`), the CSV and the styles.
-- Each region has its own Albers equal-area projection (NAD83); Hawaii's has no EPSG code, so its items give `proj:projjson`.
-- The overviews leave out the westernmost Aleutians, west of the 180th meridian (about 172 E to 180). The items keep them.
 - LANDFIRE: "Disturbances that occurred after the end of the 2025 fiscal year are not accounted for within LF 2025 fuel products." (FGDC abstract.)
+- LANDFIRE's colour for code 0 (non-forested) is black, so the `landfire` style reads dark where there is no forest; the default `bands` style draws it grey.
 
 ## Related collections
 
-The other LANDFIRE LF 2025 layers in this catalog share the grids, so the same
-cell indexes line up across layers within a region: [`fbfm40`](../fbfm40/collection.json), [`fbfm13`](../fbfm13/collection.json), [`cbh`](../cbh/collection.json), [`cc`](../cc/collection.json), [`evt`](../evt/collection.json), [`evc`](../evc/collection.json), [`evh`](../evh/collection.json).
-
-## Provenance
-
-`tools/convert.py` (download, MD5 check, COG, band checksum check), `tools/make_overview.py`
-(overviews and thumbnail), `tools/build_catalog.py` (this file) in [https://github.com/portolan-mirrors/landfire](https://github.com/portolan-mirrors/landfire).
+[`cbh`](../cbh/collection.json) holds canopy base height, the other crown fire input. Every layer in the [catalog](../README.md) shares CBD's grid in each region, so one cell index reads the same place in all eight.

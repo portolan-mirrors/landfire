@@ -2,12 +2,11 @@
 
 [Open in data browser](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/landfire/catalog.json) · [Source repository](https://github.com/portolan-mirrors/landfire) · [Report a problem](https://github.com/portolan-mirrors/landfire/issues) · [Hosting repository](https://source.coop/portolan-mirrors/landfire)
 
-[LANDFIRE](https://landfire.gov/) maps the vegetation and wildland fuels of the United States at 30 m.
-Fire behavior models, fuel treatment plans and wildfire risk maps read its layers: which fuel
-model carries a surface fire at a place, how high the canopy starts and how dense it is,
-and what vegetation grows there. LANDFIRE is a program of the U.S. Department of the Interior
-and the USDA Forest Service, produced at the USGS EROS Center. Its FGDC metadata describes the
-purpose: "LF 2025 products are designed to facilitate national and regional level strategic fire and resource management planning and reporting of management activities."
+[LANDFIRE](https://landfire.gov/) maps the vegetation and wildland fuels of the United States at 30 m:
+which fuel model carries a surface fire at a place, how high the canopy starts and how dense
+it is, and what vegetation grows there. LANDFIRE is a program of the U.S. Department of the
+Interior and the USDA Forest Service, produced at the USGS EROS Center. Its FGDC metadata
+states the purpose: "LF 2025 products are designed to facilitate national and regional level strategic fire and resource management planning and reporting of management activities." and "The principal purposes of the products include providing: 1) national level landscape scale geospatial products to support fire and fuels management planning and 2) consistent fuels products to support fire planning, analysis, and budgeting to evaluate fire management alternatives."
 
 This catalog mirrors eight LF 2025 (version 2.6.0) layers for the
 conterminous United States (CONUS), Alaska and Hawaii from LANDFIRE's
@@ -30,8 +29,7 @@ beside it. See the [agent guide](AGENTS.md) for recipes.
 
 ## Use and limits
 
-LANDFIRE's metadata: "Products are created at a 30meter raster; however, the applicability of
-products varies by location and specific use." It names national and regional strategic
+LANDFIRE's metadata: "Products are created at a 30meter raster; however, the applicability of products varies by location and specific use." It names national and regional strategic
 planning and planning for large sub-regional landscapes as the intended uses, and asks managers
 to evaluate the products against the scale of their own needs. The fuel layers reflect
 disturbances to the end of fiscal year 2025 (September 30, 2025).
@@ -42,7 +40,7 @@ CC0 1.0. The FGDC metadata of every layer states: "These data are marked with a 
 
 ## How this mirror stays current
 
-LANDFIRE releases a new version once a year. A weekly GitHub Actions job reads the download
+The FGDC metadata gives LANDFIRE's update frequency as "Annually". A weekly GitHub Actions job reads the download
 page and the headers of each mirrored zip, and opens an issue in the
 [source repository](https://github.com/portolan-mirrors/landfire) when a newer version or a changed zip appears; a maintainer then
 reruns the conversion. See the repository README.

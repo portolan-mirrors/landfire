@@ -93,7 +93,317 @@
       "roles": [
         "data"
       ],
-      "title": "FBFM40 codes (COG)"
+      "title": "FBFM40 codes (COG)",
+      "classification:classes": [
+        {
+          "value": 91,
+          "name": "NB1",
+          "title": "NB1",
+          "color_hint": "686868",
+          "description": "Urban/developed."
+        },
+        {
+          "value": 92,
+          "name": "NB2",
+          "title": "NB2",
+          "color_hint": "E1E1E1",
+          "description": "Snow/ice."
+        },
+        {
+          "value": 93,
+          "name": "NB3",
+          "title": "NB3",
+          "color_hint": "FFEDED",
+          "description": "Agriculture."
+        },
+        {
+          "value": 98,
+          "name": "NB8",
+          "title": "NB8",
+          "color_hint": "000ED6",
+          "description": "Water."
+        },
+        {
+          "value": 99,
+          "name": "NB9",
+          "title": "NB9",
+          "color_hint": "4D6E70",
+          "description": "Barren."
+        },
+        {
+          "value": 101,
+          "name": "GR1",
+          "title": "GR1",
+          "color_hint": "FFEBBE",
+          "description": "Short, sparse, dry climate grass."
+        },
+        {
+          "value": 102,
+          "name": "GR2",
+          "title": "GR2",
+          "color_hint": "FFD373",
+          "description": "Low load, dry climate grass."
+        },
+        {
+          "value": 103,
+          "name": "GR3",
+          "title": "GR3",
+          "color_hint": "FFEC8B",
+          "description": "Low load, very coarse, humid climate grass."
+        },
+        {
+          "value": 104,
+          "name": "GR4",
+          "title": "GR4",
+          "color_hint": "FFFF73",
+          "description": "Moderate load, dry climate grass."
+        },
+        {
+          "value": 105,
+          "name": "GR5",
+          "title": "GR5",
+          "color_hint": "F5DE29",
+          "description": "Low load, humid climate grass."
+        },
+        {
+          "value": 106,
+          "name": "GR6",
+          "title": "GR6",
+          "color_hint": "E6E640",
+          "description": "Moderate load, humid climate grass."
+        },
+        {
+          "value": 107,
+          "name": "GR7",
+          "title": "GR7",
+          "color_hint": "CDC673",
+          "description": "High load, dry climate grass."
+        },
+        {
+          "value": 108,
+          "name": "GR8",
+          "title": "GR8",
+          "color_hint": "8B864E",
+          "description": "High load, very coarse, humid climate grass."
+        },
+        {
+          "value": 121,
+          "name": "GS1",
+          "title": "GS1",
+          "color_hint": "FFAA00",
+          "description": "Low load, dry climate grass-shrub."
+        },
+        {
+          "value": 122,
+          "name": "GS2",
+          "title": "GS2",
+          "color_hint": "FFA77F",
+          "description": "Moderate load, dry climate grass-shrub."
+        },
+        {
+          "value": 123,
+          "name": "GS3",
+          "title": "GS3",
+          "color_hint": "FF6300",
+          "description": "Moderate load, humid climate grass-shrub."
+        },
+        {
+          "value": 124,
+          "name": "GS4",
+          "title": "GS4",
+          "color_hint": "CD6600",
+          "description": "High load, humid climate grass-shrub."
+        },
+        {
+          "value": 141,
+          "name": "SH1",
+          "title": "SH1",
+          "color_hint": "D7C29E",
+          "description": "Low load, dry climate shrub."
+        },
+        {
+          "value": 142,
+          "name": "SH2",
+          "title": "SH2",
+          "color_hint": "D7B09E",
+          "description": "Moderate load, dry climate shrub."
+        },
+        {
+          "value": 143,
+          "name": "SH3",
+          "title": "SH3",
+          "color_hint": "CD8966",
+          "description": "Moderate load, humid climate shrub."
+        },
+        {
+          "value": 144,
+          "name": "SH4",
+          "title": "SH4",
+          "color_hint": "895A44",
+          "description": "Low load, humid climate timber-shrub."
+        },
+        {
+          "value": 145,
+          "name": "SH5",
+          "title": "SH5",
+          "color_hint": "CDAA66",
+          "description": "High load, humid climate grass-shrub."
+        },
+        {
+          "value": 146,
+          "name": "SH6",
+          "title": "SH6",
+          "color_hint": "ED7044",
+          "description": "Low load, humid climate shrub."
+        },
+        {
+          "value": 147,
+          "name": "SH7",
+          "title": "SH7",
+          "color_hint": "CD7D39",
+          "description": "Very high load, dry climate shrub."
+        },
+        {
+          "value": 148,
+          "name": "SH8",
+          "title": "SH8",
+          "color_hint": "A83800",
+          "description": "High load, humid climate shrub."
+        },
+        {
+          "value": 149,
+          "name": "SH9",
+          "title": "SH9",
+          "color_hint": "731A00",
+          "description": "Very high load, humid climate shrub."
+        },
+        {
+          "value": 161,
+          "name": "TU1",
+          "title": "TU1",
+          "color_hint": "E9FFBE",
+          "description": "Light load, dry climate timber-grass-shrub."
+        },
+        {
+          "value": 162,
+          "name": "TU2",
+          "title": "TU2",
+          "color_hint": "AAFF00",
+          "description": "Moderate load, humid climate timber-shrub."
+        },
+        {
+          "value": 163,
+          "name": "TU3",
+          "title": "TU3",
+          "color_hint": "B4D79E",
+          "description": "Moderate load, humid climate timber-grass-shrub."
+        },
+        {
+          "value": 164,
+          "name": "TU4",
+          "title": "TU4",
+          "color_hint": "70A800",
+          "description": "Dwarf conifer with understory."
+        },
+        {
+          "value": 165,
+          "name": "TU5",
+          "title": "TU5",
+          "color_hint": "267300",
+          "description": "Very high load, dry climate timber-shrub."
+        },
+        {
+          "value": 181,
+          "name": "TL1",
+          "title": "TL1",
+          "color_hint": "BEFFE8",
+          "description": "Low load, compact conifer litter."
+        },
+        {
+          "value": 182,
+          "name": "TL2",
+          "title": "TL2",
+          "color_hint": "00FFC5",
+          "description": "Low load, broadleaf litter."
+        },
+        {
+          "value": 183,
+          "name": "TL3",
+          "title": "TL3",
+          "color_hint": "BED2FF",
+          "description": "Moderate load, confider litter."
+        },
+        {
+          "value": 184,
+          "name": "TL4",
+          "title": "TL4",
+          "color_hint": "7B68EE",
+          "description": "Small downed logs."
+        },
+        {
+          "value": 185,
+          "name": "TL5",
+          "title": "TL5",
+          "color_hint": "BEE8FF",
+          "description": "High load, confider litter."
+        },
+        {
+          "value": 186,
+          "name": "TL6",
+          "title": "TL6",
+          "color_hint": "00C5FF",
+          "description": "Moderate load, broadleaf litter."
+        },
+        {
+          "value": 187,
+          "name": "TL7",
+          "title": "TL7",
+          "color_hint": "0084A8",
+          "description": "Large downed logs."
+        },
+        {
+          "value": 188,
+          "name": "TL8",
+          "title": "TL8",
+          "color_hint": "005CE6",
+          "description": "Long-needle litter."
+        },
+        {
+          "value": 189,
+          "name": "TL9",
+          "title": "TL9",
+          "color_hint": "4D6E91",
+          "description": "Very high road, broadleaf litter."
+        },
+        {
+          "value": 201,
+          "name": "SB1",
+          "title": "SB1",
+          "color_hint": "E8BEFF",
+          "description": "Low load, activity fuel."
+        },
+        {
+          "value": 202,
+          "name": "SB2",
+          "title": "SB2",
+          "color_hint": "C500FF",
+          "description": "Moderate load, activity fuel or low load, blowdown."
+        },
+        {
+          "value": 203,
+          "name": "SB3",
+          "title": "SB3",
+          "color_hint": "FFBEE8",
+          "description": "High load, activity fuel or moderate load, blowdown."
+        },
+        {
+          "value": 204,
+          "name": "SB4",
+          "title": "SB4",
+          "color_hint": "FF7F7F",
+          "description": "High load, blowdown."
+        }
+      ]
     },
     "classes": {
       "type": "application/vnd.apache.parquet",
@@ -311,6 +621,8 @@
         -611.49622628141,
         11753184.61533845
       ],
+      "start_datetime": "2025-01-01T00:00:00Z",
+      "end_datetime": "2025-12-31T23:59:59Z",
       "raster:spatial_resolution": 611.496226,
       "bands": [
         {
@@ -589,6 +901,8 @@
         -611.49622628141,
         11753184.61533845
       ],
+      "start_datetime": "2025-01-01T00:00:00Z",
+      "end_datetime": "2025-12-31T23:59:59Z",
       "raster:spatial_resolution": 611.496226,
       "bands": [
         {

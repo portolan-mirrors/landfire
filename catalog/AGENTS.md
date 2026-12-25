@@ -60,13 +60,33 @@ for layer in ['fbfm40', 'fbfm13', 'cbh', 'cbd', 'cc', 'evt', 'evc', 'evh']:
         print(layer, int(next(ds.sample([(x, y)]))[0]))
 ```
 
-## Keys and quirks
+## Files and keys
 
-- Codes are Int16, and nodata differs by region: read each item's `nodata`. Decode a code with the item's `classification:classes`, the
-  `classes` Parquet or LANDFIRE's CSV (`VALUE` column).
-- CBH and CBD store scaled integers (metres x 10, kg/m^3 x 100); the band's `raster:scale` converts.
-- Each region has its own Albers CRS. Transform coordinates first.
-- All 24 items in one query:
+- `<layer>/items.parquet`: one row per region (`landfire:region` CONUS, AK, HI).
+  `assets.data.href` is the COG, `assets.classes.href` the classes table (one row per code
+  present, with `PIXELS`), `assets.attributes.href` LANDFIRE's CSV, `assets.metadata.href`
+  the FGDC XML.
+- Raster band 1 holds the layer's Int16 code. Join key: the code equals `VALUE` in the
+  classes Parquet and in the CSV. Each item's data asset lists its codes in
+  `classification:classes`.
+- CBH and CBD store scaled integers (metres x 10, kg/m^3 x 100); the band's `raster:scale`
+  converts.
+
+## Projection
+
+Each region has its own CRS, an Albers equal-area conic on NAD83 with 30 m cells, shared by
+all eight layers. Transform a point into the COG's CRS before you sample, as the recipes do;
+do not assume EPSG:5070 for Alaska or Hawaii. The CONUS grid is
+101,538 x 156,335 cells: read windows or overviews, never the whole band.
+
+## Quirks
+
+- LANDFIRE's CONUS and Hawaii GeoTIFFs declare nodata 32767, but the cells outside the mapped area hold -9999 ("Fill-NoData" in the attribute table); their COGs declare -9999. The Alaska GeoTIFFs declare -32768, which their outside cells hold, and their COGs keep it. So nodata differs by region: read it from the item.
+- The rasters are Int16, which a GeoTIFF colour table cannot cover, so the COGs carry no palette. The colours are in `classification:classes` (`color_hint`), the CSV and the styles.
+- Each region has its own Albers equal-area projection (NAD83); Hawaii's has no EPSG code, so its items give `proj:projjson`.
+- The overviews leave out the westernmost Aleutians, west of the 180th meridian (about 172 E to 180). The items keep them.
+
+## All 24 items in one query
 
 ```sql
 INSTALL httpfs; LOAD httpfs;
@@ -77,5 +97,7 @@ ORDER BY collection, id;
 
 ## Provenance
 
-Built by the tools in [https://github.com/portolan-mirrors/landfire](https://github.com/portolan-mirrors/landfire); see its AGENTS.md. Source: LANDFIRE's
+`tools/convert.py` (download, MD5 check, COG, band checksum check), `tools/make_overview.py`
+(overviews, thumbnails, point samples) and `tools/build_catalog.py` (every document here) in
+[https://github.com/portolan-mirrors/landfire](https://github.com/portolan-mirrors/landfire); see its AGENTS.md. Source: LANDFIRE's
 [Full Extent Downloads](https://landfire.gov/data/FullExtentDownloads).

@@ -192,7 +192,8 @@ def state_problems(state) -> list[str]:
             out.append(f"{lay['id']}: the point sample is not from the current COG; "
                        "run tools/make_overview.py")
         thumb = (state.get("thumbnails") or {}).get(lay["id"])
-        default = (state.get("overviews") or {}).get(f"{lay['id']}/landfire") or {}
+        default = (state.get("overviews") or {}).get(
+            f"{lay['id']}/{styles.default_rendering(lay['id'])}") or {}
         if not thumb or thumb.get("overview_md5") != default.get("md5"):
             out.append(f"{lay['id']}: the thumbnail is not from the current overview")
     return out
@@ -296,21 +297,28 @@ class Layer:
 
 # ------------------------------------------------------------------- items
 
-def classes_for(lay: Layer, rec: dict) -> list[dict]:
-    names: dict[str, int] = {}
-    out = []
-    for row in rec["classes"]:
+def class_entries(lay: Layer) -> dict[int, dict]:
+    """classification:classes entries for every code present in any region, named
+    once per layer so a code has the same name in every item."""
+    names: set[str] = set()
+    out = {}
+    for value, row in lay.all_classes().items():
         name = slug(lay.label(row))
         if name in names:
-            name = f"{name}-{row['VALUE']}"
-        names[name] = row["VALUE"]
-        c = {"value": row["VALUE"], "name": name, "title": lay.label(row),
+            name = f"{name}-{value}"
+        names.add(name)
+        c = {"value": value, "name": name, "title": lay.label(row),
              "color_hint": styles.hex_colour(row["R"], row["G"], row["B"])}
         definition = lay.definition(row)
         if definition and definition != lay.label(row):
             c["description"] = definition
-        out.append(c)
+        out[value] = c
     return out
+
+
+def classes_for(lay: Layer, rec: dict) -> list[dict]:
+    entries = class_entries(lay)
+    return [entries[row["VALUE"]] for row in sorted(rec["classes"], key=lambda r: r["VALUE"])]
 
 
 def band_for(lay: Layer, rec: dict) -> dict:
@@ -628,6 +636,8 @@ def overview_asset(lay: Layer, r: dict) -> dict:
         "proj:code": "EPSG:3857",
         "proj:shape": ov["shape"],
         "proj:transform": ov["transform"],
+        "start_datetime": lay.start,
+        "end_datetime": lay.end,
         "raster:spatial_resolution": round(ov["transform"][0], 6),
         "bands": [{"name": n, "data_type": "uint8"} for n in ("red", "green", "blue", "alpha")],
     }
@@ -710,7 +720,8 @@ def collection_for(lay: Layer, layers: list[Layer], thumb: Path) -> dict:
         "sci:doi": lay.doi,
         "sci:citation": lay.citation,
         "item_assets": {
-            "data": {"type": COG, "roles": ["data"], "title": f"{lay.code} codes (COG)"},
+            "data": {"type": COG, "roles": ["data"], "title": f"{lay.code} codes (COG)",
+                     "classification:classes": list(class_entries(lay).values())},
             "classes": {"type": PARQUET, "roles": ["metadata"],
                         "title": "Classes present, with pixel counts (Parquet)"},
             "attributes": {"type": "text/csv", "roles": ["metadata"],
@@ -911,21 +922,27 @@ def remap_note(lay: Layer) -> str:
     return "".join(notes)
 
 
-def known_issues(lay: Layer) -> str:
-    out = [
-        "- LANDFIRE's CONUS and Hawaii GeoTIFFs declare nodata 32767, but the cells outside the "
-        "mapped area hold -9999 (\"Fill-NoData\" in the attribute table). Their COGs declare "
-        f"-9999.{remap_note(lay) or ' No cell value changed.'} The Alaska GeoTIFFs declare "
-        "-32768, which their outside cells hold, and their COGs keep it. So nodata differs by "
-        "region: read it from the item.",
-        "- The rasters are Int16, which a GeoTIFF colour table cannot cover, so the COGs carry "
-        "no palette. The colours are in `classification:classes` (`color_hint`), the CSV and "
-        "the styles.",
-        "- Each region has its own Albers equal-area projection (NAD83); Hawaii's has no EPSG "
-        "code, so its items give `proj:projjson`.",
-        "- The overviews leave out the westernmost Aleutians, west of the 180th meridian (about "
-        "172 E to 180). The items keep them.",
-    ]
+SHARED_ISSUES = [
+    "- LANDFIRE's CONUS and Hawaii GeoTIFFs declare nodata 32767, but the cells outside the "
+    "mapped area hold -9999 (\"Fill-NoData\" in the attribute table); their COGs declare "
+    "-9999. The Alaska GeoTIFFs declare -32768, which their outside cells hold, and their COGs "
+    "keep it. So nodata differs by region: read it from the item.",
+    "- The rasters are Int16, which a GeoTIFF colour table cannot cover, so the COGs carry "
+    "no palette. The colours are in `classification:classes` (`color_hint`), the CSV and "
+    "the styles.",
+    "- Each region has its own Albers equal-area projection (NAD83); Hawaii's has no EPSG "
+    "code, so its items give `proj:projjson`.",
+    "- The overviews leave out the westernmost Aleutians, west of the 180th meridian (about "
+    "172 E to 180). The items keep them.",
+]
+
+
+def layer_issues(lay: Layer) -> list[str]:
+    """The known issues of this layer alone (the shared ones are in SHARED_ISSUES)."""
+    out = []
+    note = remap_note(lay).strip()
+    if note:
+        out.append(f"- {note}")
     caveat = re.search(r"Disturbances that occurred after the end of the \d{4} fiscal year are "
                        r"not accounted for[^.]*\.", lay.fgdc["abstract"])
     if caveat:
@@ -940,81 +957,155 @@ def known_issues(lay: Layer) -> str:
     if lay.id == "evt":
         out.append("- The attribute CSV is LANDFIRE's national EVT list, so it holds types "
                    "from every region; the `classes` table holds only the types present.")
-    return "\n".join(out)
+    if lay.id in ("cbh", "cbd"):
+        out.append("- LANDFIRE's colour for code 0 (non-forested) is black, so the `landfire` "
+                   "style reads dark where there is no forest; the default `bands` style "
+                   "draws it grey.")
+    return out
+
+
+def known_issues(lay: Layer) -> str:
+    return "\n".join(SHARED_ISSUES + layer_issues(lay))
+
+
+def group_sql(lay: Layer) -> str:
+    """Area per group of the default grouping, in CONUS, from the classes table."""
+    g = styles.GROUPINGS[lay.id]
+    conus = lay.url(lay.items[0]["classes_parquet"]["path"])
+    if "ranges" in g:
+        cases = "\n".join(f"            WHEN VALUE BETWEEN {lo} AND {hi} THEN '{label}'"
+                          for lo, hi, label, _ in g["ranges"])
+        expr = f"CASE\n{cases}\n            ELSE 'other' END"
+    else:
+        expr = f'"{g["field"]}"'
+    return f"""```sql
+INSTALL httpfs; LOAD httpfs;
+SELECT {expr} AS "group",
+       round(sum(PIXELS) * 900 / 1e6) AS km2,
+       round(100 * sum(PIXELS) / sum(sum(PIXELS)) OVER (), 1) AS pct
+FROM read_parquet('{conus}')
+GROUP BY ALL ORDER BY km2 DESC;
+```"""
+
+
+def scaled_sql(lay: Layer) -> str:
+    if lay.kind != "scaled":
+        return ""
+    conus = lay.url(lay.items[0]["classes_parquet"]["path"])
+    return f"""
+
+The mean over forested cells in CONUS, in {lay.d['unit']} (code times `raster:scale`
+{lay.d['scale']}):
+
+```sql
+INSTALL httpfs; LOAD httpfs;
+SELECT round(sum(VALUE * PIXELS) / sum(PIXELS) * {lay.d['scale']}, 3) AS mean
+FROM read_parquet('{conus}')
+WHERE VALUE > 0;
+```"""
+
+
+def derived_sql(lay: Layer) -> str:
+    """EVC and EVH codes carry their value: the hundreds digit is the life form and
+    the rest the cover (percent) or height (metres for trees, decimetres for shrubs
+    and herbs), as LANDFIRE's class names state (for example 221 is "Shrub Height =
+    2.1 meters"). The recipe decodes them and averages by life form in CONUS."""
+    if lay.id not in ("evc", "evh"):
+        return ""
+    conus = lay.url(lay.items[0]["classes_parquet"]["path"])
+    if lay.id == "evc":
+        value, unit, note = "VALUE % 100", "pct", ("the cover in percent is the code less "
+                                                  "100, 200 or 300")
+    else:
+        value, unit, note = ("CASE WHEN VALUE < 200 THEN VALUE - 100 ELSE (VALUE % 100) / 10.0 END",
+                             "m", "tree height in metres is the code less 100; shrub and herb "
+                             "height in metres is the code less 200 or 300, divided by 10")
+    return f"""
+
+Codes 101 to 399 carry the value itself ({note}; LANDFIRE's class names, such as
+`{lay.all_classes()[221]['CLASSNAMES']}` for 221, state it). The area-weighted mean by life
+form in CONUS:
+
+```sql
+INSTALL httpfs; LOAD httpfs;
+SELECT CASE VALUE // 100 WHEN 1 THEN 'tree' WHEN 2 THEN 'shrub' ELSE 'herb' END AS lifeform,
+       round(sum(({value}) * PIXELS) / sum(PIXELS), 1) AS mean_{unit},
+       round(sum(PIXELS) * 900 / 1e6) AS km2
+FROM read_parquet('{conus}')
+WHERE VALUE BETWEEN 101 AND 399
+GROUP BY ALL ORDER BY lifeform;
+```"""
+
+
+def decoding(lay: Layer) -> str:
+    lab = lay.d["label_field"]
+    g = styles.GROUPINGS[lay.id]
+    lines = [f"- The class name is the `{lab}` column of the classes Parquet and the CSV, "
+             f"joined on `VALUE`; `classification:classes` on each item's data asset carries "
+             f"it as `title`."]
+    if lay.d.get("fgdc_definitions"):
+        lines.append("- Each class's `description` is LANDFIRE's FGDC definition of the fuel "
+                     f"model; {lay.d['reference']['title']} ({lay.d['reference']['href']}) "
+                     "defines the models.")
+    if lay.kind == "scaled":
+        lines.append(f"- The code is {lay.d['value_meaning']}: `code * {lay.d['scale']}` is "
+                     f"{lay.d['unit']}; 0 is non-forested.")
+    if lay.id == "evt":
+        lines.append("- `EVT_LF` (life form), `EVT_PHYS`, `EVT_GP_N` (group) and `SAF_SRM` "
+                     "classify each type more coarsely; `EVT_FUEL` is LANDFIRE's fuel "
+                     "mapping key.")
+    lines.append(f"- The `{g['name']}` style groups the codes: {g['about']}")
+    lines.append("- Classes present per region: " + ", ".join(
+        f"{rec['region']} {len(rec['classes'])}" for rec in lay.items) + ".")
+    return "\n".join(lines)
+
+
+RELATED = {
+    "fbfm40": ("fbfm13", "the same surface fuels in Anderson's 13 models"),
+    "fbfm13": ("fbfm40", "the same surface fuels in Scott and Burgan's 40 models"),
+    "cbh": ("cbd", "canopy bulk density, the other crown fire input"),
+    "cbd": ("cbh", "canopy base height, the other crown fire input"),
+    "cc": ("evc", "existing vegetation cover, by life form"),
+    "evt": ("fbfm40", "the fuel models LANDFIRE assigns from vegetation"),
+    "evc": ("evh", "the height of the same life forms"),
+    "evh": ("evc", "the cover of the same life forms"),
+}
+
+
+def related(lay: Layer, layers: list[Layer]) -> str:
+    """The closest sibling layer and why; all eight share a grid per region."""
+    other, why = RELATED[lay.id]
+    return (f"[`{other}`](../{other}/collection.json) holds {why}. Every layer in the "
+            f"[catalog](../README.md) shares {lay.code}'s grid in each region, so one cell "
+            "index reads the same place in all eight.")
 
 
 def collection_agents(lay: Layer, layers: list[Layer]) -> str:
-    rec0 = lay.items[0]
-    others = ", ".join(f"[`{o.id}`](../{o.id}/collection.json)" for o in layers if o.id != lay.id)
-    lab = lay.d["label_field"]
-    scaled = (f"- The code is {lay.d['value_meaning']}: `value * {lay.d['scale']}` is "
-              f"{lay.d['unit']}. 0 is non-forested.\n" if lay.kind == "scaled" else "")
+    g = styles.GROUPINGS[lay.id]
     return f"""# Agent guide: {lay.title}
 
 {nav_line(f'{lay.id}/collection.json')}
 
-Read the [README](README.md) for what the data is. This guide is for querying it.
+The files, keys, projections and quirks every layer shares are in the
+[catalog agent guide](../AGENTS.md); the [README](README.md) has the point quickstart.
+This guide covers what is particular to {lay.code}. In LANDFIRE's words (FGDC abstract):
+"{lay.fgdc['abstract'].split('. ')[0].removeprefix(f"LANDFIRE's {lay.version_label.replace('LF ', '')} Update ({lay.version_label}) ").rstrip('.')}."
 
-## Files and keys
+## Decoding {lay.code}
 
-- `items.parquet`: one row per region (`landfire:region` CONUS, AK, HI). `assets.data.href` is
-  the COG, `assets.classes.href` the classes table, `assets.attributes.href` LANDFIRE's CSV.
-- Raster band 1: the {lay.code} code, Int16. Nodata differs by region: read the item's
-  `nodata` ({nodata_list(lay)}).
-- Join key: the raster code equals `VALUE` in the classes Parquet and in the CSV. The class
-  name is `{lab}`.
-{scaled}- `classification:classes` on each item's data asset gives `value`, `title` (LANDFIRE's
-  name) and `color_hint` for every code in that region.
+{decoding(lay)}
 
-## Projection
+## Recipe: area by {g['name']} in CONUS
 
-Each region has its own CRS: an Albers equal-area conic on NAD83, 30 m cells. Transform a
-point into the COG's CRS before you sample, as the recipe does; do not assume EPSG:5070 for
-Alaska or Hawaii. The CONUS grid is {fmt_int(rec0['cog']['header']['shape'][0])} x
-{fmt_int(rec0['cog']['header']['shape'][1])} cells: read windows or overviews, never the
-whole band.
+{group_sql(lay)}{scaled_sql(lay)}{derived_sql(lay)}
 
-## Recipes
+## Quirks of this layer
 
-The code and its attribute row at a point (the region is found from the index):
-
-{point_recipe(lay)}
-
-The classes present in Hawaii, largest first:
-
-```sql
-INSTALL httpfs; LOAD httpfs;
-SELECT VALUE, "{lab}", PIXELS, round(PIXELS * 900 / 1e6, 1) AS km2
-FROM read_parquet('{lay.url(lay.items[2]['classes_parquet']['path'])}')
-ORDER BY PIXELS DESC
-LIMIT 5;
-```
-
-Class area per region, from the three classes tables at once:
-
-```sql
-INSTALL httpfs; LOAD httpfs;
-SELECT regexp_extract(filename, '_([A-Z]+)_classes', 1) AS region,
-       count(*) AS classes, round(sum(PIXELS) * 900 / 1e6) AS mapped_km2
-FROM read_parquet([
-  {(','+chr(10)+'  ').join(repr(lay.url(r['classes_parquet']['path'])) for r in lay.items)}
-], filename = true)
-GROUP BY region ORDER BY region;
-```
-
-## Quirks
-
-{known_issues(lay)}
+{chr(10).join(layer_issues(lay)) or '- None beyond the shared ones.'}
 
 ## Related collections
 
-The other LANDFIRE {lay.version_label} layers in this catalog share the grids, so the same
-cell indexes line up across layers within a region: {others}.
-
-## Provenance
-
-`tools/convert.py` (download, MD5 check, COG, band checksum check), `tools/make_overview.py`
-(overviews and thumbnail), `tools/build_catalog.py` (this file) in [{REPO}]({REPO}).
+{related(lay, layers)}
 """
 
 
@@ -1063,18 +1154,25 @@ def collections_table(layers: list[Layer]) -> str:
     return "\n".join(rows)
 
 
+def fgdc_sentence(lay: Layer, phrase: str) -> str:
+    """The sentence of the FGDC purpose that contains ``phrase``, quoted whole."""
+    for sentence in re.split(r"(?<=\.) (?=[A-Z])", lay.fgdc["purpose"]):
+        if phrase in sentence:
+            return sentence
+    raise SystemExit(f"the FGDC purpose has no sentence with {phrase!r}")
+
+
 def root_readme(layers: list[Layer]) -> str:
     lay = layers[0]
     return f"""# LANDFIRE fuels and vegetation
 
 {nav_line('catalog.json')}
 
-[LANDFIRE]({LANDFIRE}) maps the vegetation and wildland fuels of the United States at 30 m.
-Fire behavior models, fuel treatment plans and wildfire risk maps read its layers: which fuel
-model carries a surface fire at a place, how high the canopy starts and how dense it is,
-and what vegetation grows there. LANDFIRE is a program of the U.S. Department of the Interior
-and the USDA Forest Service, produced at the USGS EROS Center. Its FGDC metadata describes the
-purpose: "{lay.fgdc['purpose'].split('. ')[1].rstrip('.')}."
+[LANDFIRE]({LANDFIRE}) maps the vegetation and wildland fuels of the United States at 30 m:
+which fuel model carries a surface fire at a place, how high the canopy starts and how dense
+it is, and what vegetation grows there. LANDFIRE is a program of the U.S. Department of the
+Interior and the USDA Forest Service, produced at the USGS EROS Center. Its FGDC metadata
+states the purpose: "{fgdc_sentence(lay, 'designed to facilitate')}" and "{fgdc_sentence(lay, 'principal purposes')}"
 
 This catalog mirrors eight {lay.version_label} (version {lay.version_number}) layers for the
 conterminous United States (CONUS), Alaska and Hawaii from LANDFIRE's
@@ -1088,8 +1186,7 @@ beside it. See the [agent guide](AGENTS.md) for recipes.
 
 ## Use and limits
 
-LANDFIRE's metadata: "Products are created at a 30meter raster; however, the applicability of
-products varies by location and specific use." It names national and regional strategic
+LANDFIRE's metadata: "{fgdc_sentence(lay, 'applicability of products varies')}" It names national and regional strategic
 planning and planning for large sub-regional landscapes as the intended uses, and asks managers
 to evaluate the products against the scale of their own needs. The fuel layers reflect
 disturbances to the end of fiscal year {lay.year} (September 30, {lay.year}).
@@ -1100,7 +1197,7 @@ CC0 1.0. The FGDC metadata of every layer states: "{lay.fgdc['useconst']}"
 
 ## How this mirror stays current
 
-LANDFIRE releases a new version once a year. A weekly GitHub Actions job reads the download
+The FGDC metadata gives LANDFIRE's update frequency as "{lay.fgdc['update']}". A weekly GitHub Actions job reads the download
 page and the headers of each mirrored zip, and opens an issue in the
 [source repository]({REPO}) when a newer version or a changed zip appears; a maintainer then
 reruns the conversion. See the repository README.
@@ -1143,13 +1240,30 @@ for layer in {ids!r}:
         print(layer, int(next(ds.sample([(x, y)]))[0]))
 ```
 
-## Keys and quirks
+## Files and keys
 
-- Codes are Int16, and nodata differs by region: read each item's `nodata`. Decode a code with the item's `classification:classes`, the
-  `classes` Parquet or LANDFIRE's CSV (`VALUE` column).
-- CBH and CBD store scaled integers (metres x 10, kg/m^3 x 100); the band's `raster:scale` converts.
-- Each region has its own Albers CRS. Transform coordinates first.
-- All 24 items in one query:
+- `<layer>/items.parquet`: one row per region (`landfire:region` CONUS, AK, HI).
+  `assets.data.href` is the COG, `assets.classes.href` the classes table (one row per code
+  present, with `PIXELS`), `assets.attributes.href` LANDFIRE's CSV, `assets.metadata.href`
+  the FGDC XML.
+- Raster band 1 holds the layer's Int16 code. Join key: the code equals `VALUE` in the
+  classes Parquet and in the CSV. Each item's data asset lists its codes in
+  `classification:classes`.
+- CBH and CBD store scaled integers (metres x 10, kg/m^3 x 100); the band's `raster:scale`
+  converts.
+
+## Projection
+
+Each region has its own CRS, an Albers equal-area conic on NAD83 with 30 m cells, shared by
+all eight layers. Transform a point into the COG's CRS before you sample, as the recipes do;
+do not assume EPSG:5070 for Alaska or Hawaii. The CONUS grid is
+{fmt_int(fb.items[0]['cog']['header']['shape'][0])} x {fmt_int(fb.items[0]['cog']['header']['shape'][1])} cells: read windows or overviews, never the whole band.
+
+## Quirks
+
+{chr(10).join(SHARED_ISSUES)}
+
+## All 24 items in one query
 
 ```sql
 INSTALL httpfs; LOAD httpfs;
@@ -1160,7 +1274,9 @@ ORDER BY collection, id;
 
 ## Provenance
 
-Built by the tools in [{REPO}]({REPO}); see its AGENTS.md. Source: LANDFIRE's
+`tools/convert.py` (download, MD5 check, COG, band checksum check), `tools/make_overview.py`
+(overviews, thumbnails, point samples) and `tools/build_catalog.py` (every document here) in
+[{REPO}]({REPO}); see its AGENTS.md. Source: LANDFIRE's
 [Full Extent Downloads]({DOWNLOADS}).
 """
 

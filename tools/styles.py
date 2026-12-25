@@ -102,6 +102,7 @@ GROUPINGS = {
     },
     "cbh": {
         "name": "bands",
+        "default": True,
         "title": "Canopy base height in four bands",
         "about": ("Canopy base height in four bands, from the stored value (metres x 10): "
                   "0 is non-forested, 1 to 10 is up to 1 m, 11 to 20 up to 2 m, 21 to 40 up "
@@ -117,6 +118,7 @@ GROUPINGS = {
     },
     "cbd": {
         "name": "bands",
+        "default": True,
         "title": "Canopy bulk density in four bands",
         "about": ("Canopy bulk density in four bands, from the stored value (kg/m^3 x 100): "
                   "0 is non-forested, 1 to 5 is up to 0.05 kg/m^3, 6 to 10 up to 0.10, 11 to "
@@ -164,12 +166,22 @@ def hex_colour(r, g, b) -> str:
 
 
 def renderings(layer_id: str) -> list[dict]:
-    """The overviews of one collection, the default first."""
+    """The overviews of one collection, the default first. LANDFIRE's own colours
+    are the default unless the grouping sets ``default`` (CBH and CBD, whose
+    LANDFIRE colour for non-forested is black)."""
     g = GROUPINGS[layer_id]
-    return [
-        {"name": "landfire", "title": "LANDFIRE classes and colours", "default": True},
-        {"name": g["name"], "title": g["title"], "default": False},
+    grouped_default = bool(g.get("default"))
+    out = [
+        {"name": "landfire", "title": "LANDFIRE classes and colours",
+         "default": not grouped_default},
+        {"name": g["name"], "title": g["title"], "default": grouped_default},
     ]
+    return sorted(out, key=lambda r: not r["default"])
+
+
+def default_rendering(layer_id: str) -> str:
+    """The name of the default rendering, which the thumbnail shows."""
+    return renderings(layer_id)[0]["name"]
 
 
 def group_of(layer_id: str, value: int, row: dict) -> tuple[str, str] | None:

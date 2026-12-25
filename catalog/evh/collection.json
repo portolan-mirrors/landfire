@@ -93,7 +93,633 @@
       "roles": [
         "data"
       ],
-      "title": "EVH codes (COG)"
+      "title": "EVH codes (COG)",
+      "classification:classes": [
+        {
+          "value": 11,
+          "name": "Open-Water",
+          "title": "Open Water",
+          "color_hint": "0000FF"
+        },
+        {
+          "value": 12,
+          "name": "Snow-Ice",
+          "title": "Snow/Ice",
+          "color_hint": "9FA1F0"
+        },
+        {
+          "value": 13,
+          "name": "Developed-Upland-Deciduous-Forest",
+          "title": "Developed-Upland Deciduous Forest",
+          "color_hint": "403DA8"
+        },
+        {
+          "value": 14,
+          "name": "Developed-Upland-Evergreen-Forest",
+          "title": "Developed-Upland Evergreen Forest",
+          "color_hint": "444F89"
+        },
+        {
+          "value": 15,
+          "name": "Developed-Upland-Mixed-Forest",
+          "title": "Developed-Upland Mixed Forest",
+          "color_hint": "6677CD"
+        },
+        {
+          "value": 16,
+          "name": "Developed-Upland-Herbaceous",
+          "title": "Developed-Upland Herbaceous",
+          "color_hint": "7A8EF5"
+        },
+        {
+          "value": 17,
+          "name": "Developed-Upland-Shrubland",
+          "title": "Developed-Upland Shrubland",
+          "color_hint": "9EAAD7"
+        },
+        {
+          "value": 21,
+          "name": "Developed-Open-Space",
+          "title": "Developed - Open Space",
+          "color_hint": "FDCCD3"
+        },
+        {
+          "value": 22,
+          "name": "Developed-Low-Intensity",
+          "title": "Developed - Low Intensity",
+          "color_hint": "FF7A8F"
+        },
+        {
+          "value": 23,
+          "name": "Developed-Medium-Intensity",
+          "title": "Developed - Medium Intensity",
+          "color_hint": "FD2C4F"
+        },
+        {
+          "value": 24,
+          "name": "Developed-High-Intensity",
+          "title": "Developed - High Intensity",
+          "color_hint": "AD001C"
+        },
+        {
+          "value": 25,
+          "name": "Developed-Roads",
+          "title": "Developed-Roads",
+          "color_hint": "010101"
+        },
+        {
+          "value": 31,
+          "name": "Barren",
+          "title": "Barren",
+          "color_hint": "BFBFBF"
+        },
+        {
+          "value": 32,
+          "name": "Quarries-Strip-Mines-Gravel-Pits-Well-and-Wind-Pads",
+          "title": "Quarries-Strip Mines-Gravel Pits-Well and Wind Pads",
+          "color_hint": "E6E8FA"
+        },
+        {
+          "value": 61,
+          "name": "NASS-Vineyard",
+          "title": "NASS-Vineyard",
+          "color_hint": "A80084"
+        },
+        {
+          "value": 63,
+          "name": "NASS-Row-Crop-Close-Grown-Crop",
+          "title": "NASS-Row Crop-Close Grown Crop",
+          "color_hint": "FFF58C"
+        },
+        {
+          "value": 64,
+          "name": "NASS-Row-Crop",
+          "title": "NASS-Row Crop",
+          "color_hint": "FAFF77"
+        },
+        {
+          "value": 65,
+          "name": "NASS-Close-Grown-Crop",
+          "title": "NASS-Close Grown Crop",
+          "color_hint": "FFED77"
+        },
+        {
+          "value": 68,
+          "name": "NASS-Wheat",
+          "title": "NASS-Wheat",
+          "color_hint": "FAE3A3"
+        },
+        {
+          "value": 69,
+          "name": "NASS-Aquaculture",
+          "title": "NASS-Aquaculture",
+          "color_hint": "D2FFED"
+        },
+        {
+          "value": 82,
+          "name": "Cultivated-Crops",
+          "title": "Cultivated Crops",
+          "color_hint": "FFFF78"
+        },
+        {
+          "value": 100,
+          "name": "Sparse-Vegetation-Canopy",
+          "title": "Sparse Vegetation Canopy",
+          "color_hint": "7A7F75"
+        },
+        {
+          "value": 101,
+          "name": "Tree-Height-1-meter",
+          "title": "Tree Height = 1 meter",
+          "color_hint": "CCFF99"
+        },
+        {
+          "value": 102,
+          "name": "Tree-Height-2-meters",
+          "title": "Tree Height = 2 meters",
+          "color_hint": "C7FA93"
+        },
+        {
+          "value": 103,
+          "name": "Tree-Height-3-meters",
+          "title": "Tree Height = 3 meters",
+          "color_hint": "C0F58E"
+        },
+        {
+          "value": 104,
+          "name": "Tree-Height-4-meters",
+          "title": "Tree Height = 4 meters",
+          "color_hint": "BCF28A"
+        },
+        {
+          "value": 105,
+          "name": "Tree-Height-5-meters",
+          "title": "Tree Height = 5 meters",
+          "color_hint": "B5ED85"
+        },
+        {
+          "value": 106,
+          "name": "Tree-Height-6-meters",
+          "title": "Tree Height = 6 meters",
+          "color_hint": "B2EB81"
+        },
+        {
+          "value": 107,
+          "name": "Tree-Height-7-meters",
+          "title": "Tree Height = 7 meters",
+          "color_hint": "ABE67C"
+        },
+        {
+          "value": 108,
+          "name": "Tree-Height-8-meters",
+          "title": "Tree Height = 8 meters",
+          "color_hint": "A8E378"
+        },
+        {
+          "value": 109,
+          "name": "Tree-Height-9-meters",
+          "title": "Tree Height = 9 meters",
+          "color_hint": "A0DE71"
+        },
+        {
+          "value": 110,
+          "name": "Tree-Height-10-meters",
+          "title": "Tree Height = 10 meters",
+          "color_hint": "9BDB6E"
+        },
+        {
+          "value": 111,
+          "name": "Tree-Height-11-meters",
+          "title": "Tree Height = 11 meters",
+          "color_hint": "96D669"
+        },
+        {
+          "value": 112,
+          "name": "Tree-Height-12-meters",
+          "title": "Tree Height = 12 meters",
+          "color_hint": "92D466"
+        },
+        {
+          "value": 113,
+          "name": "Tree-Height-13-meters",
+          "title": "Tree Height = 13 meters",
+          "color_hint": "8DCF61"
+        },
+        {
+          "value": 114,
+          "name": "Tree-Height-14-meters",
+          "title": "Tree Height = 14 meters",
+          "color_hint": "88CC5E"
+        },
+        {
+          "value": 115,
+          "name": "Tree-Height-15-meters",
+          "title": "Tree Height = 15 meters",
+          "color_hint": "83C75A"
+        },
+        {
+          "value": 116,
+          "name": "Tree-Height-16-meters",
+          "title": "Tree Height = 16 meters",
+          "color_hint": "7FC456"
+        },
+        {
+          "value": 117,
+          "name": "Tree-Height-17-meters",
+          "title": "Tree Height = 17 meters",
+          "color_hint": "77BF50"
+        },
+        {
+          "value": 118,
+          "name": "Tree-Height-18-meters",
+          "title": "Tree Height = 18 meters",
+          "color_hint": "74BD4D"
+        },
+        {
+          "value": 119,
+          "name": "Tree-Height-19-meters",
+          "title": "Tree Height = 19 meters",
+          "color_hint": "6EB849"
+        },
+        {
+          "value": 120,
+          "name": "Tree-Height-20-meters",
+          "title": "Tree Height = 20 meters",
+          "color_hint": "6BB547"
+        },
+        {
+          "value": 121,
+          "name": "Tree-Height-21-meters",
+          "title": "Tree Height = 21 meters",
+          "color_hint": "65B043"
+        },
+        {
+          "value": 122,
+          "name": "Tree-Height-22-meters",
+          "title": "Tree Height = 22 meters",
+          "color_hint": "63AD40"
+        },
+        {
+          "value": 123,
+          "name": "Tree-Height-23-meters",
+          "title": "Tree Height = 23 meters",
+          "color_hint": "5DA83D"
+        },
+        {
+          "value": 124,
+          "name": "Tree-Height-24-meters",
+          "title": "Tree Height = 24 meters",
+          "color_hint": "57A638"
+        },
+        {
+          "value": 125,
+          "name": "Tree-Height-25-meters",
+          "title": "Tree Height = 25 meters",
+          "color_hint": "54A135"
+        },
+        {
+          "value": 126,
+          "name": "Tree-Height-26-meters",
+          "title": "Tree Height = 26 meters",
+          "color_hint": "4F9E33"
+        },
+        {
+          "value": 127,
+          "name": "Tree-Height-27-meters",
+          "title": "Tree Height = 27 meters",
+          "color_hint": "4C992F"
+        },
+        {
+          "value": 128,
+          "name": "Tree-Height-28-meters",
+          "title": "Tree Height = 28 meters",
+          "color_hint": "47962D"
+        },
+        {
+          "value": 129,
+          "name": "Tree-Height-29-meters",
+          "title": "Tree Height = 29 meters",
+          "color_hint": "44912A"
+        },
+        {
+          "value": 130,
+          "name": "Tree-Height-30-meters",
+          "title": "Tree Height = 30 meters",
+          "color_hint": "408F28"
+        },
+        {
+          "value": 131,
+          "name": "Tree-Height-31-meters",
+          "title": "Tree Height = 31 meters",
+          "color_hint": "3D8A25"
+        },
+        {
+          "value": 132,
+          "name": "Tree-Height-32-meters",
+          "title": "Tree Height = 32 meters",
+          "color_hint": "388722"
+        },
+        {
+          "value": 133,
+          "name": "Tree-Height-33-meters",
+          "title": "Tree Height = 33 meters",
+          "color_hint": "33821F"
+        },
+        {
+          "value": 134,
+          "name": "Tree-Height-34-meters",
+          "title": "Tree Height = 34 meters",
+          "color_hint": "31801D"
+        },
+        {
+          "value": 135,
+          "name": "Tree-Height-35-meters",
+          "title": "Tree Height = 35 meters",
+          "color_hint": "2C7A1B"
+        },
+        {
+          "value": 136,
+          "name": "Tree-Height-36-meters",
+          "title": "Tree Height = 36 meters",
+          "color_hint": "2B7819"
+        },
+        {
+          "value": 137,
+          "name": "Tree-Height-37-meters",
+          "title": "Tree Height = 37 meters",
+          "color_hint": "267317"
+        },
+        {
+          "value": 138,
+          "name": "Tree-Height-38-meters",
+          "title": "Tree Height = 38 meters",
+          "color_hint": "247015"
+        },
+        {
+          "value": 139,
+          "name": "Tree-Height-39-meters",
+          "title": "Tree Height = 39 meters",
+          "color_hint": "206B12"
+        },
+        {
+          "value": 140,
+          "name": "Tree-Height-40-meters",
+          "title": "Tree Height = 40 meters",
+          "color_hint": "1C6911"
+        },
+        {
+          "value": 141,
+          "name": "Tree-Height-41-meters",
+          "title": "Tree Height = 41 meters",
+          "color_hint": "1A630F"
+        },
+        {
+          "value": 142,
+          "name": "Tree-Height-42-meters",
+          "title": "Tree Height = 42 meters",
+          "color_hint": "17610E"
+        },
+        {
+          "value": 201,
+          "name": "Shrub-Height-0-1-meter",
+          "title": "Shrub Height = 0.1 meter",
+          "color_hint": "D4B27D"
+        },
+        {
+          "value": 202,
+          "name": "Shrub-Height-0-2-meter",
+          "title": "Shrub Height = 0.2 meter",
+          "color_hint": "D4AE79"
+        },
+        {
+          "value": 203,
+          "name": "Shrub-Height-0-3-meter",
+          "title": "Shrub Height = 0.3 meter",
+          "color_hint": "D1A675"
+        },
+        {
+          "value": 204,
+          "name": "Shrub-Height-0-4-meter",
+          "title": "Shrub Height = 0.4 meter",
+          "color_hint": "D1A171"
+        },
+        {
+          "value": 205,
+          "name": "Shrub-Height-0-5-meter",
+          "title": "Shrub Height = 0.5 meter",
+          "color_hint": "CF9B6D"
+        },
+        {
+          "value": 206,
+          "name": "Shrub-Height-0-6-meter",
+          "title": "Shrub Height = 0.6 meter",
+          "color_hint": "CF9569"
+        },
+        {
+          "value": 207,
+          "name": "Shrub-Height-0-7-meter",
+          "title": "Shrub Height = 0.7 meter",
+          "color_hint": "CC9166"
+        },
+        {
+          "value": 208,
+          "name": "Shrub-Height-0-8-meter",
+          "title": "Shrub Height = 0.8 meter",
+          "color_hint": "C98961"
+        },
+        {
+          "value": 209,
+          "name": "Shrub-Height-0-9-meter",
+          "title": "Shrub Height = 0.9 meter",
+          "color_hint": "C9865F"
+        },
+        {
+          "value": 210,
+          "name": "Shrub-Height-1-meter",
+          "title": "Shrub Height = 1 meter",
+          "color_hint": "C77E5A"
+        },
+        {
+          "value": 211,
+          "name": "Shrub-Height-1-1-meters",
+          "title": "Shrub Height = 1.1 meters",
+          "color_hint": "C47956"
+        },
+        {
+          "value": 212,
+          "name": "Shrub-Height-1-2-meters",
+          "title": "Shrub Height = 1.2 meters",
+          "color_hint": "C47352"
+        },
+        {
+          "value": 213,
+          "name": "Shrub-Height-1-3-meters",
+          "title": "Shrub Height = 1.3 meters",
+          "color_hint": "C26E4F"
+        },
+        {
+          "value": 214,
+          "name": "Shrub-Height-1-4-meters",
+          "title": "Shrub Height = 1.4 meters",
+          "color_hint": "BF694D"
+        },
+        {
+          "value": 215,
+          "name": "Shrub-Height-1-5-meters",
+          "title": "Shrub Height = 1.5 meters",
+          "color_hint": "BF6449"
+        },
+        {
+          "value": 216,
+          "name": "Shrub-Height-1-6-meters",
+          "title": "Shrub Height = 1.6 meters",
+          "color_hint": "BD5E46"
+        },
+        {
+          "value": 217,
+          "name": "Shrub-Height-1-7-meters",
+          "title": "Shrub Height = 1.7 meters",
+          "color_hint": "BA5943"
+        },
+        {
+          "value": 218,
+          "name": "Shrub-Height-1-8-meters",
+          "title": "Shrub Height = 1.8 meters",
+          "color_hint": "B8533E"
+        },
+        {
+          "value": 219,
+          "name": "Shrub-Height-1-9-meters",
+          "title": "Shrub Height = 1.9 meters",
+          "color_hint": "B84F3D"
+        },
+        {
+          "value": 220,
+          "name": "Shrub-Height-2-0-meters",
+          "title": "Shrub Height = 2.0 meters",
+          "color_hint": "B5483A"
+        },
+        {
+          "value": 221,
+          "name": "Shrub-Height-2-1-meters",
+          "title": "Shrub Height = 2.1 meters",
+          "color_hint": "B34437"
+        },
+        {
+          "value": 222,
+          "name": "Shrub-Height-2-2-meters",
+          "title": "Shrub Height = 2.2 meters",
+          "color_hint": "B03D33"
+        },
+        {
+          "value": 223,
+          "name": "Shrub-Height-2-3-meters",
+          "title": "Shrub Height = 2.3 meters",
+          "color_hint": "AD3931"
+        },
+        {
+          "value": 224,
+          "name": "Shrub-Height-2-4-meters",
+          "title": "Shrub Height = 2.4 meters",
+          "color_hint": "AD332F"
+        },
+        {
+          "value": 225,
+          "name": "Shrub-Height-2-5-meters",
+          "title": "Shrub Height = 2.5 meters",
+          "color_hint": "AB2F2C"
+        },
+        {
+          "value": 226,
+          "name": "Shrub-Height-2-6-meters",
+          "title": "Shrub Height = 2.6 meters",
+          "color_hint": "A82729"
+        },
+        {
+          "value": 227,
+          "name": "Shrub-Height-2-7-meters",
+          "title": "Shrub Height = 2.7 meters",
+          "color_hint": "A62128"
+        },
+        {
+          "value": 228,
+          "name": "Shrub-Height-2-8-meters",
+          "title": "Shrub Height = 2.8 meters",
+          "color_hint": "A31A26"
+        },
+        {
+          "value": 229,
+          "name": "Shrub-Height-2-9-meters",
+          "title": "Shrub Height = 2.9 meters",
+          "color_hint": "A11222"
+        },
+        {
+          "value": 230,
+          "name": "Shrub-Height-3-0-meters",
+          "title": "Shrub Height >= 3.0 meters",
+          "color_hint": "9E0020"
+        },
+        {
+          "value": 301,
+          "name": "Herb-Height-0-1-meter",
+          "title": "Herb Height = 0.1 meter",
+          "color_hint": "FFCC66"
+        },
+        {
+          "value": 302,
+          "name": "Herb-Height-0-2-meter",
+          "title": "Herb Height = 0.2 meter",
+          "color_hint": "FFBA59"
+        },
+        {
+          "value": 303,
+          "name": "Herb-Height-0-3-meter",
+          "title": "Herb Height = 0.3 meter",
+          "color_hint": "FFA94D"
+        },
+        {
+          "value": 304,
+          "name": "Herb-Height-0-4-meter",
+          "title": "Herb Height = 0.4 meter",
+          "color_hint": "FF9640"
+        },
+        {
+          "value": 305,
+          "name": "Herb-Height-0-5-meter",
+          "title": "Herb Height = 0.5 meter",
+          "color_hint": "FF8533"
+        },
+        {
+          "value": 306,
+          "name": "Herb-Height-0-6-meter",
+          "title": "Herb Height = 0.6 meter",
+          "color_hint": "FF7029"
+        },
+        {
+          "value": 307,
+          "name": "Herb-Height-0-7-meter",
+          "title": "Herb Height = 0.7 meter",
+          "color_hint": "FF5C1C"
+        },
+        {
+          "value": 308,
+          "name": "Herb-Height-0-8-meter",
+          "title": "Herb Height = 0.8 meter",
+          "color_hint": "FF4912"
+        },
+        {
+          "value": 309,
+          "name": "Herb-Height-0-9-meter",
+          "title": "Herb Height = 0.9 meter",
+          "color_hint": "FF3300"
+        },
+        {
+          "value": 310,
+          "name": "Herb-Height-1-meter",
+          "title": "Herb Height >= 1 meter",
+          "color_hint": "FF3300"
+        }
+      ]
     },
     "classes": {
       "type": "application/vnd.apache.parquet",
@@ -305,6 +931,8 @@
         -611.49622628141,
         11753184.61533845
       ],
+      "start_datetime": "2025-01-01T00:00:00Z",
+      "end_datetime": "2025-12-31T23:59:59Z",
       "raster:spatial_resolution": 611.496226,
       "bands": [
         {
@@ -361,6 +989,8 @@
         -611.49622628141,
         11753184.61533845
       ],
+      "start_datetime": "2025-01-01T00:00:00Z",
+      "end_datetime": "2025-12-31T23:59:59Z",
       "raster:spatial_resolution": 611.496226,
       "bands": [
         {

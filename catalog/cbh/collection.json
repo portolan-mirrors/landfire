@@ -93,7 +93,609 @@
       "roles": [
         "data"
       ],
-      "title": "CBH codes (COG)"
+      "title": "CBH codes (COG)",
+      "classification:classes": [
+        {
+          "value": 0,
+          "name": "Non-Forested",
+          "title": "Non-Forested",
+          "color_hint": "000000"
+        },
+        {
+          "value": 2,
+          "name": "CBH-00-2-meters",
+          "title": "CBH = 00.2 meters",
+          "color_hint": "FAA905"
+        },
+        {
+          "value": 3,
+          "name": "CBH-00-3-meters",
+          "title": "CBH = 00.3 meters",
+          "color_hint": "F8A807"
+        },
+        {
+          "value": 4,
+          "name": "CBH-00-4-meters",
+          "title": "CBH = 00.4 meters",
+          "color_hint": "F5A70A"
+        },
+        {
+          "value": 5,
+          "name": "CBH-00-5-meters",
+          "title": "CBH = 00.5 meters",
+          "color_hint": "F3A70C"
+        },
+        {
+          "value": 6,
+          "name": "CBH-00-6-meters",
+          "title": "CBH = 00.6 meters",
+          "color_hint": "F0A60E"
+        },
+        {
+          "value": 7,
+          "name": "CBH-00-7-meters",
+          "title": "CBH = 00.7 meters",
+          "color_hint": "EEA511"
+        },
+        {
+          "value": 8,
+          "name": "CBH-00-8-meters",
+          "title": "CBH = 00.8 meters",
+          "color_hint": "EBA413"
+        },
+        {
+          "value": 9,
+          "name": "CBH-00-9-meters",
+          "title": "CBH = 00.9 meters",
+          "color_hint": "E9A315"
+        },
+        {
+          "value": 10,
+          "name": "CBH-01-meters",
+          "title": "CBH = 01 meters",
+          "color_hint": "E6A317"
+        },
+        {
+          "value": 11,
+          "name": "CBH-01-1-meters",
+          "title": "CBH = 01.1 meters",
+          "color_hint": "E3A21A"
+        },
+        {
+          "value": 12,
+          "name": "CBH-01-2-meters",
+          "title": "CBH = 01.2 meters",
+          "color_hint": "E1A11C"
+        },
+        {
+          "value": 13,
+          "name": "CBH-01-3-meters",
+          "title": "CBH = 01.3 meters",
+          "color_hint": "DEA01E"
+        },
+        {
+          "value": 14,
+          "name": "CBH-01-4-meters",
+          "title": "CBH = 01.4 meters",
+          "color_hint": "DCA021"
+        },
+        {
+          "value": 15,
+          "name": "CBH-01-5-meters",
+          "title": "CBH = 01.5 meters",
+          "color_hint": "D99F23"
+        },
+        {
+          "value": 16,
+          "name": "CBH-01-6-meters",
+          "title": "CBH = 01.6 meters",
+          "color_hint": "D79E25"
+        },
+        {
+          "value": 17,
+          "name": "CBH-01-7-meters",
+          "title": "CBH = 01.7 meters",
+          "color_hint": "D49D28"
+        },
+        {
+          "value": 18,
+          "name": "CBH-01-8-meters",
+          "title": "CBH = 01.8 meters",
+          "color_hint": "D29C2A"
+        },
+        {
+          "value": 19,
+          "name": "CBH-01-9-meters",
+          "title": "CBH = 01.9 meters",
+          "color_hint": "CF9C2C"
+        },
+        {
+          "value": 20,
+          "name": "CBH-02-meters",
+          "title": "CBH = 02 meters",
+          "color_hint": "CC9B2E"
+        },
+        {
+          "value": 21,
+          "name": "CBH-02-1-meters",
+          "title": "CBH = 02.1 meters",
+          "color_hint": "CA9A31"
+        },
+        {
+          "value": 22,
+          "name": "CBH-02-2-meters",
+          "title": "CBH = 02.2 meters",
+          "color_hint": "C79933"
+        },
+        {
+          "value": 23,
+          "name": "CBH-02-3-meters",
+          "title": "CBH = 02.3 meters",
+          "color_hint": "C59935"
+        },
+        {
+          "value": 24,
+          "name": "CBH-02-4-meters",
+          "title": "CBH = 02.4 meters",
+          "color_hint": "C29838"
+        },
+        {
+          "value": 25,
+          "name": "CBH-02-5-meters",
+          "title": "CBH = 02.5 meters",
+          "color_hint": "C0973A"
+        },
+        {
+          "value": 26,
+          "name": "CBH-02-6-meters",
+          "title": "CBH = 02.6 meters",
+          "color_hint": "BD963C"
+        },
+        {
+          "value": 27,
+          "name": "CBH-02-7-meters",
+          "title": "CBH = 02.7 meters",
+          "color_hint": "BB953F"
+        },
+        {
+          "value": 28,
+          "name": "CBH-02-8-meters",
+          "title": "CBH = 02.8 meters",
+          "color_hint": "B89541"
+        },
+        {
+          "value": 29,
+          "name": "CBH-02-9-meters",
+          "title": "CBH = 02.9 meters",
+          "color_hint": "B69443"
+        },
+        {
+          "value": 30,
+          "name": "CBH-03-meters",
+          "title": "CBH = 03 meters",
+          "color_hint": "B39345"
+        },
+        {
+          "value": 31,
+          "name": "CBH-03-1-meters",
+          "title": "CBH = 03.1 meters",
+          "color_hint": "B09248"
+        },
+        {
+          "value": 32,
+          "name": "CBH-03-2-meters",
+          "title": "CBH = 03.2 meters",
+          "color_hint": "AE924A"
+        },
+        {
+          "value": 33,
+          "name": "CBH-03-3-meters",
+          "title": "CBH = 03.3 meters",
+          "color_hint": "AB914C"
+        },
+        {
+          "value": 34,
+          "name": "CBH-03-4-meters",
+          "title": "CBH = 03.4 meters",
+          "color_hint": "A9904F"
+        },
+        {
+          "value": 35,
+          "name": "CBH-03-5-meters",
+          "title": "CBH = 03.5 meters",
+          "color_hint": "A68F51"
+        },
+        {
+          "value": 36,
+          "name": "CBH-03-6-meters",
+          "title": "CBH = 03.6 meters",
+          "color_hint": "A48E53"
+        },
+        {
+          "value": 37,
+          "name": "CBH-03-7-meters",
+          "title": "CBH = 03.7 meters",
+          "color_hint": "A18E56"
+        },
+        {
+          "value": 38,
+          "name": "CBH-03-8-meters",
+          "title": "CBH = 03.8 meters",
+          "color_hint": "9F8D58"
+        },
+        {
+          "value": 39,
+          "name": "CBH-03-9-meters",
+          "title": "CBH = 03.9 meters",
+          "color_hint": "9C8C5A"
+        },
+        {
+          "value": 40,
+          "name": "CBH-04-meters",
+          "title": "CBH = 04 meters",
+          "color_hint": "998B5C"
+        },
+        {
+          "value": 41,
+          "name": "CBH-04-1-meters",
+          "title": "CBH = 04.1 meters",
+          "color_hint": "978B5F"
+        },
+        {
+          "value": 42,
+          "name": "CBH-04-2-meters",
+          "title": "CBH = 04.2 meters",
+          "color_hint": "948A61"
+        },
+        {
+          "value": 43,
+          "name": "CBH-04-3-meters",
+          "title": "CBH = 04.3 meters",
+          "color_hint": "928963"
+        },
+        {
+          "value": 44,
+          "name": "CBH-04-4-meters",
+          "title": "CBH = 04.4 meters",
+          "color_hint": "8F8866"
+        },
+        {
+          "value": 45,
+          "name": "CBH-04-5-meters",
+          "title": "CBH = 04.5 meters",
+          "color_hint": "8D8768"
+        },
+        {
+          "value": 46,
+          "name": "CBH-04-6-meters",
+          "title": "CBH = 04.6 meters",
+          "color_hint": "8A876A"
+        },
+        {
+          "value": 47,
+          "name": "CBH-04-7-meters",
+          "title": "CBH = 04.7 meters",
+          "color_hint": "88866D"
+        },
+        {
+          "value": 48,
+          "name": "CBH-04-8-meters",
+          "title": "CBH = 04.8 meters",
+          "color_hint": "85856F"
+        },
+        {
+          "value": 49,
+          "name": "CBH-04-9-meters",
+          "title": "CBH = 04.9 meters",
+          "color_hint": "838471"
+        },
+        {
+          "value": 50,
+          "name": "CBH-05-meters",
+          "title": "CBH = 05 meters",
+          "color_hint": "808373"
+        },
+        {
+          "value": 51,
+          "name": "CBH-05-1-meters",
+          "title": "CBH = 05.1 meters",
+          "color_hint": "7D8376"
+        },
+        {
+          "value": 52,
+          "name": "CBH-05-2-meters",
+          "title": "CBH = 05.2 meters",
+          "color_hint": "7B8278"
+        },
+        {
+          "value": 53,
+          "name": "CBH-05-3-meters",
+          "title": "CBH = 05.3 meters",
+          "color_hint": "78817A"
+        },
+        {
+          "value": 54,
+          "name": "CBH-05-4-meters",
+          "title": "CBH = 05.4 meters",
+          "color_hint": "76807D"
+        },
+        {
+          "value": 55,
+          "name": "CBH-05-5-meters",
+          "title": "CBH = 05.5 meters",
+          "color_hint": "73807F"
+        },
+        {
+          "value": 56,
+          "name": "CBH-05-6-meters",
+          "title": "CBH = 05.6 meters",
+          "color_hint": "717F81"
+        },
+        {
+          "value": 57,
+          "name": "CBH-05-7-meters",
+          "title": "CBH = 05.7 meters",
+          "color_hint": "6E7E84"
+        },
+        {
+          "value": 58,
+          "name": "CBH-05-8-meters",
+          "title": "CBH = 05.8 meters",
+          "color_hint": "6C7D86"
+        },
+        {
+          "value": 59,
+          "name": "CBH-05-9-meters",
+          "title": "CBH = 05.9 meters",
+          "color_hint": "697C88"
+        },
+        {
+          "value": 60,
+          "name": "CBH-06-meters",
+          "title": "CBH = 06 meters",
+          "color_hint": "667C8A"
+        },
+        {
+          "value": 61,
+          "name": "CBH-06-1-meters",
+          "title": "CBH = 06.1 meters",
+          "color_hint": "647B8D"
+        },
+        {
+          "value": 62,
+          "name": "CBH-06-2-meters",
+          "title": "CBH = 06.2 meters",
+          "color_hint": "617A8F"
+        },
+        {
+          "value": 63,
+          "name": "CBH-06-3-meters",
+          "title": "CBH = 06.3 meters",
+          "color_hint": "5F7991"
+        },
+        {
+          "value": 64,
+          "name": "CBH-06-4-meters",
+          "title": "CBH = 06.4 meters",
+          "color_hint": "5C7994"
+        },
+        {
+          "value": 65,
+          "name": "CBH-06-5-meters",
+          "title": "CBH = 06.5 meters",
+          "color_hint": "5A7896"
+        },
+        {
+          "value": 66,
+          "name": "CBH-06-6-meters",
+          "title": "CBH = 06.6 meters",
+          "color_hint": "577798"
+        },
+        {
+          "value": 67,
+          "name": "CBH-06-7-meters",
+          "title": "CBH = 06.7 meters",
+          "color_hint": "55769B"
+        },
+        {
+          "value": 68,
+          "name": "CBH-06-8-meters",
+          "title": "CBH = 06.8 meters",
+          "color_hint": "52759D"
+        },
+        {
+          "value": 69,
+          "name": "CBH-06-9-meters",
+          "title": "CBH = 06.9 meters",
+          "color_hint": "50759F"
+        },
+        {
+          "value": 70,
+          "name": "CBH-07-meters",
+          "title": "CBH = 07 meters",
+          "color_hint": "4D74A1"
+        },
+        {
+          "value": 71,
+          "name": "CBH-07-1-meters",
+          "title": "CBH = 07.1 meters",
+          "color_hint": "4A73A4"
+        },
+        {
+          "value": 72,
+          "name": "CBH-07-2-meters",
+          "title": "CBH = 07.2 meters",
+          "color_hint": "4872A6"
+        },
+        {
+          "value": 73,
+          "name": "CBH-07-3-meters",
+          "title": "CBH = 07.3 meters",
+          "color_hint": "4572A8"
+        },
+        {
+          "value": 74,
+          "name": "CBH-07-4-meters",
+          "title": "CBH = 07.4 meters",
+          "color_hint": "4371AB"
+        },
+        {
+          "value": 75,
+          "name": "CBH-07-5-meters",
+          "title": "CBH = 07.5 meters",
+          "color_hint": "4070AD"
+        },
+        {
+          "value": 76,
+          "name": "CBH-07-6-meters",
+          "title": "CBH = 07.6 meters",
+          "color_hint": "3E6FAF"
+        },
+        {
+          "value": 77,
+          "name": "CBH-07-7-meters",
+          "title": "CBH = 07.7 meters",
+          "color_hint": "3B6EB2"
+        },
+        {
+          "value": 78,
+          "name": "CBH-07-8-meters",
+          "title": "CBH = 07.8 meters",
+          "color_hint": "396EB4"
+        },
+        {
+          "value": 79,
+          "name": "CBH-07-9-meters",
+          "title": "CBH = 07.9 meters",
+          "color_hint": "366DB6"
+        },
+        {
+          "value": 80,
+          "name": "CBH-08-meters",
+          "title": "CBH = 08 meters",
+          "color_hint": "336CB8"
+        },
+        {
+          "value": 81,
+          "name": "CBH-08-1-meters",
+          "title": "CBH = 08.1 meters",
+          "color_hint": "316BBB"
+        },
+        {
+          "value": 82,
+          "name": "CBH-08-2-meters",
+          "title": "CBH = 08.2 meters",
+          "color_hint": "2E6BBD"
+        },
+        {
+          "value": 83,
+          "name": "CBH-08-3-meters",
+          "title": "CBH = 08.3 meters",
+          "color_hint": "2C6ABF"
+        },
+        {
+          "value": 84,
+          "name": "CBH-08-4-meters",
+          "title": "CBH = 08.4 meters",
+          "color_hint": "2969C2"
+        },
+        {
+          "value": 85,
+          "name": "CBH-08-5-meters",
+          "title": "CBH = 08.5 meters",
+          "color_hint": "2768C4"
+        },
+        {
+          "value": 86,
+          "name": "CBH-08-6-meters",
+          "title": "CBH = 08.6 meters",
+          "color_hint": "2467C6"
+        },
+        {
+          "value": 87,
+          "name": "CBH-08-7-meters",
+          "title": "CBH = 08.7 meters",
+          "color_hint": "2267C9"
+        },
+        {
+          "value": 88,
+          "name": "CBH-08-8-meters",
+          "title": "CBH = 08.8 meters",
+          "color_hint": "1F66CB"
+        },
+        {
+          "value": 89,
+          "name": "CBH-08-9-meters",
+          "title": "CBH = 08.9 meters",
+          "color_hint": "1D65CD"
+        },
+        {
+          "value": 90,
+          "name": "CBH-09-meters",
+          "title": "CBH = 09 meters",
+          "color_hint": "1A64CF"
+        },
+        {
+          "value": 91,
+          "name": "CBH-09-1-meters",
+          "title": "CBH = 09.1 meters",
+          "color_hint": "1764D2"
+        },
+        {
+          "value": 92,
+          "name": "CBH-09-2-meters",
+          "title": "CBH = 09.2 meters",
+          "color_hint": "1563D4"
+        },
+        {
+          "value": 93,
+          "name": "CBH-09-3-meters",
+          "title": "CBH = 09.3 meters",
+          "color_hint": "1262D6"
+        },
+        {
+          "value": 94,
+          "name": "CBH-09-4-meters",
+          "title": "CBH = 09.4 meters",
+          "color_hint": "1061D9"
+        },
+        {
+          "value": 95,
+          "name": "CBH-09-5-meters",
+          "title": "CBH = 09.5 meters",
+          "color_hint": "0D60DB"
+        },
+        {
+          "value": 96,
+          "name": "CBH-09-6-meters",
+          "title": "CBH = 09.6 meters",
+          "color_hint": "0B60DD"
+        },
+        {
+          "value": 97,
+          "name": "CBH-09-7-meters",
+          "title": "CBH = 09.7 meters",
+          "color_hint": "085FE0"
+        },
+        {
+          "value": 98,
+          "name": "CBH-09-8-meters",
+          "title": "CBH = 09.8 meters",
+          "color_hint": "065EE2"
+        },
+        {
+          "value": 99,
+          "name": "CBH-09-9-meters",
+          "title": "CBH = 09.9 meters",
+          "color_hint": "035DE4"
+        },
+        {
+          "value": 100,
+          "name": "CBH-10-meters",
+          "title": "CBH >= 10 meters",
+          "color_hint": "005CE6"
+        }
+      ]
     },
     "classes": {
       "type": "application/vnd.apache.parquet",
@@ -278,64 +880,8 @@
       ],
       "title": "Thumbnail: the Northern Rockies, Idaho and Montana",
       "description": "The default overview over the Esri World Light Gray canvas, framed on the Northern Rockies, Idaho and Montana.",
-      "file:size": 657234,
-      "file:checksum": "d5011085a560d4ba2c9db42d6cd4e92a1b7cfa"
-    },
-    "overview-landfire": {
-      "href": "https://data.source.coop/portolan-mirrors/landfire/cbh/overview-landfire.tif",
-      "type": "image/tiff; application=geotiff; profile=cloud-optimized",
-      "roles": [
-        "overview",
-        "visual"
-      ],
-      "title": "Overview: LANDFIRE classes and colours",
-      "description": "Every class in LANDFIRE's own colour, from the R, G, B columns of the attribute CSV. CONUS, Alaska and Hawaii on one Web Mercator grid at about 611 m (zoom 8), nearest-neighbour from the 30 m COGs, as an 8-bit RGBA COG (transparent where there is no data). It is a picture of the data: read codes from the items. The westernmost Aleutians, west of the 180th meridian (about 172 E to 180), are not on it. Built by `tools/make_overview.py`.",
-      "file:size": 30209241,
-      "file:checksum": "d50110e76c0bfb0b0995b731aa13bf000e6b54",
-      "proj:code": "EPSG:3857",
-      "proj:shape": [
-        15889,
-        21118
-      ],
-      "proj:transform": [
-        611.49622628141,
-        0.0,
-        -20037508.342789244,
-        0.0,
-        -611.49622628141,
-        11753184.61533845
-      ],
-      "raster:spatial_resolution": 611.496226,
-      "bands": [
-        {
-          "name": "red",
-          "data_type": "uint8"
-        },
-        {
-          "name": "green",
-          "data_type": "uint8"
-        },
-        {
-          "name": "blue",
-          "data_type": "uint8"
-        },
-        {
-          "name": "alpha",
-          "data_type": "uint8"
-        }
-      ]
-    },
-    "style-landfire": {
-      "href": "./styles/landfire.json",
-      "type": "application/vnd.mapbox.style+json",
-      "roles": [
-        "style",
-        "default"
-      ],
-      "title": "LANDFIRE classes and colours",
-      "description": "MapLibre style over overview-landfire.tif.",
-      "file:size": 1325,
-      "file:checksum": "d501105364b08731c1ccfe66c951dabf667c7c"
+      "file:size": 240900,
+      "file:checksum": "d501106c7f1ef7f71c8870f2292b657abf7815"
     },
     "overview-bands": {
       "href": "https://data.source.coop/portolan-mirrors/landfire/cbh/overview-bands.tif",
@@ -361,6 +907,8 @@
         -611.49622628141,
         11753184.61533845
       ],
+      "start_datetime": "2025-01-01T00:00:00Z",
+      "end_datetime": "2025-12-31T23:59:59Z",
       "raster:spatial_resolution": 611.496226,
       "bands": [
         {
@@ -407,12 +955,70 @@
       "href": "./styles/bands.json",
       "type": "application/vnd.mapbox.style+json",
       "roles": [
-        "style"
+        "style",
+        "default"
       ],
       "title": "Canopy base height in four bands",
       "description": "MapLibre style over overview-bands.tif.",
       "file:size": 1632,
       "file:checksum": "d501104b5d36de22c4bbf966cf26661d4f8276"
+    },
+    "overview-landfire": {
+      "href": "https://data.source.coop/portolan-mirrors/landfire/cbh/overview-landfire.tif",
+      "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+      "roles": [
+        "overview",
+        "visual"
+      ],
+      "title": "Overview: LANDFIRE classes and colours",
+      "description": "Every class in LANDFIRE's own colour, from the R, G, B columns of the attribute CSV. CONUS, Alaska and Hawaii on one Web Mercator grid at about 611 m (zoom 8), nearest-neighbour from the 30 m COGs, as an 8-bit RGBA COG (transparent where there is no data). It is a picture of the data: read codes from the items. The westernmost Aleutians, west of the 180th meridian (about 172 E to 180), are not on it. Built by `tools/make_overview.py`.",
+      "file:size": 30209241,
+      "file:checksum": "d50110e76c0bfb0b0995b731aa13bf000e6b54",
+      "proj:code": "EPSG:3857",
+      "proj:shape": [
+        15889,
+        21118
+      ],
+      "proj:transform": [
+        611.49622628141,
+        0.0,
+        -20037508.342789244,
+        0.0,
+        -611.49622628141,
+        11753184.61533845
+      ],
+      "start_datetime": "2025-01-01T00:00:00Z",
+      "end_datetime": "2025-12-31T23:59:59Z",
+      "raster:spatial_resolution": 611.496226,
+      "bands": [
+        {
+          "name": "red",
+          "data_type": "uint8"
+        },
+        {
+          "name": "green",
+          "data_type": "uint8"
+        },
+        {
+          "name": "blue",
+          "data_type": "uint8"
+        },
+        {
+          "name": "alpha",
+          "data_type": "uint8"
+        }
+      ]
+    },
+    "style-landfire": {
+      "href": "./styles/landfire.json",
+      "type": "application/vnd.mapbox.style+json",
+      "roles": [
+        "style"
+      ],
+      "title": "LANDFIRE classes and colours",
+      "description": "MapLibre style over overview-landfire.tif.",
+      "file:size": 1325,
+      "file:checksum": "d501105364b08731c1ccfe66c951dabf667c7c"
     }
   }
 }

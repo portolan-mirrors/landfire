@@ -93,7 +93,69 @@
       "roles": [
         "data"
       ],
-      "title": "CC codes (COG)"
+      "title": "CC codes (COG)",
+      "classification:classes": [
+        {
+          "value": 0,
+          "name": "Non-Forested",
+          "title": "Non-Forested",
+          "color_hint": "B0B0B0"
+        },
+        {
+          "value": 15,
+          "name": "Tree-Cover-10-and-20",
+          "title": "Tree Cover >= 10 and < 20%",
+          "color_hint": "EAFFBF"
+        },
+        {
+          "value": 25,
+          "name": "Tree-Cover-20-and-30",
+          "title": "Tree Cover >= 20 and < 30%",
+          "color_hint": "BBE695"
+        },
+        {
+          "value": 35,
+          "name": "Tree-Cover-30-and-40",
+          "title": "Tree Cover >= 30 and < 40%",
+          "color_hint": "8CC96D"
+        },
+        {
+          "value": 45,
+          "name": "Tree-Cover-40-and-50",
+          "title": "Tree Cover >= 40 and < 50%",
+          "color_hint": "62B04A"
+        },
+        {
+          "value": 55,
+          "name": "Tree-Cover-50-and-60",
+          "title": "Tree Cover >= 50 and < 60%",
+          "color_hint": "3B992B"
+        },
+        {
+          "value": 65,
+          "name": "Tree-Cover-60-and-70",
+          "title": "Tree Cover >= 60 and < 70%",
+          "color_hint": "008000"
+        },
+        {
+          "value": 75,
+          "name": "Tree-Cover-70-and-80",
+          "title": "Tree Cover >= 70 and < 80%",
+          "color_hint": "0F5C0B"
+        },
+        {
+          "value": 85,
+          "name": "Tree-Cover-80-and-90",
+          "title": "Tree Cover >= 80 and < 90%",
+          "color_hint": "113D0C"
+        },
+        {
+          "value": 95,
+          "name": "Tree-Cover-90-and-100",
+          "title": "Tree Cover >= 90 and <= 100%",
+          "color_hint": "10240C"
+        }
+      ]
     },
     "classes": {
       "type": "application/vnd.apache.parquet",
@@ -305,6 +367,8 @@
         -611.49622628141,
         11753184.61533845
       ],
+      "start_datetime": "2025-01-01T00:00:00Z",
+      "end_datetime": "2025-12-31T23:59:59Z",
       "raster:spatial_resolution": 611.496226,
       "bands": [
         {
@@ -413,6 +477,8 @@
         -611.49622628141,
         11753184.61533845
       ],
+      "start_datetime": "2025-01-01T00:00:00Z",
+      "end_datetime": "2025-12-31T23:59:59Z",
       "raster:spatial_resolution": 611.496226,
       "bands": [
         {

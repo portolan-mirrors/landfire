@@ -93,7 +93,201 @@
       "roles": [
         "data"
       ],
-      "title": "CBD codes (COG)"
+      "title": "CBD codes (COG)",
+      "classification:classes": [
+        {
+          "value": 0,
+          "name": "Non-Forested",
+          "title": "Non-Forested",
+          "color_hint": "000000"
+        },
+        {
+          "value": 1,
+          "name": "CBD-0-01-kg-m-3",
+          "title": "CBD = 0.01 kg/m^3",
+          "color_hint": "BEFFE8"
+        },
+        {
+          "value": 2,
+          "name": "CBD-0-02-kg-m-3",
+          "title": "CBD = 0.02 kg/m^3",
+          "color_hint": "B6F8E6"
+        },
+        {
+          "value": 3,
+          "name": "CBD-0-03-kg-m-3",
+          "title": "CBD = 0.03 kg/m^3",
+          "color_hint": "B2F4E4"
+        },
+        {
+          "value": 4,
+          "name": "CBD-0-04-kg-m-3",
+          "title": "CBD = 0.04 kg/m^3",
+          "color_hint": "AEF0E3"
+        },
+        {
+          "value": 5,
+          "name": "CBD-0-05-kg-m-3",
+          "title": "CBD = 0.05 kg/m^3",
+          "color_hint": "A9ECE1"
+        },
+        {
+          "value": 6,
+          "name": "CBD-0-06-kg-m-3",
+          "title": "CBD = 0.06 kg/m^3",
+          "color_hint": "A5E8E0"
+        },
+        {
+          "value": 7,
+          "name": "CBD-0-07-kg-m-3",
+          "title": "CBD = 0.07 kg/m^3",
+          "color_hint": "A1E4DF"
+        },
+        {
+          "value": 8,
+          "name": "CBD-0-08-kg-m-3",
+          "title": "CBD = 0.08 kg/m^3",
+          "color_hint": "9DE0DD"
+        },
+        {
+          "value": 9,
+          "name": "CBD-0-09-kg-m-3",
+          "title": "CBD = 0.09 kg/m^3",
+          "color_hint": "98DCDC"
+        },
+        {
+          "value": 10,
+          "name": "CBD-0-1-kg-m-3",
+          "title": "CBD = 0.1 kg/m^3",
+          "color_hint": "94D8DA"
+        },
+        {
+          "value": 11,
+          "name": "CBD-0-11-kg-m-3",
+          "title": "CBD = 0.11 kg/m^3",
+          "color_hint": "90D4D9"
+        },
+        {
+          "value": 12,
+          "name": "CBD-0-12-kg-m-3",
+          "title": "CBD = 0.12 kg/m^3",
+          "color_hint": "8CD0D7"
+        },
+        {
+          "value": 13,
+          "name": "CBD-0-13-kg-m-3",
+          "title": "CBD = 0.13 kg/m^3",
+          "color_hint": "88CCD6"
+        },
+        {
+          "value": 14,
+          "name": "CBD-0-14-kg-m-3",
+          "title": "CBD = 0.14 kg/m^3",
+          "color_hint": "83C8D5"
+        },
+        {
+          "value": 16,
+          "name": "CBD-0-16-kg-m-3",
+          "title": "CBD = 0.16 kg/m^3",
+          "color_hint": "7BC0D2"
+        },
+        {
+          "value": 17,
+          "name": "CBD-0-17-kg-m-3",
+          "title": "CBD = 0.17 kg/m^3",
+          "color_hint": "77BCD0"
+        },
+        {
+          "value": 18,
+          "name": "CBD-0-18-kg-m-3",
+          "title": "CBD = 0.18 kg/m^3",
+          "color_hint": "72B8CF"
+        },
+        {
+          "value": 19,
+          "name": "CBD-0-19-kg-m-3",
+          "title": "CBD = 0.19 kg/m^3",
+          "color_hint": "6EB4CD"
+        },
+        {
+          "value": 22,
+          "name": "CBD-0-22-kg-m-3",
+          "title": "CBD = 0.22 kg/m^3",
+          "color_hint": "62A8C9"
+        },
+        {
+          "value": 24,
+          "name": "CBD-0-24-kg-m-3",
+          "title": "CBD = 0.24 kg/m^3",
+          "color_hint": "59A1C6"
+        },
+        {
+          "value": 25,
+          "name": "CBD-0-25-kg-m-3",
+          "title": "CBD = 0.25 kg/m^3",
+          "color_hint": "559DC5"
+        },
+        {
+          "value": 26,
+          "name": "CBD-0-26-kg-m-3",
+          "title": "CBD = 0.26 kg/m^3",
+          "color_hint": "5199C4"
+        },
+        {
+          "value": 27,
+          "name": "CBD-0-27-kg-m-3",
+          "title": "CBD = 0.27 kg/m^3",
+          "color_hint": "4C95C2"
+        },
+        {
+          "value": 30,
+          "name": "CBD-0-3-kg-m-3",
+          "title": "CBD = 0.3 kg/m^3",
+          "color_hint": "4089BE"
+        },
+        {
+          "value": 31,
+          "name": "CBD-0-31-kg-m-3",
+          "title": "CBD = 0.31 kg/m^3",
+          "color_hint": "3C85BC"
+        },
+        {
+          "value": 34,
+          "name": "CBD-0-34-kg-m-3",
+          "title": "CBD = 0.34 kg/m^3",
+          "color_hint": "2F79B8"
+        },
+        {
+          "value": 35,
+          "name": "CBD-0-35-kg-m-3",
+          "title": "CBD = 0.35 kg/m^3",
+          "color_hint": "2B75B7"
+        },
+        {
+          "value": 36,
+          "name": "CBD-0-36-kg-m-3",
+          "title": "CBD = 0.36 kg/m^3",
+          "color_hint": "2671B5"
+        },
+        {
+          "value": 38,
+          "name": "CBD-0-38-kg-m-3",
+          "title": "CBD = 0.38 kg/m^3",
+          "color_hint": "1E69B2"
+        },
+        {
+          "value": 42,
+          "name": "CBD-0-42-kg-m-3",
+          "title": "CBD = 0.42 kg/m^3",
+          "color_hint": "0D59AD"
+        },
+        {
+          "value": 45,
+          "name": "CBD-0-45-kg-m-3",
+          "title": "CBD >= 0.45 kg/m^3",
+          "color_hint": "004DA8"
+        }
+      ]
     },
     "classes": {
       "type": "application/vnd.apache.parquet",
@@ -278,8 +472,88 @@
       ],
       "title": "Thumbnail: the Cascades, Oregon and Washington",
       "description": "The default overview over the Esri World Light Gray canvas, framed on the Cascades, Oregon and Washington.",
-      "file:size": 395708,
-      "file:checksum": "d501109138d815f1f341c9b0624b89a078367b"
+      "file:size": 218466,
+      "file:checksum": "d501105861849ad73020343c64c50eaf17e4f9"
+    },
+    "overview-bands": {
+      "href": "https://data.source.coop/portolan-mirrors/landfire/cbd/overview-bands.tif",
+      "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+      "roles": [
+        "overview",
+        "visual"
+      ],
+      "title": "Overview: Canopy bulk density in four bands",
+      "description": "Canopy bulk density in four bands, from the stored value (kg/m^3 x 100): 0 is non-forested, 1 to 5 is up to 0.05 kg/m^3, 6 to 10 up to 0.10, 11 to 20 up to 0.20, 21 to 45 above 0.20 (45 is LANDFIRE's \"CBD >= 0.45 kg/m^3\"). The bands are this mirror's, chosen to split the value range; LANDFIRE publishes no bands. CONUS, Alaska and Hawaii on one Web Mercator grid at about 611 m (zoom 8), nearest-neighbour from the 30 m COGs, as an 8-bit RGBA COG (transparent where there is no data). It is a picture of the data: read codes from the items. The westernmost Aleutians, west of the 180th meridian (about 172 E to 180), are not on it. Built by `tools/make_overview.py`.",
+      "file:size": 20144712,
+      "file:checksum": "d501107fa98dd3619bfe080004839579bb05e6",
+      "proj:code": "EPSG:3857",
+      "proj:shape": [
+        15889,
+        21118
+      ],
+      "proj:transform": [
+        611.49622628141,
+        0.0,
+        -20037508.342789244,
+        0.0,
+        -611.49622628141,
+        11753184.61533845
+      ],
+      "start_datetime": "2025-01-01T00:00:00Z",
+      "end_datetime": "2025-12-31T23:59:59Z",
+      "raster:spatial_resolution": 611.496226,
+      "bands": [
+        {
+          "name": "red",
+          "data_type": "uint8"
+        },
+        {
+          "name": "green",
+          "data_type": "uint8"
+        },
+        {
+          "name": "blue",
+          "data_type": "uint8"
+        },
+        {
+          "name": "alpha",
+          "data_type": "uint8"
+        }
+      ],
+      "landfire:legend": [
+        {
+          "label": "Non-forested",
+          "color": "#BDBDBD"
+        },
+        {
+          "label": "0.01 to 0.05 kg/m^3",
+          "color": "#FFF3B0"
+        },
+        {
+          "label": "0.06 to 0.10 kg/m^3",
+          "color": "#FEB24C"
+        },
+        {
+          "label": "0.11 to 0.20 kg/m^3",
+          "color": "#FC4E2A"
+        },
+        {
+          "label": "0.21 kg/m^3 and above",
+          "color": "#800026"
+        }
+      ]
+    },
+    "style-bands": {
+      "href": "./styles/bands.json",
+      "type": "application/vnd.mapbox.style+json",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "title": "Canopy bulk density in four bands",
+      "description": "MapLibre style over overview-bands.tif.",
+      "file:size": 1701,
+      "file:checksum": "d501101389c26bc3e5e2e3b20c449d619d1382"
     },
     "overview-landfire": {
       "href": "https://data.source.coop/portolan-mirrors/landfire/cbd/overview-landfire.tif",
@@ -305,6 +579,8 @@
         -611.49622628141,
         11753184.61533845
       ],
+      "start_datetime": "2025-01-01T00:00:00Z",
+      "end_datetime": "2025-12-31T23:59:59Z",
       "raster:spatial_resolution": 611.496226,
       "bands": [
         {
@@ -471,90 +747,12 @@
       "href": "./styles/landfire.json",
       "type": "application/vnd.mapbox.style+json",
       "roles": [
-        "style",
-        "default"
+        "style"
       ],
       "title": "LANDFIRE classes and colours",
       "description": "MapLibre style over overview-landfire.tif.",
       "file:size": 4200,
       "file:checksum": "d50110c5c4fe463faeb7a4d28948b0ee422f08"
-    },
-    "overview-bands": {
-      "href": "https://data.source.coop/portolan-mirrors/landfire/cbd/overview-bands.tif",
-      "type": "image/tiff; application=geotiff; profile=cloud-optimized",
-      "roles": [
-        "overview",
-        "visual"
-      ],
-      "title": "Overview: Canopy bulk density in four bands",
-      "description": "Canopy bulk density in four bands, from the stored value (kg/m^3 x 100): 0 is non-forested, 1 to 5 is up to 0.05 kg/m^3, 6 to 10 up to 0.10, 11 to 20 up to 0.20, 21 to 45 above 0.20 (45 is LANDFIRE's \"CBD >= 0.45 kg/m^3\"). The bands are this mirror's, chosen to split the value range; LANDFIRE publishes no bands. CONUS, Alaska and Hawaii on one Web Mercator grid at about 611 m (zoom 8), nearest-neighbour from the 30 m COGs, as an 8-bit RGBA COG (transparent where there is no data). It is a picture of the data: read codes from the items. The westernmost Aleutians, west of the 180th meridian (about 172 E to 180), are not on it. Built by `tools/make_overview.py`.",
-      "file:size": 20144712,
-      "file:checksum": "d501107fa98dd3619bfe080004839579bb05e6",
-      "proj:code": "EPSG:3857",
-      "proj:shape": [
-        15889,
-        21118
-      ],
-      "proj:transform": [
-        611.49622628141,
-        0.0,
-        -20037508.342789244,
-        0.0,
-        -611.49622628141,
-        11753184.61533845
-      ],
-      "raster:spatial_resolution": 611.496226,
-      "bands": [
-        {
-          "name": "red",
-          "data_type": "uint8"
-        },
-        {
-          "name": "green",
-          "data_type": "uint8"
-        },
-        {
-          "name": "blue",
-          "data_type": "uint8"
-        },
-        {
-          "name": "alpha",
-          "data_type": "uint8"
-        }
-      ],
-      "landfire:legend": [
-        {
-          "label": "Non-forested",
-          "color": "#BDBDBD"
-        },
-        {
-          "label": "0.01 to 0.05 kg/m^3",
-          "color": "#FFF3B0"
-        },
-        {
-          "label": "0.06 to 0.10 kg/m^3",
-          "color": "#FEB24C"
-        },
-        {
-          "label": "0.11 to 0.20 kg/m^3",
-          "color": "#FC4E2A"
-        },
-        {
-          "label": "0.21 kg/m^3 and above",
-          "color": "#800026"
-        }
-      ]
-    },
-    "style-bands": {
-      "href": "./styles/bands.json",
-      "type": "application/vnd.mapbox.style+json",
-      "roles": [
-        "style"
-      ],
-      "title": "Canopy bulk density in four bands",
-      "description": "MapLibre style over overview-bands.tif.",
-      "file:size": 1701,
-      "file:checksum": "d501101389c26bc3e5e2e3b20c449d619d1382"
     }
   }
 }

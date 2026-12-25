@@ -88,19 +88,20 @@ It prints the attribute row of the code at that cell:
 
 ## Maps
 
-- `styles/landfire.json` (default): LANDFIRE classes and colours.
-- `styles/bands.json`: Canopy base height in four bands.
+- `styles/bands.json` (default): Canopy base height in four bands.
+- `styles/landfire.json`: LANDFIRE classes and colours.
 
 The styles draw the RGBA overview COGs (about 611 m) over a light basemap. The overviews are
 pictures; read codes from the 30 m items.
 
 ## Known limitations
 
-- LANDFIRE's CONUS and Hawaii GeoTIFFs declare nodata 32767, but the cells outside the mapped area hold -9999 ("Fill-NoData" in the attribute table). Their COGs declare -9999. No cell value changed. The Alaska GeoTIFFs declare -32768, which their outside cells hold, and their COGs keep it. So nodata differs by region: read it from the item.
+- LANDFIRE's CONUS and Hawaii GeoTIFFs declare nodata 32767, but the cells outside the mapped area hold -9999 ("Fill-NoData" in the attribute table); their COGs declare -9999. The Alaska GeoTIFFs declare -32768, which their outside cells hold, and their COGs keep it. So nodata differs by region: read it from the item.
 - The rasters are Int16, which a GeoTIFF colour table cannot cover, so the COGs carry no palette. The colours are in `classification:classes` (`color_hint`), the CSV and the styles.
 - Each region has its own Albers equal-area projection (NAD83); Hawaii's has no EPSG code, so its items give `proj:projjson`.
 - The overviews leave out the westernmost Aleutians, west of the 180th meridian (about 172 E to 180). The items keep them.
 - LANDFIRE: "Disturbances that occurred after the end of the 2025 fiscal year are not accounted for within LF 2025 fuel products." (FGDC abstract.)
+- LANDFIRE's colour for code 0 (non-forested) is black, so the `landfire` style reads dark where there is no forest; the default `bands` style draws it grey.
 
 ## License
 
