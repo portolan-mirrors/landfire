@@ -211,9 +211,32 @@ def band_checksum(path: Path) -> int:
     return int(sums[0])
 
 
+def footprint_bbox(geom: dict) -> list[float]:
+    """The STAC bbox of a footprint. A footprint cut at the antimeridian (a
+    MultiPolygon with parts on both sides of 180 degrees) gets a bbox whose
+    west edge is east of its east edge, as the STAC spec asks."""
+    polys = geom["coordinates"] if geom["type"] == "MultiPolygon" else [geom["coordinates"]]
+    parts = [[pt for ring in poly for pt in ring] for poly in polys]
+    lats = [y for pts in parts for _, y in pts]
+    east_side = [pts for pts in parts if min(x for x, _ in pts) >= 0]
+    west_side = [pts for pts in parts if max(x for x, _ in pts) <= 0]
+    if geom["type"] == "MultiPolygon" and east_side and west_side:
+        west = min(x for pts in east_side for x, _ in pts)
+        east = max(x for pts in west_side for x, _ in pts)
+    else:
+        lons = [x for pts in parts for x, _ in pts]
+        west, east = min(lons), max(lons)
+    return [round(west, 6), round(min(lats), 6), round(east, 6), round(max(lats), 6)]
+
+
 def header(path: Path) -> dict:
+    """The raster facts the catalog publishes, read from the COG.
+
+    The footprint is the raster's rectangle in its own CRS, densified and
+    transformed to WGS 84; GDAL cuts it at the antimeridian (Alaska's
+    Aleutians), giving a MultiPolygon."""
     import rasterio
-    from rasterio.warp import transform_bounds, transform_geom
+    from rasterio.warp import transform_geom
     with rasterio.open(path) as ds:
         b = ds.bounds
         ring = []
@@ -227,30 +250,48 @@ def header(path: Path) -> dict:
         for i in range(n):
             ring.append((b.left, b.bottom + (b.top - b.bottom) * i / n))
         ring.append(ring[0])
-        geom = transform_geom(ds.crs, "EPSG:4326", {"type": "Polygon", "coordinates": [ring]})
-        geom["coordinates"] = [[[round(x, 6), round(y, 6)] for x, y in r]
-                               for r in geom["coordinates"]]
-        bbox = transform_bounds(ds.crs, "EPSG:4326", *b, densify_pts=64)
+        geom = transform_geom(ds.crs, "EPSG:4326", {"type": "Polygon", "coordinates": [ring]},
+                              precision=6)
+        geom = json.loads(json.dumps(geom))  # plain lists, not tuples
+        projjson = ds.crs.to_dict(projjson=True)
+        if not projjson:
+            raise SystemExit(f"{path}: the CRS has no PROJJSON")
         tags = ds.tags(1)
         return {
             "shape": [ds.height, ds.width],
             "transform": list(ds.transform)[:6],
             "crs_wkt": ds.crs.to_wkt(),
-            "projjson": json.loads(ds.crs.to_json()) if hasattr(ds.crs, "to_json") else None,
+            "projjson": projjson,
             "epsg": ds.crs.to_epsg(),
             "bounds": [b.left, b.bottom, b.right, b.top],
-            "bbox": [round(v, 6) for v in bbox],
+            "bbox": footprint_bbox(geom),
             "geometry": geom,
             "dtype": ds.dtypes[0],
             "nodata": ds.nodata,
             "blocksize": list(ds.block_shapes[0]),
             "overviews": ds.overviews(1),
             "compression": ds.compression.value if ds.compression else None,
-            "statistics": {k: float(v) for k, v in tags.items() if k.startswith("STATISTICS_")
-                           and k in ("STATISTICS_MINIMUM", "STATISTICS_MAXIMUM",
-                                     "STATISTICS_MEAN", "STATISTICS_STDDEV",
-                                     "STATISTICS_VALID_PERCENT")},
+            "statistics": {k: float(v) for k, v in tags.items()
+                           if k in ("STATISTICS_MINIMUM", "STATISTICS_MAXIMUM",
+                                    "STATISTICS_MEAN", "STATISTICS_STDDEV",
+                                    "STATISTICS_VALID_PERCENT")},
         }
+
+
+def refresh_headers(keys: list[str]) -> None:
+    """Re-read the header of COGs already converted, without converting again."""
+    base = data_dir()
+    with state_lock():
+        state = load_state()
+        for key, rec in state["items"].items():
+            if keys and key not in keys:
+                continue
+            cog = base / rec["cog"]["path"]
+            if cog.stat().st_size != rec["cog"]["size"]:
+                raise SystemExit(f"{key}: {cog} is not the recorded COG")
+            rec["cog"]["header"] = header(cog)
+            print(f"{key}: header refreshed")
+        save_state(state)
 
 
 def write_vat_parquet(rows: list[dict], fields: list[str], csv_rows: list[dict],
@@ -406,7 +447,12 @@ def main() -> int:
     ap.add_argument("--scratch", type=Path,
                     default=Path(os.environ.get("LANDFIRE_SCRATCH", "/scratch/landfire-dl/x")))
     ap.add_argument("--jobs", type=int, default=4)
+    ap.add_argument("--refresh-headers", action="store_true",
+                    help="re-read the headers of converted COGs, convert nothing")
     args = ap.parse_args()
+    if args.refresh_headers:
+        refresh_headers(args.only)
+        return 0
     layers = upstream.load_layers()
     version = layers["version"]
     found = upstream.layer_zips(upstream.listing(), layers)
